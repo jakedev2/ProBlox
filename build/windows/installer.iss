@@ -1,6 +1,6 @@
 [Setup]
 AppId=jakedev2.ProBlox
-AppName=XylarBlox
+AppName=ProBlox
 AppVersion={#Version}
 AppPublisher=ProBlox
 AppSupportURL=https://github.com/jakedev2/ProBlox/issues
@@ -9,7 +9,8 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 MinVersion=10.0
 DisableProgramGroupPage=yes
-UninstallDisplayIcon={app}\bin\XylarBlox.exe
+SetupIconFile=ProBlox.ico
+UninstallDisplayIcon={app}\bin\ProBlox.exe
 Compression=lzma2
 SolidCompression=yes
 
@@ -17,7 +18,7 @@ SolidCompression=yes
 Source: "{#Bundle}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 
 [Icons]
-Name: "{userprograms}\XylarBlox"; Filename: "{app}\bin\XylarBlox.exe"
+Name: "{userprograms}\ProBlox"; Filename: "{app}\bin\ProBlox.exe"
 
 [Run]
-Filename: "{app}\bin\XylarBlox.exe"; Description: "Open XylarBlox"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\bin\ProBlox.exe"; Description: "Open ProBlox"; Flags: nowait postinstall skipifsilent

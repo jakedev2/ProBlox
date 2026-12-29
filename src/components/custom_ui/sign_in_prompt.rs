@@ -5,7 +5,7 @@ use adw::prelude::*;
 use gtk::glib;
 
 const SIGN_IN_FIRST: &str = translatable(
-    "Your games, friends and avatar come from your Roblox account, so this menu needs you to sign in first. Roblox's own sign-in page opens, and this menu comes back when you're done. XylarBlox never sees your password, and your session is only sent to roblox.com.",
+    "Your games, friends and avatar come from your Roblox account, so this menu needs you to sign in first. Roblox's own sign-in page opens, and this menu comes back when you're done. ProBlox never sees your password, and your session is only sent to roblox.com.",
 );
 const ALLOW_THE_SAVED_SESSION: &str = translatable(
     "You're already signed in to Roblox on this computer. This menu needs that session to show your games, friends and avatar. It's only ever sent to roblox.com.",

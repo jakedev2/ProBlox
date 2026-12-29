@@ -5,8 +5,8 @@ RUST_MIN_VER="1.88.0"
 inherit cargo desktop flag-o-matic git-r3 xdg
 
 DESCRIPTION="Roblox bootstrapper that runs the macOS client on Linux"
-HOMEPAGE="https://github.com/XylarBloxHQ/XylarBlox"
-EGIT_REPO_URI="https://github.com/XylarBloxHQ/XylarBlox.git"
+HOMEPAGE="https://github.com/jakedev2/ProBlox"
+EGIT_REPO_URI="https://github.com/jakedev2/ProBlox.git"
 EGIT_BRANCH="main"
 
 LICENSE="GPL-3 MIT"

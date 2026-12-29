@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: xylarblox\n"
-"Report-Msgid-Bugs-To: https://github.com/XylarBloxHQ/XylarBlox/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/jakedev2/ProBlox/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -24,16 +24,16 @@ msgid "Quit Roblox first. While it's open it would write the session back."
 msgstr "Prima chiudi Roblox. Finché è aperto riscriverebbe la sessione."
 
 #: src/backend/account.rs
-msgid "Signing out only works for the prefix XylarBlox manages."
-msgstr "Puoi uscire dall'account solo con il prefix gestito da XylarBlox."
+msgid "Signing out only works for the prefix ProBlox manages."
+msgstr "Puoi uscire dall'account solo con il prefix gestito da ProBlox."
 
 #: src/backend/accounts.rs
 msgid "Quit Roblox before you change accounts."
 msgstr "Chiudi Roblox prima di cambiare account."
 
 #: src/backend/accounts.rs
-msgid "Accounts only work with the prefix XylarBlox manages."
-msgstr "Gli account funzionano solo con il prefix gestito da XylarBlox."
+msgid "Accounts only work with the prefix ProBlox manages."
+msgstr "Gli account funzionano solo con il prefix gestito da ProBlox."
 
 #: src/backend/cache.rs
 #: src/backend/windows/cache.rs
@@ -41,8 +41,8 @@ msgid "Quit Roblox before you clear its cache."
 msgstr "Chiudi Roblox prima di svuotare la sua cache."
 
 #: src/backend/cache.rs
-msgid "Only the cache of the prefix XylarBlox manages can be cleared."
-msgstr "Si può svuotare solo la cache del prefix gestito da XylarBlox."
+msgid "Only the cache of the prefix ProBlox manages can be cleared."
+msgstr "Si può svuotare solo la cache del prefix gestito da ProBlox."
 
 #: src/backend/cache.rs
 #: src/backend/windows/cache.rs
@@ -50,8 +50,8 @@ msgid "Emptying the Roblox cache"
 msgstr "Svuoto la cache di Roblox"
 
 #: src/backend/desktop_entries.rs
-msgid "Shows the XylarBlox window"
-msgstr "Mostra la finestra di XylarBlox"
+msgid "Shows the ProBlox window"
+msgstr "Mostra la finestra di ProBlox"
 
 #: src/backend/desktop_entries.rs
 msgid "Goes straight into Roblox"
@@ -100,8 +100,8 @@ msgid "Double-clicking an .rbxl or .rbxlx file starts Roblox Studio"
 msgstr "Un doppio clic su un file .rbxl o .rbxlx avvia Roblox Studio"
 
 #: src/backend/handlers.rs
-msgid "Sends Roblox links to XylarBlox"
-msgstr "Passa i link di Roblox a XylarBlox"
+msgid "Sends Roblox links to ProBlox"
+msgstr "Passa i link di Roblox a ProBlox"
 
 #: src/backend/installed_settings.rs
 msgid "Settings worker stopped unexpectedly"
@@ -173,12 +173,12 @@ msgid "The window playing as {account} closed by itself."
 msgstr "La finestra che giocava come {account} si è chiusa da sola."
 
 #: src/backend/studio_mcp.rs
-msgid "Install Roblox Studio in XylarBlox first."
-msgstr "Installa prima Roblox Studio in XylarBlox."
+msgid "Install Roblox Studio in ProBlox first."
+msgstr "Installa prima Roblox Studio in ProBlox."
 
 #: src/backend/updater/appimage.rs
-msgid "Fetching XylarBlox {version}"
-msgstr "Scarico XylarBlox {version}"
+msgid "Fetching ProBlox {version}"
+msgstr "Scarico ProBlox {version}"
 
 #: src/backend/updater/appimage.rs
 msgid "Verifying the download"
@@ -209,16 +209,16 @@ msgid "The update check failed"
 msgstr "Il controllo degli aggiornamenti non è riuscito"
 
 #: src/backend/updater.rs
-msgid "Updating has to wait until Roblox is closed and XylarBlox is idle."
-msgstr "Per aggiornare, Roblox deve essere chiuso e XylarBlox non deve avere altro in corso."
+msgid "Updating has to wait until Roblox is closed and ProBlox is idle."
+msgstr "Per aggiornare, Roblox deve essere chiuso e ProBlox non deve avere altro in corso."
 
 #: src/backend/updater.rs
-msgid "XylarBlox couldn't restart ({error}). Close it and open it again to see the change."
-msgstr "XylarBlox non è riuscito a riavviarsi ({error}). Chiudilo e riaprilo per vedere il cambiamento."
+msgid "ProBlox couldn't restart ({error}). Close it and open it again to see the change."
+msgstr "ProBlox non è riuscito a riavviarsi ({error}). Chiudilo e riaprilo per vedere il cambiamento."
 
 #: src/backend/vpn_guard.rs
-msgid "Your VPN disconnected, so XylarBlox closed Roblox."
-msgstr "La VPN si è disconnessa, quindi XylarBlox ha chiuso Roblox."
+msgid "Your VPN disconnected, so ProBlox closed Roblox."
+msgstr "La VPN si è disconnessa, quindi ProBlox ha chiuso Roblox."
 
 #: src/backend/vr.rs
 msgid "Choose an installed Rosemary to use VR."
@@ -229,8 +229,8 @@ msgid "Uses {runtime}. Start it and connect the headset before playing."
 msgstr "Usa {runtime}. Avvialo e collega il visore prima di giocare."
 
 #: src/backend/vr.rs
-msgid "This build of XylarBlox has no VR library. It's built when clang and lld are installed."
-msgstr "Questa versione di XylarBlox non ha la libreria VR. Viene compilata solo se clang e lld sono installati."
+msgid "This build of ProBlox has no VR library. It's built when clang and lld are installed."
+msgstr "Questa versione di ProBlox non ha la libreria VR. Viene compilata solo se clang e lld sono installati."
 
 #: src/backend/vr.rs
 msgid "The selected Rosemary can't load VR into Roblox yet. Update it, or choose another one under Runtime."
@@ -300,8 +300,8 @@ msgid "Quit Roblox as well?"
 msgstr "Chiudere anche Roblox?"
 
 #: src/components/close_roblox_dialog.rs
-msgid "A game is still open, and it closes together with XylarBlox."
-msgstr "C'è ancora un gioco aperto, e si chiude insieme a XylarBlox."
+msgid "A game is still open, and it closes together with ProBlox."
+msgstr "C'è ancora un gioco aperto, e si chiude insieme a ProBlox."
 
 #: src/components/close_roblox_dialog.rs
 msgid "Back to the game"
@@ -369,8 +369,8 @@ msgid "Send Friend Request"
 msgstr "Invia richiesta di amicizia"
 
 #: src/components/custom_ui/sign_in_prompt.rs
-msgid "Your games, friends and avatar come from your Roblox account, so this menu needs you to sign in first. Roblox's own sign-in page opens, and this menu comes back when you're done. XylarBlox never sees your password, and your session is only sent to roblox.com."
-msgstr "Giochi, amici e avatar vengono dal tuo account Roblox, quindi per usare questo menu devi prima accedere. Si apre la pagina di accesso di Roblox, e quando hai finito torna questo menu. XylarBlox non vede mai la tua password, e la sessione viene inviata solo a roblox.com."
+msgid "Your games, friends and avatar come from your Roblox account, so this menu needs you to sign in first. Roblox's own sign-in page opens, and this menu comes back when you're done. ProBlox never sees your password, and your session is only sent to roblox.com."
+msgstr "Giochi, amici e avatar vengono dal tuo account Roblox, quindi per usare questo menu devi prima accedere. Si apre la pagina di accesso di Roblox, e quando hai finito torna questo menu. ProBlox non vede mai la tua password, e la sessione viene inviata solo a roblox.com."
 
 #: src/components/custom_ui/sign_in_prompt.rs
 msgid "You're already signed in to Roblox on this computer. This menu needs that session to show your games, friends and avatar. It's only ever sent to roblox.com."
@@ -570,8 +570,8 @@ msgid "{running} is already open"
 msgstr "{running} è già aperto"
 
 #: src/components/switch_roblox_dialog.rs
-msgid "XylarBlox can close it and open {destination} instead. Whatever you haven't saved is lost."
-msgstr "XylarBlox può chiuderlo e aprire {destination}. Quello che non hai salvato va perso."
+msgid "ProBlox can close it and open {destination} instead. Whatever you haven't saved is lost."
+msgstr "ProBlox può chiuderlo e aprire {destination}. Quello che non hai salvato va perso."
 
 #: src/components/switch_roblox_dialog.rs
 msgid "Stay here"
@@ -610,8 +610,8 @@ msgid "Update"
 msgstr "Aggiorna"
 
 #: src/components/update_banner.rs
-msgid "XylarBlox {version} is out"
-msgstr "È uscito XylarBlox {version}"
+msgid "ProBlox {version} is out"
+msgstr "È uscito ProBlox {version}"
 
 #: src/components/window_controls.rs
 #: src/pages/roblox_menu/mod.rs
@@ -807,8 +807,8 @@ msgid "Change the card size"
 msgstr "Cambia la dimensione delle schede"
 
 #: src/pages/roblox_menu/settings.rs
-msgid "XylarBlox settings"
-msgstr "Impostazioni di XylarBlox"
+msgid "ProBlox settings"
+msgstr "Impostazioni di ProBlox"
 
 #: src/pages/roblox_menu/sidebar.rs
 msgid "Show or hide the names"
@@ -1013,9 +1013,9 @@ msgstr "La sessione salvata viene cancellata, quindi la prossima volta Roblox ti
 
 #: src/pages/settings/advanced.rs
 msgid "⚠️ Expert options\n"
-"A wrong value here can stop Roblox or XylarBlox from working."
+"A wrong value here can stop Roblox or ProBlox from working."
 msgstr "⚠️ Opzioni per esperti\n"
-"Un valore sbagliato qui può impedire a Roblox o a XylarBlox di funzionare."
+"Un valore sbagliato qui può impedire a Roblox o a ProBlox di funzionare."
 
 #: src/pages/settings/ai_tools.rs
 msgid "Lets an AI tool see and change the place you have open in Studio. In Studio, open the Assistant, then its settings, and turn on Studio as an MCP server. Only connect tools you trust."
@@ -1094,8 +1094,8 @@ msgid "Grant access to Butter's runners"
 msgstr "Dai accesso ai runner di Butter"
 
 #: src/pages/settings/butter_access.rs
-msgid "Paste this into a terminal, then reopen XylarBlox to see Butter's runners:"
-msgstr "Incolla questo in un terminale, poi riapri XylarBlox per vedere i runner di Butter:"
+msgid "Paste this into a terminal, then reopen ProBlox to see Butter's runners:"
+msgstr "Incolla questo in un terminale, poi riapri ProBlox per vedere i runner di Butter:"
 
 #: src/pages/settings/controller_access.rs
 msgid "Connected controllers"
@@ -1118,16 +1118,16 @@ msgid "Grant access to controllers"
 msgstr "Dai accesso ai controller"
 
 #: src/pages/settings/controller_access.rs
-msgid "Paste this into a terminal, then reopen XylarBlox to play with a controller:"
-msgstr "Incolla questo in un terminale, poi riapri XylarBlox per giocare con un controller:"
+msgid "Paste this into a terminal, then reopen ProBlox to play with a controller:"
+msgstr "Incolla questo in un terminale, poi riapri ProBlox per giocare con un controller:"
 
 #: src/pages/settings/controller_access.rs
 msgid "Revoke access to controllers"
 msgstr "Togli l'accesso ai controller"
 
 #: src/pages/settings/controller_access.rs
-msgid "Paste this into a terminal to hide your devices again, then reopen XylarBlox:"
-msgstr "Incolla questo in un terminale per nascondere di nuovo i tuoi dispositivi, poi riapri XylarBlox:"
+msgid "Paste this into a terminal to hide your devices again, then reopen ProBlox:"
+msgstr "Incolla questo in un terminale per nascondere di nuovo i tuoi dispositivi, poi riapri ProBlox:"
 
 #: src/pages/settings/custom_flags/flag_rows.rs
 msgid "Delete flag"
@@ -1240,12 +1240,12 @@ msgid "Grant access to Discord"
 msgstr "Dai accesso a Discord"
 
 #: src/pages/settings/discord_access.rs
-msgid "{found} Paste this into a terminal, then reopen XylarBlox:"
-msgstr "{found} Incolla questo in un terminale, poi riapri XylarBlox:"
+msgid "{found} Paste this into a terminal, then reopen ProBlox:"
+msgstr "{found} Incolla questo in un terminale, poi riapri ProBlox:"
 
 #: src/pages/settings/discord_status.rs
-msgid "Show XylarBlox on Discord"
-msgstr "Mostra XylarBlox su Discord"
+msgid "Show ProBlox on Discord"
+msgstr "Mostra ProBlox su Discord"
 
 #: src/pages/settings/discord_status.rs
 msgid "Off unless you turn it on. Needs the Discord app, not the website"
@@ -1264,8 +1264,8 @@ msgid "Hours played"
 msgstr "Ore giocate"
 
 #: src/pages/settings/discord_status.rs
-msgid "Your total time in Roblox through XylarBlox"
-msgstr "Il tuo tempo totale su Roblox con XylarBlox"
+msgid "Your total time in Roblox through ProBlox"
+msgstr "Il tuo tempo totale su Roblox con ProBlox"
 
 #: src/pages/settings/discord_status.rs
 msgid "Link to the game"
@@ -1308,8 +1308,8 @@ msgid "Delete variable"
 msgstr "Elimina variabile"
 
 #: src/pages/settings/experimental.rs
-msgid "Play opens a light menu made by XylarBlox instead of Roblox's own home. Roblox only starts when you pick a game. Nothing inside Roblox is changed."
-msgstr "Gioca apre un menu leggero fatto da XylarBlox al posto della home di Roblox. Roblox si avvia solo quando scegli un gioco. Dentro Roblox non cambia niente."
+msgid "Play opens a light menu made by ProBlox instead of Roblox's own home. Roblox only starts when you pick a game. Nothing inside Roblox is changed."
+msgstr "Gioca apre un menu leggero fatto da ProBlox al posto della home di Roblox. Roblox si avvia solo quando scegli un gioco. Dentro Roblox non cambia niente."
 
 #: src/pages/settings/experimental.rs
 msgid "Restoring makes Play open Roblox again. Resetting also forgets every choice you made in the menu."
@@ -1611,8 +1611,8 @@ msgid "Stay in the tray"
 msgstr "Resta nel tray"
 
 #: src/pages/settings/general.rs
-msgid "Closing the window leaves XylarBlox running"
-msgstr "Se chiudi la finestra, XylarBlox resta attivo"
+msgid "Closing the window leaves ProBlox running"
+msgstr "Se chiudi la finestra, ProBlox resta attivo"
 
 #: src/pages/settings/general.rs
 msgid "Expert options"
@@ -1627,8 +1627,8 @@ msgid "Default app"
 msgstr "App predefinita"
 
 #: src/pages/settings/integration.rs
-msgid "Choose what your system hands over to XylarBlox."
-msgstr "Scegli cosa il sistema deve aprire con XylarBlox."
+msgid "Choose what your system hands over to ProBlox."
+msgstr "Scegli cosa il sistema deve aprire con ProBlox."
 
 #: src/pages/settings/integration.rs
 msgid "Shortcuts"
@@ -1655,12 +1655,12 @@ msgid "Language"
 msgstr "Lingua"
 
 #: src/pages/settings/language.rs
-msgid "Changes the next time XylarBlox starts"
-msgstr "Cambia al prossimo avvio di XylarBlox"
+msgid "Changes the next time ProBlox starts"
+msgstr "Cambia al prossimo avvio di ProBlox"
 
 #: src/pages/settings/language.rs
-msgid "XylarBlox reopens in the new language"
-msgstr "XylarBlox si riapre nella nuova lingua"
+msgid "ProBlox reopens in the new language"
+msgstr "ProBlox si riapre nella nuova lingua"
 
 #: src/pages/settings/launch_wrapper.rs
 msgid "A command placed in front of Rosemary, such as gamemoderun or gamescope -f --. Combine as many as you like."
@@ -1679,9 +1679,9 @@ msgid "MangoHud needs a Flatpak extension"
 msgstr "A MangoHud serve un'estensione Flatpak"
 
 #: src/pages/settings/mangohud.rs
-msgid "Your system's MangoHud isn't reachable from a Flatpak. Add the extension, then reopen XylarBlox:\n\n"
+msgid "Your system's MangoHud isn't reachable from a Flatpak. Add the extension, then reopen ProBlox:\n\n"
 "{command}"
-msgstr "Un Flatpak non può usare il MangoHud del tuo sistema. Aggiungi l'estensione, poi riapri XylarBlox:\n\n"
+msgstr "Un Flatpak non può usare il MangoHud del tuo sistema. Aggiungi l'estensione, poi riapri ProBlox:\n\n"
 "{command}"
 
 #: src/pages/settings/mods/cursors.rs
@@ -1793,8 +1793,8 @@ msgid "Get DLSS5VKLayer"
 msgstr "Ottieni DLSS5VKLayer"
 
 #: src/pages/settings/neural_rendering.rs
-msgid "Made by bmitch87, not by XylarBlox or NVIDIA. You also need NVIDIA's own files, which neither project includes"
-msgstr "Fatto da bmitch87, non da XylarBlox o NVIDIA. Servono anche i file di NVIDIA, che nessuno dei due progetti include"
+msgid "Made by bmitch87, not by ProBlox or NVIDIA. You also need NVIDIA's own files, which neither project includes"
+msgstr "Fatto da bmitch87, non da ProBlox o NVIDIA. Servono anche i file di NVIDIA, che nessuno dei due progetti include"
 
 #: src/pages/settings/performance.rs
 msgid "Runs Roblox on the fastest graphics card, unless you already chose one, and stops Windows from slowing it down to save power"
@@ -1838,8 +1838,8 @@ msgid "Ask before opening links"
 msgstr "Chiedi prima di aprire i link"
 
 #: src/pages/settings/privacy.rs
-msgid "Websites can't start Roblox or Studio without your OK. Works for the links XylarBlox handles, under Integration"
-msgstr "I siti non possono avviare Roblox o Studio senza il tuo ok. Vale per i link gestiti da XylarBlox, in Integrazione"
+msgid "Websites can't start Roblox or Studio without your OK. Works for the links ProBlox handles, under Integration"
+msgstr "I siti non possono avviare Roblox o Studio senza il tuo ok. Vale per i link gestiti da ProBlox, in Integrazione"
 
 #: src/pages/settings/privacy.rs
 msgid "Websites can't start Roblox or Studio without your OK"
@@ -1858,8 +1858,8 @@ msgid "Also hides keyrings, SSH keys and other apps from Roblox. Links to your b
 msgstr "Nasconde a Roblox anche portachiavi, chiavi SSH e altre app. I link non si aprono più nel browser"
 
 #: src/pages/settings/privacy.rs
-msgid "Lock XylarBlox's folders"
-msgstr "Proteggi le cartelle di XylarBlox"
+msgid "Lock ProBlox's folders"
+msgstr "Proteggi le cartelle di ProBlox"
 
 #: src/pages/settings/privacy.rs
 msgid "Other accounts on this computer can't read your saved Roblox session"
@@ -2464,12 +2464,12 @@ msgid "Web pages in their own window"
 msgstr "Pagine web in una finestra a parte"
 
 #: src/pages/settings/rosemary_options.rs
-msgid "Helps when pages inside Roblox freeze or stay empty. Needs XylarBlox's Rosemary."
-msgstr "Aiuta quando le pagine dentro Roblox si bloccano o restano vuote. Serve il Rosemary di XylarBlox."
+msgid "Helps when pages inside Roblox freeze or stay empty. Needs ProBlox's Rosemary."
+msgstr "Aiuta quando le pagine dentro Roblox si bloccano o restano vuote. Serve il Rosemary di ProBlox."
 
 #: src/pages/settings/rosemary_options.rs
-msgid "Not part of this build of XylarBlox."
-msgstr "Non incluso in questa versione di XylarBlox."
+msgid "Not part of this build of ProBlox."
+msgstr "Non incluso in questa versione di ProBlox."
 
 #: src/pages/settings/rosemary_options.rs
 msgid "Composite web pages"
@@ -2573,8 +2573,8 @@ msgid "Get out of the way"
 msgstr "Togliti di mezzo"
 
 #: src/pages/settings/session.rs
-msgid "The window closes when Roblox opens, and XylarBlox ends with the game"
-msgstr "La finestra si chiude quando si apre Roblox, e XylarBlox termina insieme al gioco"
+msgid "The window closes when Roblox opens, and ProBlox ends with the game"
+msgstr "La finestra si chiude quando si apre Roblox, e ProBlox termina insieme al gioco"
 
 #: src/pages/settings/session.rs
 msgid "Come back after the game"
@@ -2645,8 +2645,8 @@ msgid "{megabytes} MB freed"
 msgstr "{megabytes} MB liberati"
 
 #: src/pages/settings/support.rs
-msgid "About XylarBlox"
-msgstr "Informazioni su XylarBlox"
+msgid "About ProBlox"
+msgstr "Informazioni su ProBlox"
 
 #: src/pages/settings/support.rs
 msgid "Support"
@@ -2741,20 +2741,20 @@ msgid "Percent of the headset's recommended resolution. The setting that changes
 msgstr "Percentuale della risoluzione consigliata per il visore. È l'impostazione che cambia di più gli FPS"
 
 #: src/pages/settings/vr_access.rs
-msgid "Let XylarBlox reach your headset"
-msgstr "Fai arrivare XylarBlox al tuo visore"
+msgid "Let ProBlox reach your headset"
+msgstr "Fai arrivare ProBlox al tuo visore"
 
 #: src/pages/settings/vr_access.rs
-msgid "XylarBlox runs as a Flatpak, so it can't reach this computer's OpenXR runtime yet. Run this in a terminal to let it read where Monado or WiVRn is installed and talk to it, then restart XylarBlox:"
-msgstr "XylarBlox gira come Flatpak, quindi non può ancora raggiungere il runtime OpenXR di questo computer. Esegui questo in un terminale per permettergli di leggere dove sono installati Monado o WiVRn e di comunicarci, poi riavvia XylarBlox:"
+msgid "ProBlox runs as a Flatpak, so it can't reach this computer's OpenXR runtime yet. Run this in a terminal to let it read where Monado or WiVRn is installed and talk to it, then restart ProBlox:"
+msgstr "ProBlox gira come Flatpak, quindi non può ancora raggiungere il runtime OpenXR di questo computer. Esegui questo in un terminale per permettergli di leggere dove sono installati Monado o WiVRn e di comunicarci, poi riavvia ProBlox:"
 
 #: src/pages/settings/windows_checkup.rs
 msgid "Worth a look in Windows"
 msgstr "Da controllare in Windows"
 
 #: src/pages/settings/windows_checkup.rs
-msgid "Settings that can cost you FPS. XylarBlox shows them and leaves them to you."
-msgstr "Impostazioni che possono costarti FPS. XylarBlox te le mostra e lascia decidere a te."
+msgid "Settings that can cost you FPS. ProBlox shows them and leaves them to you."
+msgstr "Impostazioni che possono costarti FPS. ProBlox te le mostra e lascia decidere a te."
 
 #: src/pages/settings/windows_checkup.rs
 msgid "Nothing to improve here"
@@ -2963,8 +2963,8 @@ msgstr "Limite di memoria (MB)"
 msgid "Closes Roblox before it fills your memory and freezes the PC. 0 means no limit"
 msgstr "Chiude Roblox prima che riempia la memoria e blocchi il PC. 0 significa nessun limite"
 
-msgid "Roblox went over your memory limit, so XylarBlox closed it."
-msgstr "Roblox ha superato il tuo limite di memoria, quindi XylarBlox l'ha chiuso."
+msgid "Roblox went over your memory limit, so ProBlox closed it."
+msgstr "Roblox ha superato il tuo limite di memoria, quindi ProBlox l'ha chiuso."
 
 msgid "Stick deadzone (%)"
 msgstr "Zona morta delle levette (%)"
@@ -2984,8 +2984,8 @@ msgstr "Il tuo video"
 msgid "This video is no longer there. Pick another one."
 msgstr "Questo video non c'è più. Scegline un altro."
 
-msgid "Your system's GTK can't play videos. The AppImage of XylarBlox can."
-msgstr "Il GTK del tuo sistema non riproduce video. L'AppImage di XylarBlox sì."
+msgid "Your system's GTK can't play videos. The AppImage of ProBlox can."
+msgstr "Il GTK del tuo sistema non riproduce video. L'AppImage di ProBlox sì."
 
 msgid "This video can't be played here. Try an MP4 or WebM, or install GStreamer's video plugins (gst-plugins-good and gst-libav)."
 msgstr "Questo video qui non si può riprodurre. Prova un MP4 o un WebM, oppure installa i plugin video di GStreamer (gst-plugins-good e gst-libav)."
@@ -2999,8 +2999,8 @@ msgstr "{theme} ha bisogno del suo video una volta sola ({size} MB)"
 msgid "Waiting for the download. The theme starts by itself when it's done"
 msgstr "In attesa del download. Il tema parte da solo quando ha finito"
 
-msgid "Opens its page on MoeWalls. Press Download there and XylarBlox does the rest"
-msgstr "Apre la sua pagina su MoeWalls. Premi Download lì e XylarBlox fa il resto"
+msgid "Opens its page on MoeWalls. Press Download there and ProBlox does the rest"
+msgstr "Apre la sua pagina su MoeWalls. Premi Download lì e ProBlox fa il resto"
 
 msgid "Opens its page on MoeWalls. Download the video there, then pick the file here"
 msgstr "Apre la sua pagina su MoeWalls. Scarica lì il video, poi scegli il file qui"

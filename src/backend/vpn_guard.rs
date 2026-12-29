@@ -29,7 +29,7 @@ pub fn close_roblox_without_a_vpn(state: &AppState) {
         }
         if state.require_vpn() && !everything_goes_through_a_vpn() {
             super::stop(&state);
-            state.report_error(tr("Your VPN disconnected, so XylarBlox closed Roblox."));
+            state.report_error(tr("Your VPN disconnected, so ProBlox closed Roblox."));
             return glib::ControlFlow::Break;
         }
         glib::ControlFlow::Continue

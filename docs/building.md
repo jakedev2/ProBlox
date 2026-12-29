@@ -1,4 +1,4 @@
-# Building XylarBlox
+# Building ProBlox
 
 Releases include the Windows installer, AppImage, Ubuntu, Fedora and Arch packages and the tar.gz.
 
@@ -7,7 +7,7 @@ Releases include the Windows installer, AppImage, Ubuntu, Fedora and Arch packag
 - Git
 - Rust 1.88+
 - GTK4, `gtk4-layer-shell` and libadwaita
-- clang for VR support (optional; without it XylarBlox builds without VR)
+- clang for VR support (optional; without it ProBlox builds without VR)
 - flatpak-builder for building Flatpaks
 - curl for building AppImages
 
@@ -35,7 +35,7 @@ cd build/flatpak && flatpak-builder --force-clean --user --install-deps-from=fla
 ./build/appimage/build.sh
 ```
 
-The AppImage is written to `build/appimage/XylarBlox-x86_64.AppImage`.
+The AppImage is written to `build/appimage/ProBlox-x86_64.AppImage`.
 
 **Build a Debian package (as root in an Ubuntu 24.04 container):**
 
@@ -44,7 +44,7 @@ The AppImage is written to `build/appimage/XylarBlox-x86_64.AppImage`.
 ./build/deb/build.sh
 ```
 
-The package is written to `build/deb/XylarBlox-v<version>-amd64.deb`. `prepare.sh` installs the build dependencies and builds the GTK and libadwaita that the package carries, because Ubuntu 24.04 ships older ones. The package needs glibc 2.39-0ubuntu8.14 or newer; when it is missing, XylarBlox offers to update it from the system's repositories.
+The package is written to `build/deb/ProBlox-v<version>-amd64.deb`. `prepare.sh` installs the build dependencies and builds the GTK and libadwaita that the package carries, because Ubuntu 24.04 ships older ones. The package needs glibc 2.39-0ubuntu8.14 or newer; when it is missing, ProBlox offers to update it from the system's repositories.
 
 **Build an RPM package (on Fedora 44 or newer):**
 
@@ -52,7 +52,7 @@ The package is written to `build/deb/XylarBlox-v<version>-amd64.deb`. `prepare.s
 ./build/rpm/build.sh
 ```
 
-The package is written to `build/rpm/XylarBlox-v<version>-x86_64.rpm`. It needs `rpm-build`, `clang`, `lld`, `gtk4-devel`, `libadwaita-devel`, `libsoup3-devel` and `webkitgtk6.0-devel`.
+The package is written to `build/rpm/ProBlox-v<version>-x86_64.rpm`. It needs `rpm-build`, `clang`, `lld`, `gtk4-devel`, `libadwaita-devel`, `libsoup3-devel` and `webkitgtk6.0-devel`.
 
 **Build for Windows (in the CLANG64 terminal of [MSYS2](https://www.msys2.org)):**
 
@@ -61,7 +61,7 @@ Install [Inno Setup 6](https://jrsoftware.org/isinfo.php) in its default directo
 ```
 pacman -S mingw-w64-clang-x86_64-{clang,lld,llvm-tools,gtk4,libadwaita,pkgconf,python,rust}
 cargo build --release --target x86_64-pc-windows-gnullvm
-python build/windows/package.py target/x86_64-pc-windows-gnullvm/release/xylarblox.exe "$MINGW_PREFIX" target/dist/XylarBlox-Windows-x64.exe
+python build/windows/package.py target/x86_64-pc-windows-gnullvm/release/xylarblox.exe "$MINGW_PREFIX" target/dist/ProBlox-Windows-x64.exe
 ```
 
 Distribute the installer in `target/dist`. It includes the GTK libraries, schemas, icons and licenses that the launcher needs. The release workflow adds the version to its filename and includes it in `SHA256SUMS`.
@@ -72,7 +72,7 @@ Distribute the installer in `target/dist`. It includes the GTK libraries, schema
 ./build/arch/build.sh
 ```
 
-The package is written to `build/arch/XylarBlox-v<version>-x86_64.pkg.tar.zst`. It is made from the last commit and needs `base-devel`, `cargo`, `clang`, `git`, `lld` and the packages listed under `depends` in [the PKGBUILD](../build/arch/PKGBUILD).
+The package is written to `build/arch/ProBlox-v<version>-x86_64.pkg.tar.zst`. It is made from the last commit and needs `base-devel`, `cargo`, `clang`, `git`, `lld` and the packages listed under `depends` in [the PKGBUILD](../build/arch/PKGBUILD).
 
 **Gentoo:**
 
@@ -83,7 +83,7 @@ See [Compiling everything on Gentoo](gentoo.md).
 Try it without installing:
 
 ```sh
-nix run github:XylarBloxHQ/XylarBlox
+nix run github:jakedev2/ProBlox
 ```
 
 Flake input:
@@ -92,7 +92,7 @@ Flake input:
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    xylarblox.url = "github:XylarBloxHQ/XylarBlox";
+    xylarblox.url = "github:jakedev2/ProBlox";
   };
 }
 ```
@@ -107,7 +107,7 @@ Flake input:
 
 ## Rosemary builds
 
-XylarBlox downloads its own build of Rosemary from [rosemary-xbhq](https://github.com/XylarBloxHQ/rosemary-xbhq/releases), for x86-64 and aarch64.
+ProBlox downloads its own build of Rosemary from [rosemary-xbhq](https://github.com/XylarBloxHQ/rosemary-xbhq/releases), for x86-64 and aarch64.
 
 A release is picked up when:
 
@@ -117,7 +117,7 @@ A release is picked up when:
 
 ## Translations
 
-The translations live in [XylarBlox.Localization](https://github.com/XylarBloxHQ/XylarBlox.Localization), linked here as `modules/XylarBlox.Localization`. You don't need it to build XylarBlox: the finished languages are already in `data/localization`.
+The translations live in [XylarBlox.Localization](https://github.com/XylarBloxHQ/XylarBlox.Localization), linked here as `modules/XylarBlox.Localization`. You don't need it to build ProBlox: the finished languages are already in `data/localization`.
 
 After changing a text in the app, run `build/localization.py`. To bring in new translations from Crowdin:
 

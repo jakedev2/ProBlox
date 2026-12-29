@@ -36,9 +36,7 @@ pub fn sign_out(state: &AppState) {
         return;
     }
     let Some(prefix_directory) = prefix::directory_for(&state.prefix()) else {
-        state.report_error(tr(
-            "Signing out only works for the prefix XylarBlox manages.",
-        ));
+        state.report_error(tr("Signing out only works for the prefix ProBlox manages."));
         return;
     };
 

@@ -11,8 +11,8 @@ use std::rc::Rc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 const DISCORD_CLIENT_ID: &str = "1586466507272233074";
-const XYLARBLOX_ICON_URL: &str = "https://raw.githubusercontent.com/XylarBloxHQ/XylarBlox/main/data/icons/hicolor/512x512/apps/org.xylarblox.XylarBlox.png?logo=2";
-const XYLARBLOX_ICON_TEXT: &str = "XylarBlox";
+const XYLARBLOX_ICON_URL: &str = "https://raw.githubusercontent.com/jakedev2/ProBlox/main/data/icons/hicolor/512x512/apps/org.xylarblox.XylarBlox.png";
+const XYLARBLOX_ICON_TEXT: &str = "ProBlox";
 const REFRESH_GAME_DETAILS_EVERY: Duration = Duration::from_secs(60);
 const SHORTEST_TIME_BETWEEN_RPC_UPDATES: Duration = Duration::from_secs(1);
 const WAIT_FOR_JOIN_REPORT: Duration = Duration::from_secs(10);

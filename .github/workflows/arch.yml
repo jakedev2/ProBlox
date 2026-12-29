@@ -33,8 +33,8 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: XylarBlox-x86_64.pkg.tar.zst
-          path: build/arch/XylarBlox-*.pkg.tar.zst
+          name: ProBlox-x86_64.pkg.tar.zst
+          path: build/arch/ProBlox-*.pkg.tar.zst
           if-no-files-found: error
 
   install:
@@ -48,12 +48,12 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: XylarBlox-x86_64.pkg.tar.zst
+          name: ProBlox-x86_64.pkg.tar.zst
 
       - name: Install and start
         run: |
           pacman -Syu --noconfirm
-          pacman -U --noconfirm ./XylarBlox-*.pkg.tar.zst
+          pacman -U --noconfirm ./ProBlox-*.pkg.tar.zst
           pacman -Qi xylarblox
           xylarblox --hardware-report
 

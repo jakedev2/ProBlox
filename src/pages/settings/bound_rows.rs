@@ -245,6 +245,11 @@ fn show_choices(
     let labels: Vec<&str> = entries
         .iter()
         .map(|entry| match entry {
+            ChoiceEntry::Name(crate::state::XYLARBLOX_RUNNER)
+                if matches!(selected_property, "runner" | "studio-runner" | "prefix") =>
+            {
+                "ProBlox"
+            }
             ChoiceEntry::Name(name) => tr(name),
             ChoiceEntry::NothingChosen => tr(NOTHING_CHOSEN_LABEL),
             ChoiceEntry::Action => action_label.unwrap_or_default(),

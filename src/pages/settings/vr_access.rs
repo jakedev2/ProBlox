@@ -9,10 +9,10 @@ pub fn ask_for_vr_access_when_turned_on(row: &adw::SwitchRow) {
         {
             show_command_dialog(
                 row,
-                tr("Let XylarBlox reach your headset"),
-                tr("XylarBlox runs as a Flatpak, so it can't reach this computer's OpenXR runtime yet. \
+                tr("Let ProBlox reach your headset"),
+                tr("ProBlox runs as a Flatpak, so it can't reach this computer's OpenXR runtime yet. \
                  Run this in a terminal to let it read where Monado or WiVRn is installed and \
-                 talk to it, then restart XylarBlox:"),
+                 talk to it, then restart ProBlox:"),
                 &command,
             );
         }

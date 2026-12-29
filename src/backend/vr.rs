@@ -217,9 +217,10 @@ pub fn status(rosemary: Option<&Path>) -> String {
 
 fn check_requirements(rosemary: &Path) -> Result<OpenXrRuntime, String> {
     if VR_LIBRARY.is_empty() {
-        return Err(
-            tr("This build of XylarBlox has no VR library. It's built when clang and lld are installed.").to_owned(),
-        );
+        return Err(tr(
+            "This build of ProBlox has no VR library. It's built when clang and lld are installed.",
+        )
+        .to_owned());
     }
     if !rosemary_features::understands(rosemary, INSERT_FORCE_MARKER) {
         return Err(

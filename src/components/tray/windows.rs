@@ -74,7 +74,7 @@ fn shown_tray() -> Option<Rc<Tray>> {
 }
 
 fn tip(state: &AppState) -> String {
-    format!("XylarBlox\n{}", TrayStatus::of(state).description)
+    format!("ProBlox\n{}", TrayStatus::of(state).description)
 }
 
 unsafe extern "system" fn handle_message(

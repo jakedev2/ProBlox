@@ -380,7 +380,7 @@ pub fn start_web_window(
         Err(error) => {
             let _ = writeln!(
                 log,
-                "XylarBlox couldn't start the web page window, so pages stay in Roblox: {error}"
+                "ProBlox couldn't start the web page window, so pages stay in Roblox: {error}"
             );
             None
         }

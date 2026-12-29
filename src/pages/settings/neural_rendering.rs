@@ -51,7 +51,7 @@ fn project_row() -> adw::ActionRow {
     let row = adw::ActionRow::builder()
         .title(tr("Get DLSS5VKLayer"))
         .subtitle(tr(
-            "Made by bmitch87, not by XylarBlox or NVIDIA. You also need NVIDIA's own files, which neither project includes",
+            "Made by bmitch87, not by ProBlox or NVIDIA. You also need NVIDIA's own files, which neither project includes",
         ))
         .activatable(true)
         .build();

@@ -1,5 +1,5 @@
 name: Bug report
-description: Report something in XylarBlox that isn't working
+description: Report something in ProBlox that isn't working
 type: Bug
 body:
   - type: textarea
@@ -16,7 +16,7 @@ body:
       label: Steps to reproduce
       description: The exact steps that make the bug happen.
       placeholder: |
-        1. Open XylarBlox
+        1. Open ProBlox
         2. Click Play
         3. ...
     validations:
@@ -27,8 +27,8 @@ body:
     attributes:
       label: Diagnostic logs
       description: |
-        In XylarBlox, open Settings, go to Support and click **Collect** next to Diagnostics, or run `xylarblox --collect-diagnostics`.
-        This saves a `xylarblox-diagnostics-*.tar.gz` archive to your Documents folder. Drag it into this box to attach it.
+        In ProBlox, open Settings, go to Support and click **Collect** next to Diagnostics, or run `xylarblox --collect-diagnostics`.
+        This saves a `problox-diagnostics-*.tar.gz` archive to your Documents folder. Drag it into this box to attach it.
         Cookies, join tickets and custom environment variables are removed from the archive.
     validations:
       required: true

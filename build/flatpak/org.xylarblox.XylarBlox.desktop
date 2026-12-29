@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=XylarBlox
+Name=ProBlox
 Comment=Run Roblox on Linux
 Exec=xylarblox %u
 Icon=org.xylarblox.XylarBlox

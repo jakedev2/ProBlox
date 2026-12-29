@@ -6,7 +6,7 @@ Version:        %{xylarblox_version}
 Release:        1
 Summary:        Run Roblox Player and Studio on Linux
 License:        GPL-3.0-only AND MIT AND OFL-1.1
-URL:            https://github.com/XylarBloxHQ/XylarBlox
+URL:            https://github.com/jakedev2/ProBlox
 Packager:       Mrmariix <248965667+mrmariixx@users.noreply.github.com>
 ExclusiveArch:  x86_64
 
@@ -24,7 +24,7 @@ Recommends:     mesa-vulkan-drivers
 Recommends:     xdg-desktop-portal
 
 %description
-XylarBlox installs the macOS Roblox Player and Roblox Studio and runs them
+ProBlox installs the macOS Roblox Player and Roblox Studio and runs them
 through Rosemary, keeps both up to date and opens Roblox links from your
 browser.
 

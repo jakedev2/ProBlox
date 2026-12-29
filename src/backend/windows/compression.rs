@@ -151,7 +151,7 @@ mod tests {
         fs::create_dir_all(version.join("content")).unwrap();
         let executable = version.join("RobloxPlayerBeta.exe");
         let texture = version.join("content").join("texture.dat");
-        let contents = b"XylarBlox ".repeat(100_000);
+        let contents = b"ProBlox ".repeat(100_000);
         fs::write(&executable, &contents).unwrap();
         fs::write(&texture, &contents).unwrap();
         fs::write(version.join("tiny.txt"), "a").unwrap();

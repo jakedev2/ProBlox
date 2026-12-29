@@ -8,7 +8,7 @@ use adw::prelude::*;
 const WIDEST: i32 = 860;
 
 pub fn settings(state: &AppState) -> gtk::Widget {
-    let launcher_settings = action(tr("XylarBlox settings"));
+    let launcher_settings = action(tr("ProBlox settings"));
     launcher_settings.add_css_class("quiet");
     launcher_settings.set_halign(gtk::Align::Start);
     launcher_settings.set_action_name(Some("app.show-settings"));

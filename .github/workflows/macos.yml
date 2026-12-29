@@ -28,14 +28,14 @@ jobs:
         run: bash build/macos/build.sh
       - name: Smoke test the packaged application
         run: |
-          unzip -q "target/dist/XylarBlox-macOS-${{ matrix.architecture }}.zip" -d "$RUNNER_TEMP/package"
+          unzip -q "target/dist/ProBlox-macOS-${{ matrix.architecture }}.zip" -d "$RUNNER_TEMP/package"
           python3 - <<'PY'
           import os
           import subprocess
           import sys
 
           executable = os.path.join(
-              os.environ["RUNNER_TEMP"], "package", "XylarBlox.app", "Contents", "MacOS", "xylarblox"
+              os.environ["RUNNER_TEMP"], "package", "ProBlox.app", "Contents", "MacOS", "xylarblox"
           )
           environment = dict(os.environ)
           environment["GSK_RENDERER"] = "cairo"
@@ -52,12 +52,12 @@ jobs:
           file "$RUNNER_TEMP/smoke.png"
       - uses: actions/upload-artifact@v4
         with:
-          name: XylarBlox-macOS-${{ matrix.architecture }}
-          path: target/dist/XylarBlox-macOS-${{ matrix.architecture }}.zip
+          name: ProBlox-macOS-${{ matrix.architecture }}
+          path: target/dist/ProBlox-macOS-${{ matrix.architecture }}.zip
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: XylarBlox-macOS-${{ matrix.architecture }}-screenshot
+          name: ProBlox-macOS-${{ matrix.architecture }}-screenshot
           path: ${{ runner.temp }}/smoke.png
           if-no-files-found: ignore

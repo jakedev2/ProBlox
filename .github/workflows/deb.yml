@@ -30,8 +30,8 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: XylarBlox-amd64.deb
-          path: build/deb/XylarBlox-*.deb
+          name: ProBlox-amd64.deb
+          path: build/deb/ProBlox-*.deb
           if-no-files-found: error
 
   install:
@@ -57,12 +57,12 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: XylarBlox-amd64.deb
+          name: ProBlox-amd64.deb
 
       - name: Install and start
         run: |
           apt-get update
-          apt-get install -y ./XylarBlox-*.deb
+          apt-get install -y ./ProBlox-*.deb
           dpkg -s xylarblox
           xylarblox --hardware-report
 

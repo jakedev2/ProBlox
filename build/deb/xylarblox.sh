@@ -3,7 +3,7 @@ set -u
 
 minimum_glibc='@GLIBC@'
 private=/usr/lib/xylarblox
-title='XylarBlox'
+title='ProBlox'
 
 installed_version() {
     dpkg-query -W -f='${db:Status-Status} ${Version}\n' "$1" 2>/dev/null | sed -n 's/^installed //p' | head -n 1
@@ -55,8 +55,8 @@ ensure_glibc() {
     is_at_least libc6 "$minimum_glibc" && return 0
     current=$(installed_version libc6)
 
-    if ! ask "XylarBlox needs glibc $minimum_glibc or newer, and this computer has ${current:-an unknown version}. Update it now from your system's official repositories?"; then
-        tell "XylarBlox can't start until glibc $minimum_glibc or newer is installed."
+    if ! ask "ProBlox needs glibc $minimum_glibc or newer, and this computer has ${current:-an unknown version}. Update it now from your system's official repositories?"; then
+        tell "ProBlox can't start until glibc $minimum_glibc or newer is installed."
         return 1
     fi
 
@@ -64,11 +64,11 @@ ensure_glibc() {
     case $? in
         0) ;;
         3)
-            tell "Your system doesn't offer glibc $minimum_glibc. XylarBlox needs Ubuntu 24.04 or newer: upgrade the whole system first. Nothing was changed."
+            tell "Your system doesn't offer glibc $minimum_glibc. ProBlox needs Ubuntu 24.04 or newer: upgrade the whole system first. Nothing was changed."
             return 1
             ;;
         *)
-            tell "glibc wasn't updated, so XylarBlox can't start. Run your system's software updater, then open XylarBlox again."
+            tell "glibc wasn't updated, so ProBlox can't start. Run your system's software updater, then open ProBlox again."
             return 1
             ;;
     esac

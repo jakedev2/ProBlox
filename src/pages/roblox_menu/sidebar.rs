@@ -77,7 +77,7 @@ fn hide_when_collapsed(widget: &impl IsA<gtk::Widget>, state: &AppState) {
 fn brand(state: &AppState) -> gtk::Box {
     let logo = app_icon(Client::Player, UNITS.px(13.0));
     logo.remove_css_class("app-icon");
-    let name = label("XYLARBLOX", "brand-name");
+    let name = label("PROBLOX", "brand-name");
     name.set_hexpand(true);
     hide_when_collapsed(&logo, state);
     hide_when_collapsed(&name, state);

@@ -1,4 +1,4 @@
-"""Package a native XylarBlox executable with its GTK runtime."""
+"""Package a native ProBlox executable with its GTK runtime."""
 import argparse
 import plistlib
 import shutil
@@ -104,7 +104,7 @@ def main():
     version = tomllib.loads((project / "Cargo.toml").read_text())["package"]["version"]
     args.archive.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.archive.parent) as temp:
-        bundle_path = Path(temp) / "XylarBlox.app"
+        bundle_path = Path(temp) / "ProBlox.app"
         contents = bundle_path / "Contents"
         macos = contents / "MacOS"
         resources = contents / "Resources"
@@ -126,25 +126,25 @@ def main():
             )
         png = (project / "data/icons/hicolor/512x512/apps/org.xylarblox.XylarBlox.png").read_bytes()
         icon = struct.pack(">4sI", b"ic09", len(png) + 8) + png
-        (resources / "XylarBlox.icns").write_bytes(struct.pack(">4sI", b"icns", len(icon) + 8) + icon)
+        (resources / "ProBlox.icns").write_bytes(struct.pack(">4sI", b"icns", len(icon) + 8) + icon)
         metadata = {
             "CFBundleIdentifier": "org.xylarblox.XylarBlox",
-            "CFBundleName": "XylarBlox",
-            "CFBundleDisplayName": "XylarBlox",
+            "CFBundleName": "ProBlox",
+            "CFBundleDisplayName": "ProBlox",
             "CFBundleExecutable": "xylarblox",
             "CFBundlePackageType": "APPL",
             "CFBundleShortVersionString": version,
             "CFBundleVersion": version,
-            "CFBundleIconFile": "XylarBlox",
+            "CFBundleIconFile": "ProBlox",
             "NSHighResolutionCapable": True,
             "LSMinimumSystemVersion": ".".join(map(str, required)),
             "LSArchitecturePriority": [architecture],
         }
         (contents / "Info.plist").write_bytes(plistlib.dumps(metadata))
         sign(bundle_path, contents)
-        shutil.make_archive(str(args.archive.with_suffix("")), "zip", temp, "XylarBlox.app")
+        shutil.make_archive(str(args.archive.with_suffix("")), "zip", temp, "ProBlox.app")
     print(
-        f"Packaged XylarBlox {version} for {architecture}, "
+        f"Packaged ProBlox {version} for {architecture}, "
         f"minimum macOS {'.'.join(map(str, required))}"
     )
 

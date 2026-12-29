@@ -20,9 +20,9 @@ May<3 (mayonezzexe), Polski";
 
 pub fn show_about(parent: &impl IsA<gtk::Widget>) {
     let dialog = adw::AboutDialog::builder()
-        .application_name("XylarBlox")
+        .application_name("ProBlox")
         .application_icon(crate::APP_ID)
-        .developer_name("XylarBlox")
+        .developer_name("ProBlox")
         .version(VERSION)
         .license_type(gtk::License::Gpl30Only)
         .comments(tr(COMMENTS))

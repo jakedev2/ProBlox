@@ -166,11 +166,11 @@ fn command_of_the_server() -> anyhow::Result<Command> {
     let server = server_path();
     ensure!(
         server.is_file(),
-        tr("Install Roblox Studio in XylarBlox first.")
+        tr("Install Roblox Studio in ProBlox first.")
     );
     let runner = studio_runner(&state)
         .filter(Runner::is_installed)
-        .context("Rosemary isn't installed. Open XylarBlox once and install it.")?;
+        .context("Rosemary isn't installed. Open ProBlox once and install it.")?;
     let mut command = Command::new(runner.executable);
     command.arg(server);
     if let Some(prefix_directory) = prefix::directory_for(&state.prefix()) {

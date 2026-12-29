@@ -120,9 +120,9 @@ fn web_window_row(state: &AppState) -> adw::SwitchRow {
     let is_installed = backend::web_window_is_installed();
     row.set_sensitive(is_installed);
     row.set_subtitle(if is_installed {
-        tr("Helps when pages inside Roblox freeze or stay empty. Needs XylarBlox's Rosemary.")
+        tr("Helps when pages inside Roblox freeze or stay empty. Needs ProBlox's Rosemary.")
     } else {
-        tr("Not part of this build of XylarBlox.")
+        tr("Not part of this build of ProBlox.")
     });
     row
 }

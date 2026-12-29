@@ -29,7 +29,7 @@ pub fn replace(
 
     let staged = staged_path(running_appimage);
     progress.step(tr_format!(
-        "Fetching XylarBlox {version}",
+        "Fetching ProBlox {version}",
         version = update.version
     ));
     let installed = download_file(&update.url, &staged, progress)
@@ -111,23 +111,17 @@ mod tests {
     #[test]
     fn replaces_the_appimage_when_the_checksum_matches() {
         let sandbox = Sandbox::new("update-ok");
-        let running = sandbox.0.join("XylarBlox.AppImage");
+        let running = sandbox.0.join("ProBlox.AppImage");
         let staged = staged_path(&running);
         fs::write(&running, "old").unwrap();
         fs::write(&staged, "new").unwrap();
         let checksums = format!(
-            "{}  other-file\n{}  XylarBlox-v1-x86_64.AppImage\n",
+            "{}  other-file\n{}  ProBlox-v1-x86_64.AppImage\n",
             checksum_of(b"x"),
             checksum_of(b"new").to_ascii_uppercase()
         );
 
-        verify_and_install(
-            &staged,
-            &running,
-            "XylarBlox-v1-x86_64.AppImage",
-            &checksums,
-        )
-        .unwrap();
+        verify_and_install(&staged, &running, "ProBlox-v1-x86_64.AppImage", &checksums).unwrap();
 
         assert_eq!(fs::read(&running).unwrap(), b"new");
         assert!(!staged.exists());
@@ -140,16 +134,16 @@ mod tests {
     #[test]
     fn keeps_the_old_appimage_when_the_checksum_is_wrong_or_missing() {
         let sandbox = Sandbox::new("update-bad");
-        let running = sandbox.0.join("XylarBlox.AppImage");
+        let running = sandbox.0.join("ProBlox.AppImage");
         let staged = staged_path(&running);
         fs::write(&running, "old").unwrap();
         fs::write(&staged, "tampered").unwrap();
 
-        let wrong = format!("{}  XylarBlox-v1-x86_64.AppImage\n", checksum_of(b"new"));
+        let wrong = format!("{}  ProBlox-v1-x86_64.AppImage\n", checksum_of(b"new"));
         assert!(
-            verify_and_install(&staged, &running, "XylarBlox-v1-x86_64.AppImage", &wrong).is_err()
+            verify_and_install(&staged, &running, "ProBlox-v1-x86_64.AppImage", &wrong).is_err()
         );
-        assert!(verify_and_install(&staged, &running, "XylarBlox-v1-x86_64.AppImage", "").is_err());
+        assert!(verify_and_install(&staged, &running, "ProBlox-v1-x86_64.AppImage", "").is_err());
         assert_eq!(fs::read(&running).unwrap(), b"old");
     }
 
@@ -165,8 +159,8 @@ mod tests {
     #[test]
     fn stages_beside_the_appimage_on_the_same_filesystem() {
         assert_eq!(
-            staged_path(Path::new("/home/me/Apps/XylarBlox.AppImage")),
-            Path::new("/home/me/Apps/.XylarBlox.AppImage.update")
+            staged_path(Path::new("/home/me/Apps/ProBlox.AppImage")),
+            Path::new("/home/me/Apps/.ProBlox.AppImage.update")
         );
     }
 }

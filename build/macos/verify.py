@@ -1,4 +1,4 @@
-"""Verify that a packaged XylarBlox.app is self-contained for one architecture."""
+"""Verify that a packaged ProBlox.app is self-contained for one architecture."""
 import plistlib
 import sys
 from pathlib import Path
@@ -8,7 +8,7 @@ from dependencies import architectures, minimum_macos, verify, version_tuple
 
 def main():
     if len(sys.argv) != 2:
-        raise SystemExit("Usage: verify.py /path/to/XylarBlox.app")
+        raise SystemExit("Usage: verify.py /path/to/ProBlox.app")
     app = Path(sys.argv[1])
     contents = app / "Contents"
     executable = contents / "MacOS/xylarblox"

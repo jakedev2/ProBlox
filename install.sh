@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPOSITORY=${XYLARBLOX_REPOSITORY:-XylarBloxHQ/XylarBlox}
+REPOSITORY=${XYLARBLOX_REPOSITORY:-jakedev2/ProBlox}
 API_URL=${XYLARBLOX_API_URL:-https://api.github.com}
 DOWNLOAD_URL=${XYLARBLOX_DOWNLOAD_URL:-https://github.com}
 FLATHUB_REPOSITORY=https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -12,7 +12,7 @@ BIN_HOME=${XDG_BIN_HOME:-$HOME/.local/bin}
 DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
 CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
 CACHE_HOME=${XDG_CACHE_HOME:-$HOME/.cache}
-APPIMAGE_PATH=$BIN_HOME/XylarBlox.AppImage
+APPIMAGE_PATH=$BIN_HOME/ProBlox.AppImage
 NATIVE_PATH=$BIN_HOME/xylarblox
 SOURCE_DIRECTORY=$DATA_HOME/xylarblox/source
 
@@ -29,23 +29,23 @@ temporary_files=()
 
 usage() {
     cat <<'USAGE'
-XylarBlox installer
+ProBlox installer
 
   curl -fsSL https://xylarbloxhq.org/install.sh | bash
   curl -fsSL https://xylarbloxhq.org/install.sh | bash -s -- [options]
 
-Installs the newest XylarBlox as an AppImage in ~/.local/bin and adds it to the
+Installs the newest ProBlox as an AppImage in ~/.local/bin and adds it to the
 app menu. Run it again to update.
 
 Options:
   --flatpak        install the Flatpak bundle instead (needs flatpak)
   --tarball        install the prebuilt binary instead (needs GTK 4.18 and
                    libadwaita 1.7 on this computer)
-  --native         build XylarBlox on this computer instead (needs git, Rust 1.85,
+  --native         build ProBlox on this computer instead (needs git, Rust 1.85,
                    a C compiler, GTK 4.18 and libadwaita 1.7 with headers)
   --version TAG    install that release, for example v0.50.0-alpha.3
-  --uninstall      remove XylarBlox but keep its data and your Roblox sign-in
-  --purge          with --uninstall, also delete XylarBlox's data and sign-in
+  --uninstall      remove ProBlox but keep its data and your Roblox sign-in
+  --purge          with --uninstall, also delete ProBlox's data and sign-in
   -h, --help       show this help
 USAGE
 }
@@ -70,7 +70,7 @@ make_temporary() {
 }
 
 check_machine() {
-    [ "$(uname -m)" = x86_64 ] || fail "XylarBlox only has x86_64 builds, and this is $(uname -m)."
+    [ "$(uname -m)" = x86_64 ] || fail "ProBlox only has x86_64 builds, and this is $(uname -m)."
     need curl "Install it with your package manager and run this again."
 }
 
@@ -78,11 +78,11 @@ latest_tag() {
     local listing found
     listing=$(curl -fsSL -H 'Accept: application/vnd.github+json' \
         "$API_URL/repos/$REPOSITORY/releases?per_page=10") \
-        || fail "could not look up XylarBlox's releases. Check your connection."
+        || fail "could not look up ProBlox's releases. Check your connection."
     found=$(printf '%s\n' "$listing" \
         | grep -o '"tag_name"[[:space:]]*:[[:space:]]*"[^"]*"' | head -n 1 \
         | sed 's/.*:[[:space:]]*"\(.*\)"/\1/')
-    [ -n "$found" ] || fail "no XylarBlox release was found."
+    [ -n "$found" ] || fail "no ProBlox release was found."
     printf '%s\n' "$found"
 }
 
@@ -98,7 +98,7 @@ release_url() {
 download_verified() {
     local name=$1 destination=$2 checksums expected actual partial
     checksums=$(curl -fsSL "$(release_url)/SHA256SUMS") \
-        || fail "$tag has no SHA256SUMS, so XylarBlox will not install it."
+        || fail "$tag has no SHA256SUMS, so ProBlox will not install it."
     expected=$(printf '%s\n' "$checksums" | awk -v name="$name" \
         '{ file = $2; sub(/^\*/, "", file) } file == name { print $1; exit }')
     [ -n "$expected" ] || fail "the checksums of $tag do not list $name."
@@ -123,7 +123,7 @@ write_menu_entry() {
     cat > "$DATA_HOME/applications/$DESKTOP_FILE_NAME" <<ENTRY
 [Desktop Entry]
 Type=Application
-Name=XylarBlox
+Name=ProBlox
 Comment=Play Roblox on Linux
 Exec=$(quote_for_exec "$executable")
 Icon=$([ -f "$icon" ] && printf '%s' "$icon" || printf '%s' org.xylarblox.XylarBlox)
@@ -147,13 +147,13 @@ extract_icon() {
 
 install_appimage() {
     mkdir -p "$BIN_HOME"
-    say "Downloading XylarBlox $tag"
-    download_verified "XylarBlox-$tag-x86_64.AppImage" "$APPIMAGE_PATH"
+    say "Downloading ProBlox $tag"
+    download_verified "ProBlox-$tag-x86_64.AppImage" "$APPIMAGE_PATH"
     extract_icon
     write_menu_entry "$APPIMAGE_PATH"
     say "Installed $APPIMAGE_PATH"
     if ! command -v fusermount >/dev/null 2>&1 && ! command -v fusermount3 >/dev/null 2>&1; then
-        say "AppImages need FUSE. Install fuse2 (libfuse2), or start XylarBlox with APPIMAGE_EXTRACT_AND_RUN=1."
+        say "AppImages need FUSE. Install fuse2 (libfuse2), or start ProBlox with APPIMAGE_EXTRACT_AND_RUN=1."
     fi
 }
 
@@ -161,9 +161,9 @@ install_flatpak() {
     need flatpak "Install it with your package manager and run this again."
     local bundle
     mkdir -p "$CACHE_HOME/xylarblox"
-    bundle=$CACHE_HOME/xylarblox/XylarBlox-$tag-x86_64.flatpak
-    say "Downloading XylarBlox $tag"
-    download_verified "XylarBlox-$tag-x86_64.flatpak" "$bundle"
+    bundle=$CACHE_HOME/xylarblox/ProBlox-$tag-x86_64.flatpak
+    say "Downloading ProBlox $tag"
+    download_verified "ProBlox-$tag-x86_64.flatpak" "$bundle"
     flatpak remote-add --user --if-not-exists flathub "$FLATHUB_REPOSITORY" \
         || fail "could not add Flathub, which the Flatpak needs for its runtime."
     flatpak install --user --bundle -y --noninteractive "$bundle" \
@@ -176,15 +176,15 @@ install_tarball() {
     need tar "Install it with your package manager and run this again."
     local archive work unpacked missing
     mkdir -p "$CACHE_HOME/xylarblox" "$BIN_HOME" "$DATA_HOME/xylarblox/icons"
-    archive=$CACHE_HOME/xylarblox/XylarBlox-$tag-x86_64.tar.gz
-    say "Downloading XylarBlox $tag"
-    download_verified "XylarBlox-$tag-x86_64.tar.gz" "$archive"
+    archive=$CACHE_HOME/xylarblox/ProBlox-$tag-x86_64.tar.gz
+    say "Downloading ProBlox $tag"
+    download_verified "ProBlox-$tag-x86_64.tar.gz" "$archive"
 
     make_temporary -d
     work=$temporary_path
-    tar -xzf "$archive" -C "$work" || fail "could not unpack XylarBlox-$tag-x86_64.tar.gz."
-    unpacked=$work/XylarBlox-x86_64
-    [ -f "$unpacked/bin/xylarblox" ] || fail "XylarBlox-$tag-x86_64.tar.gz has no XylarBlox in it."
+    tar -xzf "$archive" -C "$work" || fail "could not unpack ProBlox-$tag-x86_64.tar.gz."
+    unpacked=$work/ProBlox-x86_64
+    [ -f "$unpacked/bin/xylarblox" ] || fail "ProBlox-$tag-x86_64.tar.gz has no ProBlox in it."
 
     install -m 755 -- "$unpacked/bin/xylarblox" "$NATIVE_PATH"
     install -m 644 -- "$unpacked/share/icons/hicolor/256x256/apps/org.xylarblox.XylarBlox.png" \
@@ -196,7 +196,7 @@ install_tarball() {
     if command -v ldd >/dev/null 2>&1; then
         missing=$(ldd "$NATIVE_PATH" 2>/dev/null | awk '/not found/ { print $1 }')
         if [ -n "$missing" ]; then
-            say "XylarBlox won't start until these libraries are installed:"
+            say "ProBlox won't start until these libraries are installed:"
             printf '%s\n' "$missing" | sed 's/^/    - /'
             say "Install GTK $MINIMUM_GTK and libadwaita $MINIMUM_LIBADWAITA or newer, or use the AppImage."
         fi
@@ -225,7 +225,7 @@ install_native() {
     local problems
     problems=$(native_problems)
     if [ -n "$problems" ]; then
-        printf 'This computer cannot build XylarBlox yet:\n' >&2
+        printf 'This computer cannot build ProBlox yet:\n' >&2
         printf '%s\n' "$problems" | sed 's/^/  - /' >&2
         fail "install those, or use the AppImage."
     fi
@@ -233,14 +233,14 @@ install_native() {
     if [ -d "$SOURCE_DIRECTORY/.git" ]; then
         git -C "$SOURCE_DIRECTORY" fetch --depth 1 origin "refs/tags/$tag:refs/tags/$tag" \
             && git -C "$SOURCE_DIRECTORY" checkout -q "$tag" \
-            || fail "could not fetch XylarBlox $tag."
+            || fail "could not fetch ProBlox $tag."
     else
         mkdir -p "$(dirname "$SOURCE_DIRECTORY")"
         git clone --depth 1 --branch "$tag" "$DOWNLOAD_URL/$REPOSITORY.git" "$SOURCE_DIRECTORY" \
-            || fail "could not download XylarBlox $tag."
+            || fail "could not download ProBlox $tag."
     fi
 
-    say "Building XylarBlox $tag. This takes a few minutes."
+    say "Building ProBlox $tag. This takes a few minutes."
     (cd "$SOURCE_DIRECTORY" && cargo build --release --locked) || fail "the build failed."
     mkdir -p "$BIN_HOME"
     install -m 755 "$SOURCE_DIRECTORY/target/release/xylarblox" "$NATIVE_PATH"
@@ -276,7 +276,7 @@ uninstall() {
     fi
     if [ "$purge" -eq 1 ]; then
         rm -rf -- "$DATA_HOME/xylarblox" "$CONFIG_HOME/xylarblox" "$CACHE_HOME/xylarblox"
-        say "Deleted XylarBlox's data, settings and Roblox sign-in"
+        say "Deleted ProBlox's data, settings and Roblox sign-in"
     else
         say "Kept $DATA_HOME/xylarblox (your Roblox sign-in). Add --purge to delete it."
     fi
@@ -342,7 +342,7 @@ main() {
     esac
     mention_old_xylarblox
     mention_path
-    say "Open XylarBlox from your app menu."
+    say "Open ProBlox from your app menu."
 }
 
 main "$@"

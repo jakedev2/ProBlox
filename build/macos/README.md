@@ -8,7 +8,7 @@ On a Mac with Rust, Python 3.11+, pkg-config and GTK4 4.18+ development librarie
 bash build/macos/build.sh
 ```
 
-The script tests and builds the host architecture, verifies the Mach-O architecture, and writes target/dist/XylarBlox-macOS-arm64.zip or target/dist/XylarBlox-macOS-x86_64.zip. Dependencies must match the host architecture. The macOS workflow performs these steps on separate Apple Silicon and Intel runners.
+The script tests and builds the host architecture, verifies the Mach-O architecture, and writes target/dist/ProBlox-macOS-arm64.zip or target/dist/ProBlox-macOS-x86_64.zip. Dependencies must match the host architecture. The macOS workflow performs these steps on separate Apple Silicon and Intel runners.
 
 Packages bundle GTK4, libadwaita and their runtime libraries and data. Current binaries require macOS 15+. Bundles are ad-hoc signed when a signing tool is available. Native execution still requires testing on Intel and Apple Silicon.
 

@@ -8,7 +8,7 @@ pub fn confirm_closing_roblox(parent: &impl IsA<gtk::Widget>, on_confirmed: impl
     let dialog = adw::AlertDialog::builder()
         .heading(tr("Quit Roblox as well?"))
         .body(tr(
-            "A game is still open, and it closes together with XylarBlox.",
+            "A game is still open, and it closes together with ProBlox.",
         ))
         .build();
     dialog.add_response(KEEP_PLAYING_RESPONSE, tr("Back to the game"));

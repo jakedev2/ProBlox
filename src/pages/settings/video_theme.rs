@@ -87,7 +87,7 @@ fn describe_missing_wallpaper(row: &adw::ActionRow, state: &AppState) {
     row.set_subtitle(if state.theme_video_awaited() {
         tr("Waiting for the download. The theme starts by itself when it's done")
     } else if downloads_can_be_watched() {
-        tr("Opens its page on MoeWalls. Press Download there and XylarBlox does the rest")
+        tr("Opens its page on MoeWalls. Press Download there and ProBlox does the rest")
     } else {
         tr("Opens its page on MoeWalls. Download the video there, then pick the file here")
     });

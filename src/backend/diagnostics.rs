@@ -61,7 +61,7 @@ fn collect(xylarblox_summary: &str, directory: &Path) -> anyhow::Result<PathBuf>
     let seconds = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_or(0, |elapsed| elapsed.as_secs());
-    let path = directory.join(format!("xylarblox-diagnostics-{seconds}.tar.gz"));
+    let path = directory.join(format!("problox-diagnostics-{seconds}.tar.gz"));
 
     let report = format!(
         "{}\n{}\nEnvironment\n{}",

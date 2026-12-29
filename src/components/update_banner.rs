@@ -26,7 +26,7 @@ pub fn update_banner(state: &AppState) -> adw::Banner {
 
 fn show_update(banner: &adw::Banner, state: &AppState) {
     let version = state.available_update();
-    banner.set_title(&tr_format!("XylarBlox {version} is out", version = version));
+    banner.set_title(&tr_format!("ProBlox {version} is out", version = version));
     banner.set_revealed(!version.is_empty());
     banner.set_sensitive(!state.busy());
 }

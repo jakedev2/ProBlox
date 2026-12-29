@@ -47,8 +47,8 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: XylarBlox-x86_64.AppImage
-          path: build/appimage/XylarBlox-x86_64.AppImage
+          name: ProBlox-x86_64.AppImage
+          path: build/appimage/ProBlox-x86_64.AppImage
           if-no-files-found: error
 
   older-systems:
@@ -82,19 +82,19 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: XylarBlox-x86_64.AppImage
+          name: ProBlox-x86_64.AppImage
 
       - name: Open and draw the window
         run: |
           getconf GNU_LIBC_VERSION
-          chmod +x XylarBlox-x86_64.AppImage
-          ./XylarBlox-x86_64.AppImage --hardware-report
+          chmod +x ProBlox-x86_64.AppImage
+          ./ProBlox-x86_64.AppImage --hardware-report
           Xvfb :99 -screen 0 1280x900x24 &
           export DISPLAY=:99
           sleep 2
-          dbus-run-session ./XylarBlox-x86_64.AppImage > xylarblox.log 2>&1 &
+          dbus-run-session ./ProBlox-x86_64.AppImage > xylarblox.log 2>&1 &
           for attempt in $(seq 30); do
-            xdotool search --onlyvisible --name XylarBlox && break
+            xdotool search --onlyvisible --name ProBlox && break
             sleep 1
           done
           sleep 10
@@ -105,7 +105,7 @@ jobs:
       - name: Play a video theme
         env:
           SCREENSHOT: video.png
-        run: ./tests/video_theme/plays.sh ./XylarBlox-x86_64.AppImage
+        run: ./tests/video_theme/plays.sh ./ProBlox-x86_64.AppImage
 
       - uses: actions/upload-artifact@v7
         if: always()

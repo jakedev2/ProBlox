@@ -11,7 +11,7 @@ use std::cell::RefCell;
 pub fn integration_section(state: &AppState) -> gtk::Box {
     let handlers_group = adw::PreferencesGroup::builder()
         .title(tr("Default app"))
-        .description(tr("Choose what your system hands over to XylarBlox."))
+        .description(tr("Choose what your system hands over to ProBlox."))
         .build();
     for handler in Handler::ALL {
         handlers_group.add(&handler_row(state, handler));

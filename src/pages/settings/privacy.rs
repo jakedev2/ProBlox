@@ -44,7 +44,7 @@ fn protection_group(state: &AppState) -> adw::PreferencesGroup {
 fn confirm_links_row(state: &AppState) -> adw::SwitchRow {
     let row = switch_row(state, "confirm-links", tr("Ask before opening links"));
     row.set_subtitle(if cfg!(windows) {
-        tr("Websites can't start Roblox or Studio without your OK. Works for the links XylarBlox handles, under Integration")
+        tr("Websites can't start Roblox or Studio without your OK. Works for the links ProBlox handles, under Integration")
     } else {
         tr("Websites can't start Roblox or Studio without your OK")
     });
@@ -70,7 +70,7 @@ fn protection_group(state: &AppState) -> adw::PreferencesGroup {
         .sync_create()
         .build();
 
-    let folders_row = switch_row(state, "lock-data-folders", tr("Lock XylarBlox's folders"));
+    let folders_row = switch_row(state, "lock-data-folders", tr("Lock ProBlox's folders"));
     folders_row.set_subtitle(tr(
         "Other accounts on this computer can't read your saved Roblox session",
     ));

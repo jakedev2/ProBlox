@@ -7,7 +7,7 @@ use std::time::Duration;
 use ureq::Agent;
 use ureq::http::Response;
 
-const USER_AGENT: &str = "XylarBlox";
+const USER_AGENT: &str = "ProBlox";
 const ANSWER_TIMEOUT: Duration = Duration::from_secs(15);
 const CSRF_HEADER: &str = "x-csrf-token";
 const CHALLENGE_HEADER: &str = "rblx-challenge-id";

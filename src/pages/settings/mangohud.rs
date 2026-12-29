@@ -29,7 +29,7 @@ fn show_flatpak_install_dialog(row: &adw::SwitchRow) {
     let dialog = adw::AlertDialog::builder()
         .heading(tr("MangoHud needs a Flatpak extension"))
         .body(tr_format!(
-            "Your system's MangoHud isn't reachable from a Flatpak. Add the extension, then reopen XylarBlox:\n\n{command}", command = FLATPAK_INSTALL_COMMAND
+            "Your system's MangoHud isn't reachable from a Flatpak. Add the extension, then reopen ProBlox:\n\n{command}", command = FLATPAK_INSTALL_COMMAND
         ))
         .build();
     dialog.add_response(CLOSE_RESPONSE, tr("Close"));

@@ -10,7 +10,7 @@ pub fn session_group(state: &AppState) -> adw::PreferencesGroup {
         tr("Get out of the way"),
     );
     hide_row.set_subtitle(tr(
-        "The window closes when Roblox opens, and XylarBlox ends with the game",
+        "The window closes when Roblox opens, and ProBlox ends with the game",
     ));
 
     let reopen_row = switch_row(state, "open-after-exit", tr("Come back after the game"));

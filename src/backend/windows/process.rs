@@ -201,7 +201,7 @@ pub fn make_room_for_roblox(roblox_is_open: bool) {
         .and_then(|()| set_speed(GetCurrentProcess(), speed))
     };
     if let Err(error) = changed {
-        eprintln!("XylarBlox kept its own priority: {error}");
+        eprintln!("ProBlox kept its own priority: {error}");
     }
 }
 

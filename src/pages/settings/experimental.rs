@@ -8,7 +8,7 @@ use adw::prelude::*;
 use gtk::glib;
 
 const WHAT_IT_IS: &str = translatable(
-    "Play opens a light menu made by XylarBlox instead of Roblox's own home. Roblox only starts when you pick a game. Nothing inside Roblox is changed.",
+    "Play opens a light menu made by ProBlox instead of Roblox's own home. Roblox only starts when you pick a game. Nothing inside Roblox is changed.",
 );
 const WHAT_RESETTING_DOES: &str = translatable(
     "Restoring makes Play open Roblox again. Resetting also forgets every choice you made in the menu.",

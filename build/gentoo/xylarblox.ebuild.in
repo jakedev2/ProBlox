@@ -7,9 +7,10 @@ CRATES="
 inherit cargo desktop xdg
 
 DESCRIPTION="Roblox bootstrapper that runs the macOS client on Linux"
-HOMEPAGE="https://github.com/XylarBloxHQ/XylarBlox"
+HOMEPAGE="https://github.com/jakedev2/ProBlox"
+S="${WORKDIR}/ProBlox-${PV}"
 SRC_URI="
-	https://github.com/XylarBloxHQ/XylarBlox/archive/v${PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/jakedev2/ProBlox/archive/v${PV}.tar.gz -> ${P}.tar.gz
 	${CARGO_CRATE_URIS}
 "
 

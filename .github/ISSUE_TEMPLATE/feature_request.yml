@@ -1,11 +1,11 @@
 name: Feature request
-description: Suggest something new for XylarBlox
+description: Suggest something new for ProBlox
 type: Feature
 body:
   - type: textarea
     id: description
     attributes:
       label: Description
-      description: What would you like XylarBlox to do, and why would it help you?
+      description: What would you like ProBlox to do, and why would it help you?
     validations:
       required: true

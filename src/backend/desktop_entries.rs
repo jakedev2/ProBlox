@@ -38,14 +38,14 @@ impl Launcher {
     fn current() -> anyhow::Result<Self> {
         if is_running_in_flatpak() {
             let app_id =
-                std::env::var("FLATPAK_ID").context("Couldn't find XylarBlox's Flatpak ID")?;
+                std::env::var("FLATPAK_ID").context("Couldn't find ProBlox's Flatpak ID")?;
             return Ok(Self::Flatpak { app_id });
         }
         match installed_launcher().or_else(updater::running_appimage) {
             Some(launcher) => Ok(Self::Executable(launcher)),
             None => std::env::current_exe()
                 .map(Self::Executable)
-                .context("Couldn't find XylarBlox's executable"),
+                .context("Couldn't find ProBlox's executable"),
         }
     }
 }
@@ -204,8 +204,8 @@ impl Shortcut {
         let (file_name, name, description, command_line_option) = match self {
             Self::XylarBlox => (
                 "org.xylarblox.XylarBlox.desktop",
-                "XylarBlox",
-                tr("Shows the XylarBlox window"),
+                "ProBlox",
+                tr("Shows the ProBlox window"),
                 None,
             ),
             Self::Roblox => (
@@ -366,20 +366,20 @@ mod tests {
 
     #[test]
     fn appimage_entries_start_the_appimage_itself() {
-        let launcher = Launcher::Executable(PathBuf::from("/home/someone/Apps/XylarBlox.AppImage"));
+        let launcher = Launcher::Executable(PathBuf::from("/home/someone/Apps/ProBlox.AppImage"));
         assert_eq!(
             entry(Opens::Link, Some("--roblox")).exec(&launcher),
-            "/home/someone/Apps/XylarBlox.AppImage --roblox %u"
+            "/home/someone/Apps/ProBlox.AppImage --roblox %u"
         );
     }
 
     #[test]
     fn paths_with_spaces_are_quoted() {
         let launcher =
-            Launcher::Executable(PathBuf::from("/home/someone/My Apps/XylarBlox.AppImage"));
+            Launcher::Executable(PathBuf::from("/home/someone/My Apps/ProBlox.AppImage"));
         assert_eq!(
             entry(Opens::File, Some("--studio")).exec(&launcher),
-            "\"/home/someone/My Apps/XylarBlox.AppImage\" --studio %f"
+            "\"/home/someone/My Apps/ProBlox.AppImage\" --studio %f"
         );
     }
 

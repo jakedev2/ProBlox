@@ -18,7 +18,7 @@ pub fn close_roblox_above_the_limit(state: &AppState, process_group: i32) {
         if is_over(state.memory_limit_mb(), process_group) {
             super::stop(&state);
             state.report_error(tr(
-                "Roblox went over your memory limit, so XylarBlox closed it.",
+                "Roblox went over your memory limit, so ProBlox closed it.",
             ));
             return glib::ControlFlow::Break;
         }

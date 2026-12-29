@@ -3,7 +3,7 @@ script=${1:-$(dirname "$0")/../install.sh}
 srv=$(mktemp -d); home=$(mktemp -d); fakebin=$(mktemp -d)
 pass=0; failed=0
 check() { if [ "$2" = ok ]; then pass=$((pass+1)); echo "  PASS  $1"; else failed=$((failed+1)); echo "  FAIL  $1  ($2)"; fi; }
-tag=v9.9.9; name=XylarBlox-$tag-x86_64.AppImage
+tag=v9.9.9; name=ProBlox-$tag-x86_64.AppImage
 mkdir -p "$srv/repos/Q/r" "$srv/Q/r/releases/download/$tag"
 printf '[{"tag_name": "%s", "prerelease": true}, {"tag_name": "v1.0.0"}]' "$tag" > "$srv/repos/Q/r/releases"
 printf 'fake appimage bytes' > "$srv/Q/r/releases/download/$tag/$name"
@@ -13,13 +13,13 @@ port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); pr
 (cd "$srv" && python3 -u -m http.server "$port" --bind 127.0.0.1 >"$srv.log" 2>&1 & echo $! > "$srv.pid")
 for _ in 1 2 3 4 5 6 7 8 9 10; do curl -fs -o /dev/null "http://127.0.0.1:$port/" && break; sleep 0.5; done
 run() { env HOME="$home" XYLARBLOX_REPOSITORY=Q/r XYLARBLOX_API_URL=http://127.0.0.1:$port XYLARBLOX_DOWNLOAD_URL=http://127.0.0.1:$port "$@" 2>&1; }
-installed="$home/.local/bin/XylarBlox.AppImage"
+installed="$home/.local/bin/ProBlox.AppImage"
 
 out=$(run bash "$script"); [ -x "$installed" ] && [ "$(cat $installed)" = "fake appimage bytes" ] && echo "$out" | grep -q "v9.9.9" && check "installs the first (newest) release listed, executable" ok || check "installs newest" "$out"
 out=$(run bash "$script"); [ -x "$installed" ] && check "running again updates in place" ok || check "rerun" "$out"
 
 printf 'ORIGINAL' > "$installed"; echo "0000000000000000000000000000000000000000000000000000000000000000  $name" > "$srv/Q/r/releases/download/$tag/SHA256SUMS"
-out=$(run bash "$script"); rc=$?; [ $rc -ne 0 ] && echo "$out" | grep -q "does not match its checksum" && [ "$(cat $installed)" = ORIGINAL ] && ! ls "$home/.local/bin" | grep -q "XylarBlox.AppImage\." && check "bad checksum: refuses, keeps the old file, leaves no temp file" ok || check "bad checksum" "rc=$rc $out"
+out=$(run bash "$script"); rc=$?; [ $rc -ne 0 ] && echo "$out" | grep -q "does not match its checksum" && [ "$(cat $installed)" = ORIGINAL ] && ! ls "$home/.local/bin" | grep -q "ProBlox.AppImage\." && check "bad checksum: refuses, keeps the old file, leaves no temp file" ok || check "bad checksum" "rc=$rc $out"
 
 rm "$srv/Q/r/releases/download/$tag/SHA256SUMS"
 out=$(run bash "$script"); [ $? -ne 0 ] && echo "$out" | grep -q "no SHA256SUMS" && check "missing SHA256SUMS: refuses" ok || check "missing sums" "$out"
@@ -28,7 +28,7 @@ out=$(run bash "$script"); [ $? -ne 0 ] && echo "$out" | grep -q "do not list" &
 printf '%s  %s\n' "$sum" "$name" > "$srv/Q/r/releases/download/$tag/SHA256SUMS"
 
 printf '[]' > "$srv/repos/Q/r/releases"
-out=$(run bash "$script"); [ $? -ne 0 ] && echo "$out" | grep -q "no XylarBlox release" && check "no releases: clear error" ok || check "no releases" "$out"
+out=$(run bash "$script"); [ $? -ne 0 ] && echo "$out" | grep -q "no ProBlox release" && check "no releases: clear error" ok || check "no releases" "$out"
 printf '[{"tag_name": "%s"}]' "$tag" > "$srv/repos/Q/r/releases"
 out=$(run env XYLARBLOX_API_URL=http://127.0.0.1:1 bash "$script"); [ $? -ne 0 ] && echo "$out" | grep -q "could not look up" && check "unreachable API: clear error" ok || check "api down" "$out"
 
@@ -53,7 +53,7 @@ out=$(run bash "$script" --uninstall); [ ! -e "$installed" ] && [ -f "$home/.loc
 out=$(run bash "$script" --uninstall --purge); [ ! -e "$home/.local/share/xylarblox" ] && [ ! -e "$home/.config/xylarblox" ] && check "--uninstall --purge deletes data and sign-in" ok || check "purge" "$out"
 out=$(run bash "$script" --uninstall); [ $? -eq 0 ] && check "uninstalling when nothing is installed is not an error" ok || check "noop uninstall" "$out"
 
-out=$(cat "$script" | run bash -s -- --help); echo "$out" | grep -q "XylarBlox installer" && check "works when piped into bash (curl | bash)" ok || check "pipe" "$out"
+out=$(cat "$script" | run bash -s -- --help); echo "$out" | grep -q "ProBlox installer" && check "works when piped into bash (curl | bash)" ok || check "pipe" "$out"
 mkdir -p "$home/.local/share/XylarBloxHQ/launcher"; touch "$home/.local/share/XylarBloxHQ/launcher/xylarbloxhq-launcher"
 out=$(run bash "$script"); echo "$out" | grep -q "old XylarBlox is still installed" && check "mentions an old XylarBlox when one is installed" ok || check "old mention" "$out"
 

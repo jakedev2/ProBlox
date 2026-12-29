@@ -183,7 +183,7 @@ fn extra_options(text: &str) -> anyhow::Result<Vec<String>> {
         .context("A quote in the Gamescope options is missing its closing pair.")?;
     anyhow::ensure!(
         !options.iter().any(|option| option == "--"),
-        "Leave out -- from the Gamescope options. XylarBlox adds it for you."
+        "Leave out -- from the Gamescope options. ProBlox adds it for you."
     );
     Ok(options)
 }

@@ -35,7 +35,7 @@ pub fn clear(state: &AppState, when_finished: impl FnOnce(u64) + 'static) {
     }
     let Some(prefix_directory) = prefix::directory_for(&state.prefix()) else {
         state.report_error(tr(
-            "Only the cache of the prefix XylarBlox manages can be cleared.",
+            "Only the cache of the prefix ProBlox manages can be cleared.",
         ));
         return;
     };

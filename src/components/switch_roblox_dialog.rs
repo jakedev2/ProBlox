@@ -14,7 +14,7 @@ pub fn ask_before_switching(
     let running = running.name();
     let dialog = adw::AlertDialog::builder()
         .heading(tr_format!("{running} is already open", running = running))
-        .body(tr_format!("XylarBlox can close it and open {destination} instead. Whatever you haven't saved is lost.", destination = destination))
+        .body(tr_format!("ProBlox can close it and open {destination} instead. Whatever you haven't saved is lost.", destination = destination))
         .build();
     dialog.add_response(STAY_RESPONSE, tr("Stay here"));
     dialog.add_response(SWITCH_RESPONSE, tr("Close and open"));

@@ -18,7 +18,7 @@ pub fn language_row(state: &AppState) -> adw::ComboRow {
     #[cfg(target_os = "linux")]
     restart_when_the_language_changes(&row, state);
     #[cfg(not(target_os = "linux"))]
-    row.set_subtitle(tr("Changes the next time XylarBlox starts"));
+    row.set_subtitle(tr("Changes the next time ProBlox starts"));
     row
 }
 
@@ -30,9 +30,9 @@ fn restart_when_the_language_changes(row: &adw::ComboRow, state: &AppState) {
             #[weak]
             row,
             move |state| row.set_subtitle(if can_restart(state) {
-                tr("XylarBlox reopens in the new language")
+                tr("ProBlox reopens in the new language")
             } else {
-                tr("Changes the next time XylarBlox starts")
+                tr("Changes the next time ProBlox starts")
             })
         ),
     );

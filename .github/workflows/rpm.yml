@@ -33,8 +33,8 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: XylarBlox-x86_64.rpm
-          path: build/rpm/XylarBlox-*.rpm
+          name: ProBlox-x86_64.rpm
+          path: build/rpm/ProBlox-*.rpm
           if-no-files-found: error
 
   install:
@@ -48,12 +48,12 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: XylarBlox-x86_64.rpm
+          name: ProBlox-x86_64.rpm
 
       - name: Install and start
         run: |
-          dnf install -y ./XylarBlox-*.rpm
-          rpm -qp --requires ./XylarBlox-*.rpm
+          dnf install -y ./ProBlox-*.rpm
+          rpm -qp --requires ./ProBlox-*.rpm
           xylarblox --hardware-report
 
       - name: Play a video theme

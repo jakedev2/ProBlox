@@ -209,7 +209,7 @@ pub fn video_backdrop(state: &AppState) -> gtk::Picture {
 
 fn reason_for_failure(video: &gtk::MediaFile) -> &'static str {
     if video.type_().name() == GTK_WITHOUT_VIDEO_SUPPORT {
-        tr("Your system's GTK can't play videos. The AppImage of XylarBlox can.")
+        tr("Your system's GTK can't play videos. The AppImage of ProBlox can.")
     } else {
         tr(
             "This video can't be played here. Try an MP4 or WebM, or install GStreamer's video plugins (gst-plugins-good and gst-libav).",

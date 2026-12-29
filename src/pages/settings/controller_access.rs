@@ -71,12 +71,12 @@ fn show_controller_access_dialog(row: &adw::SwitchRow, allow_controllers: bool, 
     let (heading, body) = if allow_controllers {
         (
             tr("Grant access to controllers"),
-            tr("Paste this into a terminal, then reopen XylarBlox to play with a controller:"),
+            tr("Paste this into a terminal, then reopen ProBlox to play with a controller:"),
         )
     } else {
         (
             tr("Revoke access to controllers"),
-            tr("Paste this into a terminal to hide your devices again, then reopen XylarBlox:"),
+            tr("Paste this into a terminal to hide your devices again, then reopen ProBlox:"),
         )
     };
 

@@ -1,11 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/XylarBloxDARK.png">
-  <img src="assets/XylarBloxWHITE.png" alt="XylarBlox logo" width="128">
-</picture>
+<img src="data/icons/hicolor/256x256/apps/org.xylarblox.XylarBlox.png" alt="ProBlox logo" width="128">
 
-# XylarBlox
+# ProBlox
 
 **Roblox and Roblox Studio on Linux and Windows, with a launcher you'll want to look at.**
 
@@ -17,11 +14,11 @@
 
 [Install](#install) · [Themes](#themes) · [Features](#features) · [Build](docs/building.md) · [Help](#help)
 
-<img src="assets/screenshots/launcher.png" alt="The XylarBlox home page and settings" width="860">
+<img src="assets/screenshots/problox-windows.png" alt="ProBlox on Windows" width="720">
 
 </div>
 
-On Linux, XylarBlox downloads the macOS Roblox client, keeps it up to date and runs it through [Rosemary](https://github.com/microlift/rosemary). On Windows, it opens the Roblox you already have and adds its own settings, mods and performance options. You press one button and play.
+On Linux, ProBlox downloads the macOS Roblox client, keeps it up to date and runs it through [Rosemary](https://github.com/microlift/rosemary). On Windows, it opens the Roblox you already have and adds its own settings, mods and performance options. You press one button and play.
 
 ## Install
 
@@ -29,18 +26,18 @@ Download the file for your system from [ProBlox releases](https://github.com/jak
 
 | System | File | How to install it |
 | --- | --- | --- |
-| Fedora 44 or newer | `.rpm` | `sudo dnf install ./XylarBlox-v*-x86_64.rpm` |
-| Ubuntu 24.04 or newer, Linux Mint 22 or newer | `.deb` | `sudo apt install ./XylarBlox-v*-amd64.deb` |
-| Arch, CachyOS, EndeavourOS and Manjaro | `.pkg.tar.zst` | `sudo pacman -U ./XylarBlox-v*-x86_64.pkg.tar.zst` |
-| Linux Mint 21, Ubuntu 22.04 and most other distributions | `.AppImage` | `chmod +x XylarBlox-v*.AppImage`, then open it |
-| Windows 10 and 11 | `XylarBlox-v*-Windows-x64.exe` | Run the installer, then open XylarBlox from Start. Needs Roblox from [roblox.com](https://www.roblox.com/download) |
+| Fedora 44 or newer | `.rpm` | `sudo dnf install ./ProBlox-v*-x86_64.rpm` |
+| Ubuntu 24.04 or newer, Linux Mint 22 or newer | `.deb` | `sudo apt install ./ProBlox-v*-amd64.deb` |
+| Arch, CachyOS, EndeavourOS and Manjaro | `.pkg.tar.zst` | `sudo pacman -U ./ProBlox-v*-x86_64.pkg.tar.zst` |
+| Linux Mint 21, Ubuntu 22.04 and most other distributions | `.AppImage` | `chmod +x ProBlox-v*.AppImage`, then open it |
+| Windows 10 and 11 | `ProBlox-v*-Windows-x64.exe` | Run the installer, then open ProBlox from Start. Needs Roblox from [roblox.com](https://www.roblox.com/download) |
 | Linux, by hand | `.tar.gz` | Unpack it and run `bin/xylarblox`. Needs GTK 4.18 and libadwaita 1.9 |
 
-Then start XylarBlox and press **Get Roblox**.
+Then start ProBlox and press **Get Roblox**.
 
-**The Windows version is experimental.** [XylarBlox on Windows](docs/windows.md) explains how to move from the ZIP version, what the launcher changes and how to remove it.
+**The Windows version is experimental.** [ProBlox on Windows](docs/windows.md) explains how to move from the ZIP version, what the launcher changes and how to remove it.
 
-On Gentoo, you can [compile XylarBlox and Rosemary for your own processor](docs/gentoo.md) with one command.
+On Gentoo, you can [compile ProBlox and Rosemary for your own processor](docs/gentoo.md) with one command.
 
 You can also [build it yourself](docs/building.md) as a Flatpak or with Nix.
 
@@ -48,7 +45,7 @@ You can also [build it yourself](docs/building.md) as a Flatpak or with Nix.
 
 Seven drawn looks everywhere, plus 13 video themes on Linux. The motion pauses while you play and follows your system's reduced animation setting.
 
-<img src="assets/screenshots/themes.webp" alt="The XylarBlox themes side by side" width="860">
+<img src="assets/screenshots/themes.webp" alt="The ProBlox themes side by side" width="860">
 
 | Theme | What it looks like |
 | --- | --- |
@@ -59,7 +56,7 @@ Seven drawn looks everywhere, plus 13 video themes on Linux. The motion pauses w
 | **White Sakura** | A white tree over misty water, with falling petals |
 | **Event Horizon** | A black hole and its spinning disk |
 | **Paper Tide** | Layers of gray paper moving like waves |
-| **9 video themes** (*Linux*) | Moving 4K wallpapers: Femme Soule, Marin Kitagawa, Weathering with You, 5 Centimeters per Second, Kyojuro Rengoku, Son Goku, Raphtalia, Doctor Doom and Mercedes SL65. The first time, XylarBlox opens the video's page on https://github.com/XylarBloxHQ/Community-Themes and picks up your download |
+| **9 video themes** (*Linux*) | Moving 4K wallpapers: Femme Soule, Marin Kitagawa, Weathering with You, 5 Centimeters per Second, Kyojuro Rengoku, Son Goku, Raphtalia, Doctor Doom and Mercedes SL65. The first time, ProBlox opens the video's page on https://github.com/XylarBloxHQ/Community-Themes and picks up your download |
 | **Your own video** (*Linux*) | Any MP4, WebM or MKV |
 
 Pick yours in **Settings → General → App theme**. Right below it, **Font → Wide** gives titles and buttons a broader look.
@@ -101,16 +98,16 @@ Most of these work on both systems. The ones marked *Linux* need Rosemary or Lin
 - Cut Roblox off from your keyring, SSH keys and other desktop services, and stop it leaving memory dumps (*Linux*)
 - Ask before a website opens Roblox
 - Keep no server history, and clean up after every session or sign out (*Linux*)
-- Lock XylarBlox's folders so other accounts on your computer can't read them (*Linux*)
+- Lock ProBlox's folders so other accounts on your computer can't read them (*Linux*)
 - Diagnostics archives leave out cookies and join tickets
 
-The [privacy policy](PRIVACY.md) lists every service XylarBlox contacts.
+The [privacy policy](PRIVACY.md) lists every service ProBlox contacts.
 
 ## Help
 
 - Ask on [Discord](https://discord.gg/CQ6Et3Kws7).
-- Found a bug? Create an archive in **Settings → General** with the diagnostics button and attach it to an [issue](https://github.com/XylarBloxHQ/XylarBlox/issues).
-- Looking for logs or mods? See [where XylarBlox keeps its files](docs/files.md).
+- Found a bug? Create an archive in **Settings → General** with the diagnostics button and attach it to an [issue](https://github.com/jakedev2/ProBlox/issues).
+- Looking for logs or mods? See [where ProBlox keeps its files](docs/files.md).
 - Trying the Custom Roblox UI beta? See [what it does and what it can't do](docs/custom-ui.md).
 
 ## Code signing policy
@@ -121,7 +118,7 @@ Windows release installers are unsigned. See the [code signing policy](docs/wind
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [AI usage policy](AI_USAGE_POLICY.md) first, then follow [the build guide](docs/building.md).
 
-Want XylarBlox in your language? [Translate it on Crowdin](https://crowdin.com/project/xylarblox), no coding needed.
+Want ProBlox in your language? [Translate it on Crowdin](https://crowdin.com/project/xylarblox), no coding needed.
 
 ## Contributors
 
@@ -142,13 +139,14 @@ Translated by:
 
 ## Credits
 
+- [XylarBlox](https://github.com/XylarBloxHQ/XylarBlox), the upstream launcher ProBlox is forked from
 - [Quadra](https://github.com/QuadraHQ/Quadra), the MIT-licensed launcher XylarBlox is based on
 - [Rosemary](https://github.com/microlift/rosemary), which runs macOS apps on Linux
-- [DLSS5VKLayer](https://github.com/bmitch87/DLSS5VKLayer) by bmitch87, the separate AGPL-3.0 project the experimental DLSS 5 option can turn on. XylarBlox doesn't include it, and isn't affiliated with NVIDIA
+- [DLSS5VKLayer](https://github.com/bmitch87/DLSS5VKLayer) by bmitch87, the separate AGPL-3.0 project the experimental DLSS 5 option can turn on. ProBlox doesn't include it, and isn't affiliated with NVIDIA
 - [GTK](https://gtk.org) and [libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/)
 
 ## License
 
-XylarBlox is licensed under [GPL-3.0-only](LICENSE). The parts that come from Quadra keep their [MIT license notice](LICENSE-QUADRA).
+ProBlox is licensed under [GPL-3.0-only](LICENSE). The parts that come from Quadra keep their [MIT license notice](LICENSE-QUADRA).
 
-XylarBlox isn't affiliated with or endorsed by Roblox Corporation.
+ProBlox isn't affiliated with or endorsed by Roblox Corporation.

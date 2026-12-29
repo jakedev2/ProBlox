@@ -12,7 +12,7 @@ pub fn advanced_section(state: &AppState) -> gtk::Box {
 
     let warning = gtk::Label::builder()
         .label(tr(
-            "⚠️ Expert options\nA wrong value here can stop Roblox or XylarBlox from working.",
+            "⚠️ Expert options\nA wrong value here can stop Roblox or ProBlox from working.",
         ))
         .wrap(true)
         .justify(gtk::Justification::Center)

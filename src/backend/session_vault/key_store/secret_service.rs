@@ -15,7 +15,7 @@ const COLLECTION: &str = "org.freedesktop.Secret.Collection";
 const ITEM: &str = "org.freedesktop.Secret.Item";
 const PROMPT: &str = "org.freedesktop.Secret.Prompt";
 const NOTHING: &str = "/";
-const ITEM_LABEL: &str = "XylarBlox: key of the saved Roblox sign-in";
+const ITEM_LABEL: &str = "ProBlox: key of the saved Roblox sign-in";
 const ITEM_ATTRIBUTES: [(&str, &str); 2] = [
     ("application", "org.xylarblox.XylarBlox"),
     ("purpose", "session-key"),

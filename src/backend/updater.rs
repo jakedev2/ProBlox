@@ -14,7 +14,7 @@ use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-const RELEASE_PAGES: &str = "https://github.com/XylarBloxHQ/XylarBlox/releases/tag/v";
+const RELEASE_PAGES: &str = "https://github.com/jakedev2/ProBlox/releases/tag/v";
 const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 const VARIABLES_THE_APPIMAGE_RUNTIME_SETS: [&str; 4] = ["APPIMAGE", "APPDIR", "ARGV0", "OWD"];
 
@@ -106,7 +106,7 @@ fn open_release_page(state: &AppState) {
 fn replace_appimage(state: &AppState, running_appimage: PathBuf) {
     if state.busy() || state.running() {
         state.report_error(tr(
-            "Updating has to wait until Roblox is closed and XylarBlox is idle.",
+            "Updating has to wait until Roblox is closed and ProBlox is idle.",
         ));
         return;
     }
@@ -121,7 +121,7 @@ fn replace_appimage(state: &AppState, running_appimage: PathBuf) {
         move |state, ()| {
             let error = replace_this_process(state, &appimage_to_restart, &[]);
             state.report_error(&format!(
-                "The update is in place, but the restart failed ({error}). Reopen XylarBlox to switch to it."
+                "The update is in place, but the restart failed ({error}). Reopen ProBlox to switch to it."
             ));
         },
     );
@@ -134,7 +134,7 @@ pub fn restart_into_settings(state: &AppState) {
         Err(error) => error,
     };
     state.report_error(&tr_format!(
-        "XylarBlox couldn't restart ({error}). Close it and open it again to see the change.",
+        "ProBlox couldn't restart ({error}). Close it and open it again to see the change.",
         error = error
     ));
 }

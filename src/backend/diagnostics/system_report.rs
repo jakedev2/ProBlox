@@ -21,10 +21,10 @@ const VENDORS: [(&str, &str); 3] = [("0x10de", "NVIDIA"), ("0x1002", "AMD"), ("0
 
 pub fn xylarblox_section(state: &AppState) -> String {
     let mut report = String::new();
-    let _ = writeln!(report, "XylarBlox {}", env!("CARGO_PKG_VERSION"));
+    let _ = writeln!(report, "ProBlox {}", env!("CARGO_PKG_VERSION"));
     let _ = writeln!(
         report,
-        "XylarBlox's Rosemary: {}",
+        "ProBlox's Rosemary: {}",
         if backend::rosemary_is_compiled_on_this_computer() {
             "compiled on this computer".to_owned()
         } else {

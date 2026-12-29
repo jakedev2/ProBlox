@@ -254,7 +254,7 @@ mod tests {
             }),
             small_image: Some(Image {
                 url: "xylarblox".to_owned(),
-                text: "XylarBlox".to_owned(),
+                text: "ProBlox".to_owned(),
             }),
             link: None,
         }

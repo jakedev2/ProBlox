@@ -28,7 +28,7 @@ use crate::state::{AppFont, AppState, LaunchMode, Theme};
 use adw::prelude::*;
 
 pub fn general_section(state: &AppState) -> gtk::Box {
-    let group = adw::PreferencesGroup::builder().title("XylarBlox").build();
+    let group = adw::PreferencesGroup::builder().title("ProBlox").build();
     group.add(&choice_row::<Theme>(state, "theme", tr("App theme")));
     #[cfg(target_os = "linux")]
     for row in video_theme_rows(state) {
@@ -45,7 +45,7 @@ pub fn general_section(state: &AppState) -> gtk::Box {
     launch_mode_row.set_subtitle(tr("The tray icon always brings you back here"));
 
     let run_in_background_row = switch_row(state, "run-in-background", tr("Stay in the tray"));
-    run_in_background_row.set_subtitle(tr("Closing the window leaves XylarBlox running"));
+    run_in_background_row.set_subtitle(tr("Closing the window leaves ProBlox running"));
 
     let advanced_row = switch_row(state, "advanced-settings-visible", tr("Expert options"));
     advanced_row.set_subtitle(tr("Reveals settings that can break things."));

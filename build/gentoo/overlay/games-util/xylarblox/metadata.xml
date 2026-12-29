@@ -2,10 +2,10 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<upstream>
-		<remote-id type="github">XylarBloxHQ/XylarBlox</remote-id>
+		<remote-id type="github">jakedev2/ProBlox</remote-id>
 	</upstream>
 	<use>
 		<flag name="native-cpu">Build for this computer's processor only; the result may not run on another one</flag>
-		<flag name="rosemary">Compile Rosemary here too, instead of letting XylarBlox download it</flag>
+		<flag name="rosemary">Compile Rosemary here too, instead of letting ProBlox download it</flag>
 	</use>
 </pkgmetadata>

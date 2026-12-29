@@ -17,9 +17,9 @@ cargo test --locked --release -p xylarblox --target "$target"
 cargo build --locked --release -p xylarblox --target "$target"
 lipo "target/$target/release/xylarblox" -verify_arch "$architecture"
 python3 build/macos/package.py "target/$target/release/xylarblox" \
-    "target/dist/XylarBlox-macOS-$architecture.zip" --architecture "$architecture" \
+    "target/dist/ProBlox-macOS-$architecture.zip" --architecture "$architecture" \
     --cellar "$cellar"
 verification_directory="$(mktemp -d)"
 trap 'rm -rf "$verification_directory"' EXIT
-unzip -q "target/dist/XylarBlox-macOS-$architecture.zip" -d "$verification_directory"
-python3 build/macos/verify.py "$verification_directory/XylarBlox.app"
+unzip -q "target/dist/ProBlox-macOS-$architecture.zip" -d "$verification_directory"
+python3 build/macos/verify.py "$verification_directory/ProBlox.app"

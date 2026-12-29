@@ -27,7 +27,7 @@ fn show_discord_access_dialog(row: &adw::SwitchRow, missing: &MissingDiscordAcce
         row,
         tr("Grant access to Discord"),
         &tr_format!(
-            "{found} Paste this into a terminal, then reopen XylarBlox:",
+            "{found} Paste this into a terminal, then reopen ProBlox:",
             found = found
         ),
         &missing.command,

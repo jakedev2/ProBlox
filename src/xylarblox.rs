@@ -506,7 +506,7 @@ fn window(app: &Application, state: &AppState, pages: &ViewStack) -> Application
 
     let window = ApplicationWindow::builder()
         .application(app)
-        .title("XylarBlox")
+        .title("ProBlox")
         .default_width(800)
         .default_height(600)
         .hide_on_close(true)

@@ -40,6 +40,6 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: XylarBlox-x86_64.tar.gz
-          path: build/tarball/XylarBlox-x86_64.tar.gz
+          name: ProBlox-x86_64.tar.gz
+          path: build/tarball/ProBlox-x86_64.tar.gz
           if-no-files-found: error

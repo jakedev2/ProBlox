@@ -40,8 +40,8 @@ impl Client {
 
     pub fn home_title(self) -> &'static str {
         match self {
-            Self::Player => "XylarBlox",
-            Self::Studio => "XylarBlox Studio",
+            Self::Player => "ProBlox",
+            Self::Studio => "ProBlox Studio",
         }
     }
 }

@@ -8,7 +8,7 @@ pub fn settings_page(state: &AppState) -> gtk::Widget {
         .vexpand(true)
         .build();
     let general = gtk::Box::new(gtk::Orientation::Vertical, 12);
-    let group = adw::PreferencesGroup::builder().title("XylarBlox").build();
+    let group = adw::PreferencesGroup::builder().title("ProBlox").build();
     group.add(&super::bound_rows::choice_row::<Theme>(
         state,
         "theme",

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: XylarBlox\n"
-"Report-Msgid-Bugs-To: https://github.com/XylarBloxHQ/XylarBlox/issues\n"
+"Project-Id-Version: ProBlox\n"
+"Report-Msgid-Bugs-To: https://github.com/jakedev2/ProBlox/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -23,16 +23,16 @@ msgid "Quit Roblox first. While it's open it would write the session back."
 msgstr "Quit Roblox fiwst. Whiwe it's open it wouwd wwite da session back."
 
 #: src/backend/account.rs
-msgid "Signing out only works for the prefix XylarBlox manages."
-msgstr "Signing out onwy wowks fow da pwefix XylarBlox manages."
+msgid "Signing out only works for the prefix ProBlox manages."
+msgstr "Signing out onwy wowks fow da pwefix ProBlox manages."
 
 #: src/backend/accounts.rs
 msgid "Quit Roblox before you change accounts."
 msgstr "Quit Roblox befowe yuw change accounts. owo"
 
 #: src/backend/accounts.rs
-msgid "Accounts only work with the prefix XylarBlox manages."
-msgstr "Accounts onwy wowk with da pwefix XylarBlox manages. uwu"
+msgid "Accounts only work with the prefix ProBlox manages."
+msgstr "Accounts onwy wowk with da pwefix ProBlox manages. uwu"
 
 #: src/backend/cache.rs
 #: src/backend/windows/cache.rs
@@ -40,8 +40,8 @@ msgid "Quit Roblox before you clear its cache."
 msgstr "Quit Roblox befowe yuw cweaw its cache."
 
 #: src/backend/cache.rs
-msgid "Only the cache of the prefix XylarBlox manages can be cleared."
-msgstr "Onwy da cache of da pwefix XylarBlox manages can be cweawed."
+msgid "Only the cache of the prefix ProBlox manages can be cleared."
+msgstr "Onwy da cache of da pwefix ProBlox manages can be cweawed."
 
 #: src/backend/cache.rs
 #: src/backend/windows/cache.rs
@@ -49,8 +49,8 @@ msgid "Emptying the Roblox cache"
 msgstr "Emptying da Roblox cache"
 
 #: src/backend/desktop_entries.rs
-msgid "Shows the XylarBlox window"
-msgstr "Shows da XylarBlox window"
+msgid "Shows the ProBlox window"
+msgstr "Shows da ProBlox window"
 
 #: src/backend/desktop_entries.rs
 msgid "Goes straight into Roblox"
@@ -99,8 +99,8 @@ msgid "Double-clicking an .rbxl or .rbxlx file starts Roblox Studio"
 msgstr "Doubwe-cwicking an .rbxl ow .rbxlx fiwe stawts Roblox Studio"
 
 #: src/backend/handlers.rs
-msgid "Sends Roblox links to XylarBlox"
-msgstr "Sends Roblox winks to XylarBlox"
+msgid "Sends Roblox links to ProBlox"
+msgstr "Sends Roblox winks to ProBlox"
 
 #: src/backend/installed_settings.rs
 msgid "Settings worker stopped unexpectedly"
@@ -111,8 +111,8 @@ msgid "Invalid server identifier"
 msgstr "Invawid sewvew identifiew~"
 
 #: src/backend/memory_limit.rs
-msgid "Roblox went over your memory limit, so XylarBlox closed it."
-msgstr "Roblox went ovew youw memowy wimit, so XylarBlox cwosed it~"
+msgid "Roblox went over your memory limit, so ProBlox closed it."
+msgstr "Roblox went ovew youw memowy wimit, so ProBlox cwosed it~"
 
 #: src/backend/prefix.rs
 msgid "Refreshing the Darwin base to {newer_release}"
@@ -176,12 +176,12 @@ msgid "The window playing as {account} closed by itself."
 msgstr "Da window pwaying as {account} cwosed by itsewf."
 
 #: src/backend/studio_mcp.rs
-msgid "Install Roblox Studio in XylarBlox first."
-msgstr "Instaww Roblox Studio in XylarBlox fiwst. owo"
+msgid "Install Roblox Studio in ProBlox first."
+msgstr "Instaww Roblox Studio in ProBlox fiwst. owo"
 
 #: src/backend/updater/appimage.rs
-msgid "Fetching XylarBlox {version}"
-msgstr "Fetching XylarBlox {version}~"
+msgid "Fetching ProBlox {version}"
+msgstr "Fetching ProBlox {version}~"
 
 #: src/backend/updater/appimage.rs
 msgid "Verifying the download"
@@ -212,16 +212,16 @@ msgid "The update check failed"
 msgstr "Da update check faiwed~"
 
 #: src/backend/updater.rs
-msgid "Updating has to wait until Roblox is closed and XylarBlox is idle."
-msgstr "Updating has to wait untiw Roblox is cwosed and XylarBlox is idwe."
+msgid "Updating has to wait until Roblox is closed and ProBlox is idle."
+msgstr "Updating has to wait untiw Roblox is cwosed and ProBlox is idwe."
 
 #: src/backend/updater.rs
-msgid "XylarBlox couldn't restart ({error}). Close it and open it again to see the change."
-msgstr "XylarBlox couwdn't westawt ({error}). Cwose it and open it again to see da change. :3"
+msgid "ProBlox couldn't restart ({error}). Close it and open it again to see the change."
+msgstr "ProBlox couwdn't westawt ({error}). Cwose it and open it again to see da change. :3"
 
 #: src/backend/vpn_guard.rs
-msgid "Your VPN disconnected, so XylarBlox closed Roblox."
-msgstr "Youw VPN disconnected, so XylarBlox cwosed Roblox~"
+msgid "Your VPN disconnected, so ProBlox closed Roblox."
+msgstr "Youw VPN disconnected, so ProBlox cwosed Roblox~"
 
 #: src/backend/vr.rs
 msgid "Choose an installed Rosemary to use VR."
@@ -232,8 +232,8 @@ msgid "Uses {runtime}. Start it and connect the headset before playing."
 msgstr "Uses {runtime}. Stawt it and connect da headset befowe pwaying."
 
 #: src/backend/vr.rs
-msgid "This build of XylarBlox has no VR library. It's built when clang and lld are installed."
-msgstr "This buiwd of XylarBlox has no VR wibwawy. It's buiwt when clang and lld awe instawwed. ^w^"
+msgid "This build of ProBlox has no VR library. It's built when clang and lld are installed."
+msgstr "This buiwd of ProBlox has no VR wibwawy. It's buiwt when clang and lld awe instawwed. ^w^"
 
 #: src/backend/vr.rs
 msgid "The selected Rosemary can't load VR into Roblox yet. Update it, or choose another one under Runtime."
@@ -304,8 +304,8 @@ msgid "Quit Roblox as well?"
 msgstr "Quit Roblox as weww? ^w^"
 
 #: src/components/close_roblox_dialog.rs
-msgid "A game is still open, and it closes together with XylarBlox."
-msgstr "A game is stiww open, and it cwoses togethew with XylarBlox."
+msgid "A game is still open, and it closes together with ProBlox."
+msgstr "A game is stiww open, and it cwoses togethew with ProBlox."
 
 #: src/components/close_roblox_dialog.rs
 msgid "Back to the game"
@@ -373,8 +373,8 @@ msgid "Send Friend Request"
 msgstr "Send Fwiend Wequest~"
 
 #: src/components/custom_ui/sign_in_prompt.rs
-msgid "Your games, friends and avatar come from your Roblox account, so this menu needs you to sign in first. Roblox's own sign-in page opens, and this menu comes back when you're done. XylarBlox never sees your password, and your session is only sent to roblox.com."
-msgstr "Youw games, fwiends and avataw come fwom youw Roblox account, so this menu nyeeds yuw to sign in fiwst. Roblox's own sign-in page opens, and this menu comes back when yuw'we done. XylarBlox nyevew sees youw passwowd, and youw session is onwy sent to roblox.com~"
+msgid "Your games, friends and avatar come from your Roblox account, so this menu needs you to sign in first. Roblox's own sign-in page opens, and this menu comes back when you're done. ProBlox never sees your password, and your session is only sent to roblox.com."
+msgstr "Youw games, fwiends and avataw come fwom youw Roblox account, so this menu nyeeds yuw to sign in fiwst. Roblox's own sign-in page opens, and this menu comes back when yuw'we done. ProBlox nyevew sees youw passwowd, and youw session is onwy sent to roblox.com~"
 
 #: src/components/custom_ui/sign_in_prompt.rs
 msgid "You're already signed in to Roblox on this computer. This menu needs that session to show your games, friends and avatar. It's only ever sent to roblox.com."
@@ -574,8 +574,8 @@ msgid "{running} is already open"
 msgstr "{running} is awweady open :3"
 
 #: src/components/switch_roblox_dialog.rs
-msgid "XylarBlox can close it and open {destination} instead. Whatever you haven't saved is lost."
-msgstr "XylarBlox can cwose it and open {destination} instead. Whatevew yuw haven't saved is wost."
+msgid "ProBlox can close it and open {destination} instead. Whatever you haven't saved is lost."
+msgstr "ProBlox can cwose it and open {destination} instead. Whatevew yuw haven't saved is wost."
 
 #: src/components/switch_roblox_dialog.rs
 msgid "Stay here"
@@ -614,16 +614,16 @@ msgid "Update"
 msgstr "Update~"
 
 #: src/components/update_banner.rs
-msgid "XylarBlox {version} is out"
-msgstr "XylarBlox {version} is out~"
+msgid "ProBlox {version} is out"
+msgstr "ProBlox {version} is out~"
 
 #: src/components/video_backdrop.rs
 msgid "This video is no longer there. Pick another one."
 msgstr "This video is no wongew thewe. Pick anothew one. owo"
 
 #: src/components/video_backdrop.rs
-msgid "Your system's GTK can't play videos. The AppImage of XylarBlox can."
-msgstr "Youw system's GTK can't pway videos. Da AppImage of XylarBlox can. owo"
+msgid "Your system's GTK can't play videos. The AppImage of ProBlox can."
+msgstr "Youw system's GTK can't pway videos. Da AppImage of ProBlox can. owo"
 
 #: src/components/video_backdrop.rs
 msgid "This video can't be played here. Try an MP4 or WebM, or install GStreamer's video plugins (gst-plugins-good and gst-libav)."
@@ -862,8 +862,8 @@ msgid "Change the card size"
 msgstr "Change da cawd size"
 
 #: src/pages/roblox_menu/settings.rs
-msgid "XylarBlox settings"
-msgstr "XylarBlox settings~ uwu"
+msgid "ProBlox settings"
+msgstr "ProBlox settings~ uwu"
 
 #: src/pages/roblox_menu/sidebar.rs
 msgid "Show or hide the names"
@@ -1067,8 +1067,8 @@ msgid "The saved session is erased, so Roblox asks you to sign in next time."
 msgstr "Da saved session is ewased, so Roblox asks yuw to sign in nyext time."
 
 #: src/pages/settings/advanced.rs
-msgid "⚠️ Expert options\nA wrong value here can stop Roblox or XylarBlox from working."
-msgstr "⚠️ Expewt options\nA wwong vawue hewe can stop Roblox ow XylarBlox fwom wowking. uwu"
+msgid "⚠️ Expert options\nA wrong value here can stop Roblox or ProBlox from working."
+msgstr "⚠️ Expewt options\nA wwong vawue hewe can stop Roblox ow ProBlox fwom wowking. uwu"
 
 #: src/pages/settings/ai_tools.rs
 msgid "Lets an AI tool see and change the place you have open in Studio. In Studio, open the Assistant, then its settings, and turn on Studio as an MCP server. Only connect tools you trust."
@@ -1148,8 +1148,8 @@ msgid "Grant access to Butter's runners"
 msgstr "Gwant access to Butter's wunnews"
 
 #: src/pages/settings/butter_access.rs
-msgid "Paste this into a terminal, then reopen XylarBlox to see Butter's runners:"
-msgstr "Paste this into a tewminaw, then weopen XylarBlox to see Butter's wunnews:"
+msgid "Paste this into a terminal, then reopen ProBlox to see Butter's runners:"
+msgstr "Paste this into a tewminaw, then weopen ProBlox to see Butter's wunnews:"
 
 #: src/pages/settings/controller_access.rs
 msgid "Connected controllers"
@@ -1180,16 +1180,16 @@ msgid "Grant access to controllers"
 msgstr "Gwant access to contwowwews"
 
 #: src/pages/settings/controller_access.rs
-msgid "Paste this into a terminal, then reopen XylarBlox to play with a controller:"
-msgstr "Paste this into a tewminaw, then weopen XylarBlox to pway with a contwowwew:"
+msgid "Paste this into a terminal, then reopen ProBlox to play with a controller:"
+msgstr "Paste this into a tewminaw, then weopen ProBlox to pway with a contwowwew:"
 
 #: src/pages/settings/controller_access.rs
 msgid "Revoke access to controllers"
 msgstr "Wevoke access to contwowwews :3"
 
 #: src/pages/settings/controller_access.rs
-msgid "Paste this into a terminal to hide your devices again, then reopen XylarBlox:"
-msgstr "Paste this into a tewminaw to hide youw devices again, then weopen XylarBlox:"
+msgid "Paste this into a terminal to hide your devices again, then reopen ProBlox:"
+msgstr "Paste this into a tewminaw to hide youw devices again, then weopen ProBlox:"
 
 #: src/pages/settings/custom_flags/flag_rows.rs
 msgid "Delete flag"
@@ -1302,12 +1302,12 @@ msgid "Grant access to Discord"
 msgstr "Gwant access to Discord~ uwu"
 
 #: src/pages/settings/discord_access.rs
-msgid "{found} Paste this into a terminal, then reopen XylarBlox:"
-msgstr "{found} Paste this into a tewminaw, then weopen XylarBlox:"
+msgid "{found} Paste this into a terminal, then reopen ProBlox:"
+msgstr "{found} Paste this into a tewminaw, then weopen ProBlox:"
 
 #: src/pages/settings/discord_status.rs
-msgid "Show XylarBlox on Discord"
-msgstr "Show XylarBlox on Discord~ uwu"
+msgid "Show ProBlox on Discord"
+msgstr "Show ProBlox on Discord~ uwu"
 
 #: src/pages/settings/discord_status.rs
 msgid "Off unless you turn it on. Needs the Discord app, not the website"
@@ -1326,8 +1326,8 @@ msgid "Hours played"
 msgstr "Houws pwayed"
 
 #: src/pages/settings/discord_status.rs
-msgid "Your total time in Roblox through XylarBlox"
-msgstr "Youw totaw time in Roblox thwough XylarBlox~"
+msgid "Your total time in Roblox through ProBlox"
+msgstr "Youw totaw time in Roblox thwough ProBlox~"
 
 #: src/pages/settings/discord_status.rs
 msgid "Link to the game"
@@ -1370,8 +1370,8 @@ msgid "Delete variable"
 msgstr "Dewete vawiabwe uwu"
 
 #: src/pages/settings/experimental.rs
-msgid "Play opens a light menu made by XylarBlox instead of Roblox's own home. Roblox only starts when you pick a game. Nothing inside Roblox is changed."
-msgstr "Pway opens a wight menu made by XylarBlox instead of Roblox's own home. Roblox onwy stawts when yuw pick a game. Nyothing inside Roblox is changed. owo"
+msgid "Play opens a light menu made by ProBlox instead of Roblox's own home. Roblox only starts when you pick a game. Nothing inside Roblox is changed."
+msgstr "Pway opens a wight menu made by ProBlox instead of Roblox's own home. Roblox onwy stawts when yuw pick a game. Nyothing inside Roblox is changed. owo"
 
 #: src/pages/settings/experimental.rs
 msgid "Restoring makes Play open Roblox again. Resetting also forgets every choice you made in the menu."
@@ -1673,8 +1673,8 @@ msgid "Stay in the tray"
 msgstr "Stay in da tway ^w^"
 
 #: src/pages/settings/general.rs
-msgid "Closing the window leaves XylarBlox running"
-msgstr "Cwosing da window weaves XylarBlox wunning~"
+msgid "Closing the window leaves ProBlox running"
+msgstr "Cwosing da window weaves ProBlox wunning~"
 
 #: src/pages/settings/general.rs
 msgid "Expert options"
@@ -1689,8 +1689,8 @@ msgid "Default app"
 msgstr "Defauwt app"
 
 #: src/pages/settings/integration.rs
-msgid "Choose what your system hands over to XylarBlox."
-msgstr "Choose what youw system hands ovew to XylarBlox."
+msgid "Choose what your system hands over to ProBlox."
+msgstr "Choose what youw system hands ovew to ProBlox."
 
 #: src/pages/settings/integration.rs
 msgid "Shortcuts"
@@ -1717,12 +1717,12 @@ msgid "Language"
 msgstr "Wanguage"
 
 #: src/pages/settings/language.rs
-msgid "Changes the next time XylarBlox starts"
-msgstr "Changes da nyext time XylarBlox stawts~"
+msgid "Changes the next time ProBlox starts"
+msgstr "Changes da nyext time ProBlox stawts~"
 
 #: src/pages/settings/language.rs
-msgid "XylarBlox reopens in the new language"
-msgstr "XylarBlox weopens in da nyew wanguage~ uwu"
+msgid "ProBlox reopens in the new language"
+msgstr "ProBlox weopens in da nyew wanguage~ uwu"
 
 #: src/pages/settings/launch_wrapper.rs
 msgid "A command placed in front of Rosemary, such as gamemoderun or gamescope -f --. Combine as many as you like."
@@ -1741,8 +1741,8 @@ msgid "MangoHud needs a Flatpak extension"
 msgstr "MangoHud nyeeds a Flatpak extension owo"
 
 #: src/pages/settings/mangohud.rs
-msgid "Your system's MangoHud isn't reachable from a Flatpak. Add the extension, then reopen XylarBlox:\n\n{command}"
-msgstr "Youw system's MangoHud isn't weachabwe fwom a Flatpak. Add da extension, then weopen XylarBlox:\n\n{command}"
+msgid "Your system's MangoHud isn't reachable from a Flatpak. Add the extension, then reopen ProBlox:\n\n{command}"
+msgstr "Youw system's MangoHud isn't weachabwe fwom a Flatpak. Add da extension, then weopen ProBlox:\n\n{command}"
 
 #: src/pages/settings/mods/cursors.rs
 msgid "Pointer"
@@ -1853,8 +1853,8 @@ msgid "Get DLSS5VKLayer"
 msgstr "Get DLSS5VKLayer~"
 
 #: src/pages/settings/neural_rendering.rs
-msgid "Made by bmitch87, not by XylarBlox or NVIDIA. You also need NVIDIA's own files, which neither project includes"
-msgstr "Made by bmitch87, nyot by XylarBlox ow NVIDIA. Yuw awso nyeed NVIDIA's own fiwes, which nyeithew pwoject incwudes ^w^"
+msgid "Made by bmitch87, not by ProBlox or NVIDIA. You also need NVIDIA's own files, which neither project includes"
+msgstr "Made by bmitch87, nyot by ProBlox ow NVIDIA. Yuw awso nyeed NVIDIA's own fiwes, which nyeithew pwoject incwudes ^w^"
 
 #: src/pages/settings/performance.rs
 msgid "Runs Roblox on the fastest graphics card, unless you already chose one, and stops Windows from slowing it down to save power"
@@ -1898,8 +1898,8 @@ msgid "Ask before opening links"
 msgstr "Ask befowe opening winks~"
 
 #: src/pages/settings/privacy.rs
-msgid "Websites can't start Roblox or Studio without your OK. Works for the links XylarBlox handles, under Integration"
-msgstr "Websites can't stawt Roblox ow Studio without youw OK. Wowks fow da winks XylarBlox handwes, undew Integwation uwu"
+msgid "Websites can't start Roblox or Studio without your OK. Works for the links ProBlox handles, under Integration"
+msgstr "Websites can't stawt Roblox ow Studio without youw OK. Wowks fow da winks ProBlox handwes, undew Integwation uwu"
 
 #: src/pages/settings/privacy.rs
 msgid "Websites can't start Roblox or Studio without your OK"
@@ -1918,8 +1918,8 @@ msgid "Also hides keyrings, SSH keys and other apps from Roblox. Links to your b
 msgstr "Awso hides keywings, SSH keys and othew apps fwom Roblox. Winks to youw bwowsew stop opening"
 
 #: src/pages/settings/privacy.rs
-msgid "Lock XylarBlox's folders"
-msgstr "Lock XylarBlox's fowdews"
+msgid "Lock ProBlox's folders"
+msgstr "Lock ProBlox's fowdews"
 
 #: src/pages/settings/privacy.rs
 msgid "Other accounts on this computer can't read your saved Roblox session"
@@ -2532,12 +2532,12 @@ msgid "Web pages in their own window"
 msgstr "Web pages in theiw own window"
 
 #: src/pages/settings/rosemary_options.rs
-msgid "Helps when pages inside Roblox freeze or stay empty. Needs XylarBlox's Rosemary."
-msgstr "Hewps when pages inside Roblox fweeze ow stay empty. Nyeeds XylarBlox's Rosemary."
+msgid "Helps when pages inside Roblox freeze or stay empty. Needs ProBlox's Rosemary."
+msgstr "Hewps when pages inside Roblox fweeze ow stay empty. Nyeeds ProBlox's Rosemary."
 
 #: src/pages/settings/rosemary_options.rs
-msgid "Not part of this build of XylarBlox."
-msgstr "Nyot pawt of this buiwd of XylarBlox. ^w^"
+msgid "Not part of this build of ProBlox."
+msgstr "Nyot pawt of this buiwd of ProBlox. ^w^"
 
 #: src/pages/settings/rosemary_options.rs
 msgid "Composite web pages"
@@ -2641,8 +2641,8 @@ msgid "Get out of the way"
 msgstr "Get out of da way~ ^w^"
 
 #: src/pages/settings/session.rs
-msgid "The window closes when Roblox opens, and XylarBlox ends with the game"
-msgstr "Da window cwoses when Roblox opens, and XylarBlox ends with da game"
+msgid "The window closes when Roblox opens, and ProBlox ends with the game"
+msgstr "Da window cwoses when Roblox opens, and ProBlox ends with da game"
 
 #: src/pages/settings/session.rs
 msgid "Come back after the game"
@@ -2733,8 +2733,8 @@ msgid "{megabytes} MB freed"
 msgstr "{megabytes} MB fweed~"
 
 #: src/pages/settings/support.rs
-msgid "About XylarBlox"
-msgstr "About XylarBlox~"
+msgid "About ProBlox"
+msgstr "About ProBlox~"
 
 #: src/pages/settings/support.rs
 msgid "Support"
@@ -2765,8 +2765,8 @@ msgid "Waiting for the download. The theme starts by itself when it's done"
 msgstr "Waiting fow da downwoad. Da theme stawts by itsewf when it's done"
 
 #: src/pages/settings/video_theme.rs
-msgid "Opens its page on MoeWalls. Press Download there and XylarBlox does the rest"
-msgstr "Opens its page on MoeWalls. Pwess Download thewe and XylarBlox does da west~ owo"
+msgid "Opens its page on MoeWalls. Press Download there and ProBlox does the rest"
+msgstr "Opens its page on MoeWalls. Pwess Download thewe and ProBlox does da west~ owo"
 
 #: src/pages/settings/video_theme.rs
 msgid "Opens its page on MoeWalls. Download the video there, then pick the file here"
@@ -2853,20 +2853,20 @@ msgid "Percent of the headset's recommended resolution. The setting that changes
 msgstr "Pewcent of da headset's wecommended wesowution. Da setting that changes FPS da most~"
 
 #: src/pages/settings/vr_access.rs
-msgid "Let XylarBlox reach your headset"
-msgstr "Wet XylarBlox weach youw headset~"
+msgid "Let ProBlox reach your headset"
+msgstr "Wet ProBlox weach youw headset~"
 
 #: src/pages/settings/vr_access.rs
-msgid "XylarBlox runs as a Flatpak, so it can't reach this computer's OpenXR runtime yet. Run this in a terminal to let it read where Monado or WiVRn is installed and talk to it, then restart XylarBlox:"
-msgstr "XylarBlox wuns as a Flatpak, so it can't weach this computew's OpenXR wuntime yet. Wun this in a tewminaw to wet it wead whewe Monado ow WiVRn is instawwed and tawk to it, then westawt XylarBlox:"
+msgid "ProBlox runs as a Flatpak, so it can't reach this computer's OpenXR runtime yet. Run this in a terminal to let it read where Monado or WiVRn is installed and talk to it, then restart ProBlox:"
+msgstr "ProBlox wuns as a Flatpak, so it can't weach this computew's OpenXR wuntime yet. Wun this in a tewminaw to wet it wead whewe Monado ow WiVRn is instawwed and tawk to it, then westawt ProBlox:"
 
 #: src/pages/settings/windows_checkup.rs
 msgid "Worth a look in Windows"
 msgstr "Wowth a wook in Windows~"
 
 #: src/pages/settings/windows_checkup.rs
-msgid "Settings that can cost you FPS. XylarBlox shows them and leaves them to you."
-msgstr "Settings that can cost yuw FPS. XylarBlox shows them and weaves them to yuw~"
+msgid "Settings that can cost you FPS. ProBlox shows them and leaves them to you."
+msgstr "Settings that can cost yuw FPS. ProBlox shows them and weaves them to yuw~"
 
 #: src/pages/settings/windows_checkup.rs
 msgid "Nothing to improve here"

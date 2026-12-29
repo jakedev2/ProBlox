@@ -116,7 +116,7 @@ fn can_change(state: &AppState) -> bool {
         return false;
     }
     if prefix::directory_for(&state.prefix()).is_none() {
-        state.report_error(tr("Accounts only work with the prefix XylarBlox manages."));
+        state.report_error(tr("Accounts only work with the prefix ProBlox manages."));
         return false;
     }
     true

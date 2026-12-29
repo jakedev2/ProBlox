@@ -63,7 +63,7 @@ impl ksni::Tray for XylarBloxTray {
     }
 
     fn title(&self) -> String {
-        "XylarBlox".to_owned()
+        "ProBlox".to_owned()
     }
 
     fn icon_pixmap(&self) -> Vec<ksni::Icon> {
@@ -72,7 +72,7 @@ impl ksni::Tray for XylarBloxTray {
 
     fn tool_tip(&self) -> ksni::ToolTip {
         ksni::ToolTip {
-            title: "XylarBlox".to_owned(),
+            title: "ProBlox".to_owned(),
             description: self.status.description.clone(),
             ..Default::default()
         }

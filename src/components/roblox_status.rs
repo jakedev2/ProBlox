@@ -52,7 +52,7 @@ pub fn status_text(state: &AppState, client: Client) -> String {
         }
     } else if state.is_installed(client) {
         format!(
-            "{} {} • XylarBlox {}",
+            "{} {} • ProBlox {}",
             client.name(),
             state.version_of(client),
             XYLARBLOX_VERSION

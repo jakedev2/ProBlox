@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>org.xylarblox.XylarBlox</id>
-  <name>XylarBlox</name>
+  <name>ProBlox</name>
   <summary>Build and play in Roblox worlds</summary>
   <developer id="io.github.mrmariixx">
     <name>Mrmariix</name>
@@ -10,24 +10,24 @@
   <project_license>GPL-3.0-only</project_license>
   <description>
     <p>
-      XylarBlox runs the macOS Roblox Player and Studio on Linux
+      ProBlox runs the macOS Roblox Player and Studio on Linux
       through Rosemary.
     </p>
-    <p>XylarBlox is not affiliated with Roblox Corporation.</p>
+    <p>ProBlox is not affiliated with Roblox Corporation.</p>
   </description>
   <launchable type="desktop-id">org.xylarblox.XylarBlox.desktop</launchable>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/XylarBloxHQ/XylarBlox/main/assets/screenshots/roblox-home.png</image>
-      <caption>Roblox running through XylarBlox</caption>
+      <image>https://raw.githubusercontent.com/jakedev2/ProBlox/main/assets/screenshots/roblox-home.png</image>
+      <caption>Roblox running through ProBlox</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/XylarBloxHQ/XylarBlox/main/assets/screenshots/roblox-nullscapes.png</image>
+      <image>https://raw.githubusercontent.com/jakedev2/ProBlox/main/assets/screenshots/roblox-nullscapes.png</image>
       <caption>The "Nullscape" experience in Roblox</caption>
     </screenshot>
   </screenshots>
-  <url type="homepage">https://xylarbloxhq.org</url>
-  <url type="bugtracker">https://github.com/XylarBloxHQ/XylarBlox/issues</url>
+  <url type="homepage">https://github.com/jakedev2/ProBlox</url>
+  <url type="bugtracker">https://github.com/jakedev2/ProBlox/issues</url>
   <branding>
     <color type="primary" scheme_preference="light">#c4b5fd</color>
     <color type="primary" scheme_preference="dark">#3b2a7a</color>

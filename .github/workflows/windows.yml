@@ -73,7 +73,7 @@ jobs:
             choco install innosetup --yes --no-progress
           }
       - name: Build installer
-        run: python build/windows/package.py "target/$CARGO_BUILD_TARGET/release/xylarblox.exe" "$MINGW_PREFIX" target/dist/XylarBlox-Windows-x64.exe
+        run: python build/windows/package.py "target/$CARGO_BUILD_TARGET/release/xylarblox.exe" "$MINGW_PREFIX" target/dist/ProBlox-Windows-x64.exe
       - name: Turn on Windows Defender
         shell: pwsh
         run: build/windows/defender_on.ps1
@@ -81,14 +81,14 @@ jobs:
         id: package
         shell: pwsh
         run: |
-          $destination = Join-Path $PWD 'target/package/XylarBlox'
-          $setup = Start-Process -FilePath target/dist/XylarBlox-Windows-x64.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=`"$destination`"" -WindowStyle Hidden -Wait -PassThru
+          $destination = Join-Path $PWD 'target/package/ProBlox'
+          $setup = Start-Process -FilePath target/dist/ProBlox-Windows-x64.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=`"$destination`"" -WindowStyle Hidden -Wait -PassThru
           if ($setup.ExitCode -ne 0) { throw "Installer exited with $($setup.ExitCode)" }
-          if (!(Test-Path "$destination/bin/XylarBlox.exe")) { throw "Launcher missing" }
+          if (!(Test-Path "$destination/bin/ProBlox.exe")) { throw "Launcher missing" }
       - name: Play with a stand-in for Roblox
         run: |
           rustc -O --target "$CARGO_BUILD_TARGET" build/windows/fake_roblox.rs -o target/fake_roblox.exe
-          PATH=/c/Windows/System32:/c/Windows "$MINGW_PREFIX/bin/python" build/windows/test_session.py target/package/XylarBlox/bin/XylarBlox.exe target/fake_roblox.exe
+          PATH=/c/Windows/System32:/c/Windows "$MINGW_PREFIX/bin/python" build/windows/test_session.py target/package/ProBlox/bin/ProBlox.exe target/fake_roblox.exe
       - name: Take screenshots
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
@@ -100,7 +100,7 @@ jobs:
             file="target/screenshots/${name/:/-}.png"
             scroll=0
             if [[ "$page" == *:* ]]; then scroll="${page#*:}"; fi
-            PATH=/c/Windows/System32:/c/Windows:/usr/bin XYLARBLOX_SMOKE_PAGE="${page%%:*}" XYLARBLOX_SMOKE_SCROLL="$scroll" XYLARBLOX_SCREENSHOT="$(cygpath -w "$PWD/$file")" /usr/bin/timeout 90 target/package/XylarBlox/bin/XylarBlox.exe
+            PATH=/c/Windows/System32:/c/Windows:/usr/bin XYLARBLOX_SMOKE_PAGE="${page%%:*}" XYLARBLOX_SMOKE_SCROLL="$scroll" XYLARBLOX_SCREENSHOT="$(cygpath -w "$PWD/$file")" /usr/bin/timeout 90 target/package/ProBlox/bin/ProBlox.exe
             test -s "$file"
           done
       - name: Ask Windows Defender
@@ -108,21 +108,21 @@ jobs:
         shell: pwsh
         run: |
           build/windows/defender_scan.ps1 target/dist
-          build/windows/defender_scan.ps1 target/package/XylarBlox
+          build/windows/defender_scan.ps1 target/package/ProBlox
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: XylarBlox-Windows-screenshots
+          name: ProBlox-Windows-screenshots
           path: target/screenshots
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
         id: unsigned
         if: ${{ inputs.release || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/windows-') || contains(github.event.head_commit.message, '[exe]') }}
         with:
-          name: XylarBlox-Windows-x64
+          name: ProBlox-Windows-x64
           archive: ${{ inputs.sign || inputs.release || false }}
           retention-days: 1
-          path: target/dist/XylarBlox-Windows-x64.exe
+          path: target/dist/ProBlox-Windows-x64.exe
           if-no-files-found: error
       - name: Sign
         if: ${{ inputs.sign }}
@@ -141,5 +141,5 @@ jobs:
         with:
           archive: false
           retention-days: 1
-          path: target/signed/XylarBlox-Windows-x64.exe
+          path: target/signed/ProBlox-Windows-x64.exe
           if-no-files-found: error

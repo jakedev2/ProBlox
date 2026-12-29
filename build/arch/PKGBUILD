@@ -5,7 +5,7 @@ pkgver=0.54.4
 pkgrel=1
 pkgdesc='Run Roblox Player and Studio on Linux'
 arch=('x86_64')
-url='https://github.com/XylarBloxHQ/XylarBlox'
+url='https://github.com/jakedev2/ProBlox'
 license=('GPL-3.0-only AND MIT AND OFL-1.1')
 depends=(
   'adwaita-icon-theme'
@@ -40,14 +40,14 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('SKIP')
 
 build() {
-  cd "XylarBlox-$pkgver"
+  cd "ProBlox-$pkgver"
   cargo build --release --locked --workspace
 }
 
 package() {
   local app_id=org.xylarblox.XylarBlox
-  local target="${CARGO_TARGET_DIR:-$srcdir/XylarBlox-$pkgver/target}"
-  cd "XylarBlox-$pkgver"
+  local target="${CARGO_TARGET_DIR:-$srcdir/ProBlox-$pkgver/target}"
+  cd "ProBlox-$pkgver"
   install -Dm755 -t "$pkgdir/usr/bin" "$target"/release/{xylarblox,xylarblox-web-window}
   install -Dm644 -t "$pkgdir/usr/share/applications" "build/flatpak/$app_id.desktop"
   install -Dm644 -t "$pkgdir/usr/share/metainfo" "build/flatpak/$app_id.metainfo.xml"

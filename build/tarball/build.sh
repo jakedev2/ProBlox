@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$(realpath "$0")")"
 
-name=XylarBlox-x86_64
+name=ProBlox-x86_64
 staging="$PWD/staging"
 root="$staging/$name"
 

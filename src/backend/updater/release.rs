@@ -3,11 +3,7 @@ use crate::backend::req_agent::api_agent;
 use anyhow::Context;
 use serde::Deserialize;
 
-const RELEASES_URL: &str = if cfg!(windows) {
-    "https://api.github.com/repos/jakedev2/ProBlox/releases?per_page=30"
-} else {
-    "https://api.github.com/repos/XylarBloxHQ/XylarBlox/releases?per_page=30"
-};
+const RELEASES_URL: &str = "https://api.github.com/repos/jakedev2/ProBlox/releases?per_page=30";
 const PACKAGE_SUFFIX: &str = if cfg!(windows) {
     "-Windows-x64.exe"
 } else {
@@ -45,7 +41,7 @@ pub fn newest_after(current: &str) -> anyhow::Result<Option<AvailableUpdate>> {
         .get(RELEASES_URL)
         .call()
         .and_then(|mut response| response.body_mut().read_json())
-        .context("GitHub didn't answer about new XylarBlox releases")?;
+        .context("GitHub didn't answer about new ProBlox releases")?;
     Ok(newest_in(releases, current))
 }
 
@@ -102,7 +98,7 @@ mod tests {
         }];
         if with_package {
             assets.push(GithubAsset {
-                name: format!("XylarBlox-{tag}{PACKAGE_SUFFIX}"),
+                name: format!("ProBlox-{tag}{PACKAGE_SUFFIX}"),
                 browser_download_url: format!("https://example/{tag}/app"),
             });
         }
@@ -125,7 +121,7 @@ mod tests {
         assert_eq!(update.version, "0.50.0-alpha.3");
         assert_eq!(
             update.file_name,
-            format!("XylarBlox-v0.50.0-alpha.3{PACKAGE_SUFFIX}")
+            format!("ProBlox-v0.50.0-alpha.3{PACKAGE_SUFFIX}")
         );
         assert_eq!(
             update.checksums_url.as_deref(),
@@ -149,12 +145,12 @@ mod tests {
     fn windows_offers_the_installer_and_skips_zip_only_releases() {
         let mut older = release("v0.55.0", false, false, false);
         older.assets.push(GithubAsset {
-            name: "XylarBlox-v0.55.0-Windows-x64.exe".into(),
+            name: "ProBlox-v0.55.0-Windows-x64.exe".into(),
             browser_download_url: "https://example/installer.exe".into(),
         });
         let mut newer = release("v0.56.0", false, false, false);
         newer.assets.push(GithubAsset {
-            name: "XylarBlox-v0.56.0-Windows-x64.zip".into(),
+            name: "ProBlox-v0.56.0-Windows-x64.zip".into(),
             browser_download_url: "https://example/archive.zip".into(),
         });
         let update = newest_in(vec![older, newer], "0.54.4").unwrap();

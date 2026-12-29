@@ -17,4 +17,4 @@ rpmbuild -bb xylarblox.spec \
     --define "project $project" \
     --define "binaries $target/release"
 
-cp "$staging"/RPMS/x86_64/xylarblox-*.rpm "XylarBlox-v$version-x86_64.rpm"
+cp "$staging"/RPMS/x86_64/xylarblox-*.rpm "ProBlox-v$version-x86_64.rpm"

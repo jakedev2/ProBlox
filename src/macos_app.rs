@@ -102,7 +102,7 @@ pub fn run() -> glib::ExitCode {
         toolbar.set_content(Some(&pages));
         let window = adw::ApplicationWindow::builder()
             .application(app)
-            .title("XylarBlox")
+            .title("ProBlox")
             .default_width(800)
             .default_height(600)
             .content(&crate::shell::surface(&toolbar, &state))
@@ -112,7 +112,7 @@ pub fn run() -> glib::ExitCode {
             window,
             move |state| {
                 let dialog = adw::AlertDialog::builder()
-                    .heading("XylarBlox")
+                    .heading("ProBlox")
                     .body(state.error_message())
                     .build();
                 dialog.add_response("close", "Close");

@@ -14,7 +14,7 @@ pub fn notify(title: &str, body: &str) {
 
 fn show(title: &str, body: &str) -> std::io::Result<()> {
     let window = HiddenWindow::without_messages()?;
-    let icon = NotifyIcon::add(&window, "XylarBlox")?;
+    let icon = NotifyIcon::add(&window, "ProBlox")?;
     icon.show_message(title, body)?;
     std::thread::sleep(SHOWN_FOR);
     Ok(())

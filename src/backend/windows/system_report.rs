@@ -15,7 +15,7 @@ const BYTES_IN_A_MEBIBYTE: u64 = 1024 * 1024;
 
 pub fn xylarblox_section(state: &AppState) -> String {
     let mut report = String::new();
-    let _ = writeln!(report, "XylarBlox {}", env!("CARGO_PKG_VERSION"));
+    let _ = writeln!(report, "ProBlox {}", env!("CARGO_PKG_VERSION"));
     for client in Client::ALL {
         let version = state.version_of(client);
         let version = if version.is_empty() {

@@ -7,9 +7,9 @@ Depends: libc6 (>= @GLIBC@), libadwaita-1-0, @LIBRARIES@, gstreamer1.0-plugins-b
 Recommends: bubblewrap, gstreamer1.0-gl, xdg-desktop-portal, mesa-vulkan-drivers | nvidia-driver, zenity | kdialog, pkexec | policykit-1
 Section: utils
 Priority: optional
-Homepage: https://github.com/XylarBloxHQ/XylarBlox
+Homepage: https://github.com/jakedev2/ProBlox
 Description: run Roblox Player and Studio on Linux
- XylarBlox installs the macOS Roblox Player and Roblox Studio and runs them
+ ProBlox installs the macOS Roblox Player and Roblox Studio and runs them
  through Rosemary, keeps both up to date and opens Roblox links from your
  browser.
  .

@@ -136,7 +136,7 @@ mod tests {
     fn turning_it_off_gives_links_back_to_whoever_had_them() {
         let scheme = "xylarblox-test-links";
         let key = command_key(scheme);
-        let launcher = Path::new(r"C:\XylarBlox\XylarBlox.exe");
+        let launcher = Path::new(r"C:\ProBlox\ProBlox.exe");
         let explorer = Path::new(&std::env::var_os("SystemRoot").unwrap()).join("explorer.exe");
         let original = format!("\"{}\" %1", explorer.display());
         registry::set_user_text(&key, "", &original).unwrap();

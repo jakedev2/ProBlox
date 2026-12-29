@@ -22,7 +22,7 @@ pub fn butter_access_row() -> Option<adw::ActionRow> {
         show_command_dialog(
             button,
             tr("Grant access to Butter's runners"),
-            tr("Paste this into a terminal, then reopen XylarBlox to see Butter's runners:"),
+            tr("Paste this into a terminal, then reopen ProBlox to see Butter's runners:"),
             &command,
         );
     });

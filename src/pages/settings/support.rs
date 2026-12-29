@@ -59,9 +59,7 @@ pub fn support_group(state: &AppState) -> adw::PreferencesGroup {
         .sync_create()
         .build();
 
-    let about_row = adw::ButtonRow::builder()
-        .title(tr("About XylarBlox"))
-        .build();
+    let about_row = adw::ButtonRow::builder().title(tr("About ProBlox")).build();
     about_row.connect_activated(show_about);
 
     let group = adw::PreferencesGroup::builder()

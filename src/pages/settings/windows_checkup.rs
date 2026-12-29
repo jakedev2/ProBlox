@@ -10,7 +10,7 @@ pub fn windows_checkup_group(state: &AppState) -> adw::PreferencesGroup {
     let group = adw::PreferencesGroup::builder()
         .title(tr("Worth a look in Windows"))
         .description(tr(
-            "Settings that can cost you FPS. XylarBlox shows them and leaves them to you.",
+            "Settings that can cost you FPS. ProBlox shows them and leaves them to you.",
         ))
         .build();
     let rows: Rc<RefCell<Vec<adw::ActionRow>>> = Rc::default();

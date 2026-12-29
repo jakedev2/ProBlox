@@ -9,7 +9,7 @@ pub fn discord_group(state: &AppState) -> adw::PreferencesGroup {
     let share = switch_row(
         state,
         "discord-rich-presence",
-        tr("Show XylarBlox on Discord"),
+        tr("Show ProBlox on Discord"),
     );
     share.set_subtitle(tr(
         "Off unless you turn it on. Needs the Discord app, not the website",
@@ -28,7 +28,7 @@ pub fn discord_group(state: &AppState) -> adw::PreferencesGroup {
         (
             "discord-shows-playtime",
             tr("Hours played"),
-            tr("Your total time in Roblox through XylarBlox"),
+            tr("Your total time in Roblox through ProBlox"),
         ),
         (
             "discord-shows-game-link",

@@ -71,10 +71,11 @@ with tempfile.TemporaryDirectory(dir=os.environ["LOCALAPPDATA"], ignore_cleanup_
         'process_priority = "above_normal"\n'
         'graphics_api = "vulkan"\n'
         "fastest_power_plan = true\n"
-        "ultra_performance = true\n"
+        "performance_boost = true\n"
         "compress_roblox = true\n"
         "[fast_flags]\n"
         "DFIntExample = 7\n"
+        "FFlagDebugGraphicsPreferOpenGL = true\n"
     )
     environment = dict(
         os.environ,
@@ -95,9 +96,9 @@ with tempfile.TemporaryDirectory(dir=os.environ["LOCALAPPDATA"], ignore_cleanup_
         )
         flags = json.loads(contents_of(version / "ClientSettings" / "ClientAppSettings.json"))
         assert str(flags["DFIntExample"]) == "7", flags
-        assert len(flags) > 3, flags
+        assert "FFlagDebugGraphicsPreferOpenGL" not in flags, flags
         assert flags["FFlagDebugGraphicsPreferVulkan"].lower() == "true", flags
-        print("ok: FastFlags and the preset are written")
+        print("ok: Vulkan overrides OpenGL and preserves the custom flag")
         print("mod in place:", contents_of(sounds / "test.ogg"))
         assert contents_of(sounds / "test.ogg") == "mod"
         assert (version / "xylarblox-compressed").is_file(), "Roblox was not compressed"
@@ -107,9 +108,9 @@ with tempfile.TemporaryDirectory(dir=os.environ["LOCALAPPDATA"], ignore_cleanup_
             lambda: "fake-job" in contents_of(root / "xylarblox" / "server-history.json"),
         )
         wait_for("the power plan is raised", lambda: power_plan() == HIGH_PERFORMANCE_PLAN)
-        assert session.poll() is None, "XylarBlox closed while Roblox was open"
+        assert session.poll() is None, "ProBlox closed while Roblox was open"
         subprocess.run(["taskkill", "/IM", "RobloxPlayerBeta.exe"], check=True)
-        wait_for("XylarBlox ends with the game", lambda: session.poll() is not None)
+        wait_for("ProBlox ends with the game", lambda: session.poll() is not None)
         assert session.returncode == 0, session.returncode
         assert power_plan() == usual_plan, power_plan()
         print("ok: the power plan is back to normal")

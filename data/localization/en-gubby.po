@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: XylarBlox\n"
-"Report-Msgid-Bugs-To: https://github.com/XylarBloxHQ/XylarBlox/issues\n"
+"Project-Id-Version: ProBlox\n"
+"Report-Msgid-Bugs-To: https://github.com/jakedev2/ProBlox/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -23,16 +23,16 @@ msgid "Quit Roblox first. While it's open it would write the session back."
 msgstr "Quit Roblox first. While it's gubopen it would write the gubsession back."
 
 #: src/backend/account.rs
-msgid "Signing out only works for the prefix XylarBlox manages."
-msgstr "Signing out only works for the prefix XylarBlox manages, gubby."
+msgid "Signing out only works for the prefix ProBlox manages."
+msgstr "Signing out only works for the prefix ProBlox manages, gubby."
 
 #: src/backend/accounts.rs
 msgid "Quit Roblox before you change accounts."
 msgstr "Quit Roblox before you change gubcounts."
 
 #: src/backend/accounts.rs
-msgid "Accounts only work with the prefix XylarBlox manages."
-msgstr "Gubcounts only work with the prefix XylarBlox manages."
+msgid "Accounts only work with the prefix ProBlox manages."
+msgstr "Gubcounts only work with the prefix ProBlox manages."
 
 #: src/backend/cache.rs
 #: src/backend/windows/cache.rs
@@ -40,8 +40,8 @@ msgid "Quit Roblox before you clear its cache."
 msgstr "Quit Roblox before you clear its gubcache."
 
 #: src/backend/cache.rs
-msgid "Only the cache of the prefix XylarBlox manages can be cleared."
-msgstr "Only the gubcache of the prefix XylarBlox manages can be cleared."
+msgid "Only the cache of the prefix ProBlox manages can be cleared."
+msgstr "Only the gubcache of the prefix ProBlox manages can be cleared."
 
 #: src/backend/cache.rs
 #: src/backend/windows/cache.rs
@@ -49,8 +49,8 @@ msgid "Emptying the Roblox cache"
 msgstr "Emptying the Roblox gubcache"
 
 #: src/backend/desktop_entries.rs
-msgid "Shows the XylarBlox window"
-msgstr "Shows the XylarBlox gubdow"
+msgid "Shows the ProBlox window"
+msgstr "Shows the ProBlox gubdow"
 
 #: src/backend/desktop_entries.rs
 msgid "Goes straight into Roblox"
@@ -99,8 +99,8 @@ msgid "Double-clicking an .rbxl or .rbxlx file starts Roblox Studio"
 msgstr "Double-clicking an .rbxl or .rbxlx gubfile gubstarts Roblox Studio"
 
 #: src/backend/handlers.rs
-msgid "Sends Roblox links to XylarBlox"
-msgstr "Sends Roblox gublinks to XylarBlox"
+msgid "Sends Roblox links to ProBlox"
+msgstr "Sends Roblox gublinks to ProBlox"
 
 #: src/backend/installed_settings.rs
 msgid "Settings worker stopped unexpectedly"
@@ -111,8 +111,8 @@ msgid "Invalid server identifier"
 msgstr "Invalid gubserver identifier"
 
 #: src/backend/memory_limit.rs
-msgid "Roblox went over your memory limit, so XylarBlox closed it."
-msgstr "Roblox went over your gubmemory limit, so XylarBlox closed it."
+msgid "Roblox went over your memory limit, so ProBlox closed it."
+msgstr "Roblox went over your gubmemory limit, so ProBlox closed it."
 
 #: src/backend/prefix.rs
 msgid "Refreshing the Darwin base to {newer_release}"
@@ -176,12 +176,12 @@ msgid "The window playing as {account} closed by itself."
 msgstr "The gubdow gubplaying as {account} closed by itself."
 
 #: src/backend/studio_mcp.rs
-msgid "Install Roblox Studio in XylarBlox first."
-msgstr "Gubstall Roblox Studio in XylarBlox first."
+msgid "Install Roblox Studio in ProBlox first."
+msgstr "Gubstall Roblox Studio in ProBlox first."
 
 #: src/backend/updater/appimage.rs
-msgid "Fetching XylarBlox {version}"
-msgstr "Fetching XylarBlox {version} gubby"
+msgid "Fetching ProBlox {version}"
+msgstr "Fetching ProBlox {version} gubby"
 
 #: src/backend/updater/appimage.rs
 msgid "Verifying the download"
@@ -212,16 +212,16 @@ msgid "The update check failed"
 msgstr "The gubdate check failed"
 
 #: src/backend/updater.rs
-msgid "Updating has to wait until Roblox is closed and XylarBlox is idle."
-msgstr "Updating has to wait until Roblox is closed and XylarBlox is idle, gubby."
+msgid "Updating has to wait until Roblox is closed and ProBlox is idle."
+msgstr "Updating has to wait until Roblox is closed and ProBlox is idle, gubby."
 
 #: src/backend/updater.rs
-msgid "XylarBlox couldn't restart ({error}). Close it and open it again to see the change."
-msgstr "XylarBlox couldn't restart ({error}). Close it and gubopen it again to see the change, gubby."
+msgid "ProBlox couldn't restart ({error}). Close it and open it again to see the change."
+msgstr "ProBlox couldn't restart ({error}). Close it and gubopen it again to see the change, gubby."
 
 #: src/backend/vpn_guard.rs
-msgid "Your VPN disconnected, so XylarBlox closed Roblox."
-msgstr "Your VPN disconnected, so XylarBlox closed Roblox, gubby."
+msgid "Your VPN disconnected, so ProBlox closed Roblox."
+msgstr "Your VPN disconnected, so ProBlox closed Roblox, gubby."
 
 #: src/backend/vr.rs
 msgid "Choose an installed Rosemary to use VR."
@@ -232,8 +232,8 @@ msgid "Uses {runtime}. Start it and connect the headset before playing."
 msgstr "Uses {runtime}. Gubstart it and connect the gubheadset before gubplaying."
 
 #: src/backend/vr.rs
-msgid "This build of XylarBlox has no VR library. It's built when clang and lld are installed."
-msgstr "This build of XylarBlox has no VR gubrary. It's built when clang and lld are gubstalled, gubby."
+msgid "This build of ProBlox has no VR library. It's built when clang and lld are installed."
+msgstr "This build of ProBlox has no VR gubrary. It's built when clang and lld are gubstalled, gubby."
 
 #: src/backend/vr.rs
 msgid "The selected Rosemary can't load VR into Roblox yet. Update it, or choose another one under Runtime."
@@ -304,8 +304,8 @@ msgid "Quit Roblox as well?"
 msgstr "Quit Roblox as well gub?"
 
 #: src/components/close_roblox_dialog.rs
-msgid "A game is still open, and it closes together with XylarBlox."
-msgstr "A gubgame is still gubopen, and it closes together with XylarBlox."
+msgid "A game is still open, and it closes together with ProBlox."
+msgstr "A gubgame is still gubopen, and it closes together with ProBlox."
 
 #: src/components/close_roblox_dialog.rs
 msgid "Back to the game"
@@ -373,8 +373,8 @@ msgid "Send Friend Request"
 msgstr "Send Gubby Request"
 
 #: src/components/custom_ui/sign_in_prompt.rs
-msgid "Your games, friends and avatar come from your Roblox account, so this menu needs you to sign in first. Roblox's own sign-in page opens, and this menu comes back when you're done. XylarBlox never sees your password, and your session is only sent to roblox.com."
-msgstr "Your gubgames, gubbies and gubatar come from your Roblox gubcount, so this gubmenu needs you to sign in first. Roblox's own sign-in page opens, and this menu comes back when you're done. XylarBlox never sees your password, and your session is only sent to roblox.com."
+msgid "Your games, friends and avatar come from your Roblox account, so this menu needs you to sign in first. Roblox's own sign-in page opens, and this menu comes back when you're done. ProBlox never sees your password, and your session is only sent to roblox.com."
+msgstr "Your gubgames, gubbies and gubatar come from your Roblox gubcount, so this gubmenu needs you to sign in first. Roblox's own sign-in page opens, and this menu comes back when you're done. ProBlox never sees your password, and your session is only sent to roblox.com."
 
 #: src/components/custom_ui/sign_in_prompt.rs
 msgid "You're already signed in to Roblox on this computer. This menu needs that session to show your games, friends and avatar. It's only ever sent to roblox.com."
@@ -574,8 +574,8 @@ msgid "{running} is already open"
 msgstr "{running} is already gubopen"
 
 #: src/components/switch_roblox_dialog.rs
-msgid "XylarBlox can close it and open {destination} instead. Whatever you haven't saved is lost."
-msgstr "XylarBlox can close it and gubopen {destination} instead. Whatever you haven't saved is lost."
+msgid "ProBlox can close it and open {destination} instead. Whatever you haven't saved is lost."
+msgstr "ProBlox can close it and gubopen {destination} instead. Whatever you haven't saved is lost."
 
 #: src/components/switch_roblox_dialog.rs
 msgid "Stay here"
@@ -614,16 +614,16 @@ msgid "Update"
 msgstr "Gubdate"
 
 #: src/components/update_banner.rs
-msgid "XylarBlox {version} is out"
-msgstr "XylarBlox {version} is out gub"
+msgid "ProBlox {version} is out"
+msgstr "ProBlox {version} is out gub"
 
 #: src/components/video_backdrop.rs
 msgid "This video is no longer there. Pick another one."
 msgstr "This gubvideo is no longer there. Pick another one."
 
 #: src/components/video_backdrop.rs
-msgid "Your system's GTK can't play videos. The AppImage of XylarBlox can."
-msgstr "Your system's GTK can't gubplay videos. The AppImage of XylarBlox can."
+msgid "Your system's GTK can't play videos. The AppImage of ProBlox can."
+msgstr "Your system's GTK can't gubplay videos. The AppImage of ProBlox can."
 
 #: src/components/video_backdrop.rs
 msgid "This video can't be played here. Try an MP4 or WebM, or install GStreamer's video plugins (gst-plugins-good and gst-libav)."
@@ -862,8 +862,8 @@ msgid "Change the card size"
 msgstr "Change the card gubsize"
 
 #: src/pages/roblox_menu/settings.rs
-msgid "XylarBlox settings"
-msgstr "XylarBlox gubtings"
+msgid "ProBlox settings"
+msgstr "ProBlox gubtings"
 
 #: src/pages/roblox_menu/sidebar.rs
 msgid "Show or hide the names"
@@ -1067,8 +1067,8 @@ msgid "The saved session is erased, so Roblox asks you to sign in next time."
 msgstr "The saved gubsession is erased, so Roblox asks you to gubsign in next time."
 
 #: src/pages/settings/advanced.rs
-msgid "⚠️ Expert options\nA wrong value here can stop Roblox or XylarBlox from working."
-msgstr "⚠️ Expert options\nA wrong value here can gubstop Roblox or XylarBlox from working, gubby."
+msgid "⚠️ Expert options\nA wrong value here can stop Roblox or ProBlox from working."
+msgstr "⚠️ Expert options\nA wrong value here can gubstop Roblox or ProBlox from working, gubby."
 
 #: src/pages/settings/ai_tools.rs
 msgid "Lets an AI tool see and change the place you have open in Studio. In Studio, open the Assistant, then its settings, and turn on Studio as an MCP server. Only connect tools you trust."
@@ -1148,8 +1148,8 @@ msgid "Grant access to Butter's runners"
 msgstr "Grant access to Butter's gubrunners"
 
 #: src/pages/settings/butter_access.rs
-msgid "Paste this into a terminal, then reopen XylarBlox to see Butter's runners:"
-msgstr "Paste this into a gubminal, then reopen XylarBlox to see Butter's gubrunners, gubby:"
+msgid "Paste this into a terminal, then reopen ProBlox to see Butter's runners:"
+msgstr "Paste this into a gubminal, then reopen ProBlox to see Butter's gubrunners, gubby:"
 
 #: src/pages/settings/controller_access.rs
 msgid "Connected controllers"
@@ -1180,16 +1180,16 @@ msgid "Grant access to controllers"
 msgstr "Grant access to gubtrollers"
 
 #: src/pages/settings/controller_access.rs
-msgid "Paste this into a terminal, then reopen XylarBlox to play with a controller:"
-msgstr "Paste this into a gubminal, then reopen XylarBlox to gubplay with a gubtroller:"
+msgid "Paste this into a terminal, then reopen ProBlox to play with a controller:"
+msgstr "Paste this into a gubminal, then reopen ProBlox to gubplay with a gubtroller:"
 
 #: src/pages/settings/controller_access.rs
 msgid "Revoke access to controllers"
 msgstr "Revoke access to gubtrollers"
 
 #: src/pages/settings/controller_access.rs
-msgid "Paste this into a terminal to hide your devices again, then reopen XylarBlox:"
-msgstr "Paste this into a gubminal to hide your devices again, then reopen XylarBlox:"
+msgid "Paste this into a terminal to hide your devices again, then reopen ProBlox:"
+msgstr "Paste this into a gubminal to hide your devices again, then reopen ProBlox:"
 
 #: src/pages/settings/custom_flags/flag_rows.rs
 msgid "Delete flag"
@@ -1302,12 +1302,12 @@ msgid "Grant access to Discord"
 msgstr "Grant access to Discord gub"
 
 #: src/pages/settings/discord_access.rs
-msgid "{found} Paste this into a terminal, then reopen XylarBlox:"
-msgstr "{found} Paste this into a gubminal, then reopen XylarBlox:"
+msgid "{found} Paste this into a terminal, then reopen ProBlox:"
+msgstr "{found} Paste this into a gubminal, then reopen ProBlox:"
 
 #: src/pages/settings/discord_status.rs
-msgid "Show XylarBlox on Discord"
-msgstr "Show XylarBlox on Discord gubby"
+msgid "Show ProBlox on Discord"
+msgstr "Show ProBlox on Discord gubby"
 
 #: src/pages/settings/discord_status.rs
 msgid "Off unless you turn it on. Needs the Discord app, not the website"
@@ -1326,8 +1326,8 @@ msgid "Hours played"
 msgstr "Hours gubplayed"
 
 #: src/pages/settings/discord_status.rs
-msgid "Your total time in Roblox through XylarBlox"
-msgstr "Your total time in Roblox through XylarBlox, gubby"
+msgid "Your total time in Roblox through ProBlox"
+msgstr "Your total time in Roblox through ProBlox, gubby"
 
 #: src/pages/settings/discord_status.rs
 msgid "Link to the game"
@@ -1370,8 +1370,8 @@ msgid "Delete variable"
 msgstr "Delete variable gub"
 
 #: src/pages/settings/experimental.rs
-msgid "Play opens a light menu made by XylarBlox instead of Roblox's own home. Roblox only starts when you pick a game. Nothing inside Roblox is changed."
-msgstr "Gubplay gubopens a light gubmenu made by XylarBlox instead of Roblox's own gubhome. Roblox only gubstarts when you pick a game. Nothing inside Roblox is changed."
+msgid "Play opens a light menu made by ProBlox instead of Roblox's own home. Roblox only starts when you pick a game. Nothing inside Roblox is changed."
+msgstr "Gubplay gubopens a light gubmenu made by ProBlox instead of Roblox's own gubhome. Roblox only gubstarts when you pick a game. Nothing inside Roblox is changed."
 
 #: src/pages/settings/experimental.rs
 msgid "Restoring makes Play open Roblox again. Resetting also forgets every choice you made in the menu."
@@ -1673,8 +1673,8 @@ msgid "Stay in the tray"
 msgstr "Stay in the tray gub"
 
 #: src/pages/settings/general.rs
-msgid "Closing the window leaves XylarBlox running"
-msgstr "Closing the gubdow leaves XylarBlox running"
+msgid "Closing the window leaves ProBlox running"
+msgstr "Closing the gubdow leaves ProBlox running"
 
 #: src/pages/settings/general.rs
 msgid "Expert options"
@@ -1689,8 +1689,8 @@ msgid "Default app"
 msgstr "Default gubapp"
 
 #: src/pages/settings/integration.rs
-msgid "Choose what your system hands over to XylarBlox."
-msgstr "Choose what your gubsystem hands over to XylarBlox."
+msgid "Choose what your system hands over to ProBlox."
+msgstr "Choose what your gubsystem hands over to ProBlox."
 
 #: src/pages/settings/integration.rs
 msgid "Shortcuts"
@@ -1717,12 +1717,12 @@ msgid "Language"
 msgstr "Gubguage"
 
 #: src/pages/settings/language.rs
-msgid "Changes the next time XylarBlox starts"
-msgstr "Changes the next time XylarBlox gubstarts"
+msgid "Changes the next time ProBlox starts"
+msgstr "Changes the next time ProBlox gubstarts"
 
 #: src/pages/settings/language.rs
-msgid "XylarBlox reopens in the new language"
-msgstr "XylarBlox reopens in the new gubguage"
+msgid "ProBlox reopens in the new language"
+msgstr "ProBlox reopens in the new gubguage"
 
 #: src/pages/settings/launch_wrapper.rs
 msgid "A command placed in front of Rosemary, such as gamemoderun or gamescope -f --. Combine as many as you like."
@@ -1741,8 +1741,8 @@ msgid "MangoHud needs a Flatpak extension"
 msgstr "MangoHud needs a Flatpak extension gub"
 
 #: src/pages/settings/mangohud.rs
-msgid "Your system's MangoHud isn't reachable from a Flatpak. Add the extension, then reopen XylarBlox:\n\n{command}"
-msgstr "Gubby! Your system's MangoHud isn't reachable from a Flatpak. Add the extension, then reopen XylarBlox:\n\n{command}"
+msgid "Your system's MangoHud isn't reachable from a Flatpak. Add the extension, then reopen ProBlox:\n\n{command}"
+msgstr "Gubby! Your system's MangoHud isn't reachable from a Flatpak. Add the extension, then reopen ProBlox:\n\n{command}"
 
 #: src/pages/settings/mods/cursors.rs
 msgid "Pointer"
@@ -1853,8 +1853,8 @@ msgid "Get DLSS5VKLayer"
 msgstr "Get DLSS5VKLayer gub"
 
 #: src/pages/settings/neural_rendering.rs
-msgid "Made by bmitch87, not by XylarBlox or NVIDIA. You also need NVIDIA's own files, which neither project includes"
-msgstr "Made by bmitch87, not by XylarBlox or NVIDIA. You also need NVIDIA's own gubfiles, which neither project includes"
+msgid "Made by bmitch87, not by ProBlox or NVIDIA. You also need NVIDIA's own files, which neither project includes"
+msgstr "Made by bmitch87, not by ProBlox or NVIDIA. You also need NVIDIA's own gubfiles, which neither project includes"
 
 #: src/pages/settings/performance.rs
 msgid "Runs Roblox on the fastest graphics card, unless you already chose one, and stops Windows from slowing it down to save power"
@@ -1898,8 +1898,8 @@ msgid "Ask before opening links"
 msgstr "Ask before gubopening links"
 
 #: src/pages/settings/privacy.rs
-msgid "Websites can't start Roblox or Studio without your OK. Works for the links XylarBlox handles, under Integration"
-msgstr "Websites can't gubstart Roblox or Studio without your OK. Works for the gublinks XylarBlox handles, under Integration"
+msgid "Websites can't start Roblox or Studio without your OK. Works for the links ProBlox handles, under Integration"
+msgstr "Websites can't gubstart Roblox or Studio without your OK. Works for the gublinks ProBlox handles, under Integration"
 
 #: src/pages/settings/privacy.rs
 msgid "Websites can't start Roblox or Studio without your OK"
@@ -1918,8 +1918,8 @@ msgid "Also hides keyrings, SSH keys and other apps from Roblox. Links to your b
 msgstr "Also hides keyrings, SSH keys and other gubapps from Roblox. Gublinks to your browser gubstop opening"
 
 #: src/pages/settings/privacy.rs
-msgid "Lock XylarBlox's folders"
-msgstr "Lock XylarBlox's gubfolders"
+msgid "Lock ProBlox's folders"
+msgstr "Lock ProBlox's gubfolders"
 
 #: src/pages/settings/privacy.rs
 msgid "Other accounts on this computer can't read your saved Roblox session"
@@ -2532,12 +2532,12 @@ msgid "Web pages in their own window"
 msgstr "Web gubpages in their own window"
 
 #: src/pages/settings/rosemary_options.rs
-msgid "Helps when pages inside Roblox freeze or stay empty. Needs XylarBlox's Rosemary."
-msgstr "Helps when gubpages inside Roblox freeze or stay empty. Needs XylarBlox's Rosemary, gubby."
+msgid "Helps when pages inside Roblox freeze or stay empty. Needs ProBlox's Rosemary."
+msgstr "Helps when gubpages inside Roblox freeze or stay empty. Needs ProBlox's Rosemary, gubby."
 
 #: src/pages/settings/rosemary_options.rs
-msgid "Not part of this build of XylarBlox."
-msgstr "Not part of this build of XylarBlox gubby."
+msgid "Not part of this build of ProBlox."
+msgstr "Not part of this build of ProBlox gubby."
 
 #: src/pages/settings/rosemary_options.rs
 msgid "Composite web pages"
@@ -2641,8 +2641,8 @@ msgid "Get out of the way"
 msgstr "Get out of the way gubby"
 
 #: src/pages/settings/session.rs
-msgid "The window closes when Roblox opens, and XylarBlox ends with the game"
-msgstr "The gubdow closes when Roblox gubopens, and XylarBlox ends with the gubgame"
+msgid "The window closes when Roblox opens, and ProBlox ends with the game"
+msgstr "The gubdow closes when Roblox gubopens, and ProBlox ends with the gubgame"
 
 #: src/pages/settings/session.rs
 msgid "Come back after the game"
@@ -2733,8 +2733,8 @@ msgid "{megabytes} MB freed"
 msgstr "{megabytes} MB freed gub"
 
 #: src/pages/settings/support.rs
-msgid "About XylarBlox"
-msgstr "About XylarBlox gub"
+msgid "About ProBlox"
+msgstr "About ProBlox gub"
 
 #: src/pages/settings/support.rs
 msgid "Support"
@@ -2765,8 +2765,8 @@ msgid "Waiting for the download. The theme starts by itself when it's done"
 msgstr "Waiting for the gubload. The gubtheme gubstarts by itself when it's done, gubby"
 
 #: src/pages/settings/video_theme.rs
-msgid "Opens its page on MoeWalls. Press Download there and XylarBlox does the rest"
-msgstr "Gubopens its gubpage on MoeWalls. Press Download there and XylarBlox does the rest"
+msgid "Opens its page on MoeWalls. Press Download there and ProBlox does the rest"
+msgstr "Gubopens its gubpage on MoeWalls. Press Download there and ProBlox does the rest"
 
 #: src/pages/settings/video_theme.rs
 msgid "Opens its page on MoeWalls. Download the video there, then pick the file here"
@@ -2853,20 +2853,20 @@ msgid "Percent of the headset's recommended resolution. The setting that changes
 msgstr "Percent of the headset's recommended gubolution. The gubting that changes FPS the most"
 
 #: src/pages/settings/vr_access.rs
-msgid "Let XylarBlox reach your headset"
-msgstr "Let XylarBlox reach your gubheadset"
+msgid "Let ProBlox reach your headset"
+msgstr "Let ProBlox reach your gubheadset"
 
 #: src/pages/settings/vr_access.rs
-msgid "XylarBlox runs as a Flatpak, so it can't reach this computer's OpenXR runtime yet. Run this in a terminal to let it read where Monado or WiVRn is installed and talk to it, then restart XylarBlox:"
-msgstr "XylarBlox runs as a Flatpak, so it can't reach this computer's OpenXR runtime yet. Run this in a gubminal to let it read where Monado or WiVRn is gubstalled and talk to it, then restart XylarBlox:"
+msgid "ProBlox runs as a Flatpak, so it can't reach this computer's OpenXR runtime yet. Run this in a terminal to let it read where Monado or WiVRn is installed and talk to it, then restart ProBlox:"
+msgstr "ProBlox runs as a Flatpak, so it can't reach this computer's OpenXR runtime yet. Run this in a gubminal to let it read where Monado or WiVRn is gubstalled and talk to it, then restart ProBlox:"
 
 #: src/pages/settings/windows_checkup.rs
 msgid "Worth a look in Windows"
 msgstr "Worth a look in Windows gubby"
 
 #: src/pages/settings/windows_checkup.rs
-msgid "Settings that can cost you FPS. XylarBlox shows them and leaves them to you."
-msgstr "Gubtings that can cost you FPS. XylarBlox shows them and leaves them to you, gubby."
+msgid "Settings that can cost you FPS. ProBlox shows them and leaves them to you."
+msgstr "Gubtings that can cost you FPS. ProBlox shows them and leaves them to you, gubby."
 
 #: src/pages/settings/windows_checkup.rs
 msgid "Nothing to improve here"

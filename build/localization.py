@@ -18,8 +18,8 @@ PLACEHOLDER = re.compile(r"\{\w+\}")
 ENTRY = re.compile(r'^msgid ((?:".*"\n)+)msgstr ((?:".*"(?:\n|\Z))+)', re.MULTILINE)
 HEADER = r"""msgid ""
 msgstr ""
-"Project-Id-Version: XylarBlox\n"
-"Report-Msgid-Bugs-To: https://github.com/XylarBloxHQ/XylarBlox/issues\n"
+"Project-Id-Version: ProBlox\n"
+"Report-Msgid-Bugs-To: https://github.com/jakedev2/ProBlox/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -103,6 +103,8 @@ pub const LANGUAGES: &[Language] = &[
 def import_ready_languages(directory):
     for path in sorted(directory.glob("*.po")):
         catalog = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+        catalog = catalog.replace("XylarBloxHQ/XylarBlox/issues", "jakedev2/ProBlox/issues")
+        catalog = re.sub(r"\bXylarBlox\b(?!\.Localization)", "ProBlox", catalog)
         catalog = without_broken_placeholders(catalog, path.stem)
         share = share_translated(catalog)
         is_named = bool(translations_in(catalog).get(LANGUAGE_NAME))

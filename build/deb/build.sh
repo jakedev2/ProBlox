@@ -14,7 +14,7 @@ staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
 root="$staging/root"
 private="$root/usr/lib/xylarblox"
-output="$PWD/XylarBlox-v$version-amd64.deb"
+output="$PWD/ProBlox-v$version-amd64.deb"
 
 [ -e "$libraries_prefix/lib/libadwaita-1.so.0" ] \
     || { echo "Run build/deb/prepare.sh in Ubuntu 24.04 first" >&2; exit 1; }
