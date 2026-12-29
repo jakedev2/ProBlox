@@ -411,6 +411,7 @@ msgid "None selected"
 msgstr ""
 
 #: src/components/file_row.rs
+#: src/pages/presets/mod.rs
 #: src/pages/settings/support.rs
 msgid "Clear"
 msgstr ""
@@ -810,6 +811,91 @@ msgstr ""
 
 #: src/pages/home/playtime_label.rs
 msgid "{time} in game"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Skies"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+#: src/pages/settings/mods/cursors.rs
+msgid "Cursors"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Emote wheels"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+#: src/pages/settings/fast_flags.rs
+#: src/pages/settings/roblox_settings/choices.rs
+#: src/state/app_font.rs
+#: src/state/mods.rs
+#: src/state/rosemary_options.rs
+msgid "Default"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Aurora"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Sunset"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+#: src/state/mods.rs
+msgid "Purple crosshair"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+#: src/state/mods.rs
+msgid "Dot"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Glacier"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Prism"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Choose a folder with six square images named bk, dn, ft, lf, rt and up"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Choose a PNG image"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Import folder"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Import PNG"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+#: src/xylarblox.rs
+msgid "Presets"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Your selections apply the next time you launch Roblox."
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Reset all"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Floating cursor"
+msgstr ""
+
+#: src/pages/presets/mod.rs
+msgid "Choose a separate PNG for the floating cursor"
 msgstr ""
 
 #: src/pages/roblox_menu/activity.rs
@@ -1577,14 +1663,6 @@ msgid "Grass sway with reduced motion"
 msgstr ""
 
 #: src/pages/settings/fast_flags.rs
-#: src/pages/settings/roblox_settings/choices.rs
-#: src/state/app_font.rs
-#: src/state/mods.rs
-#: src/state/rosemary_options.rs
-msgid "Default"
-msgstr ""
-
-#: src/pages/settings/fast_flags.rs
 msgid "On"
 msgstr ""
 
@@ -1853,10 +1931,6 @@ msgstr ""
 
 #: src/pages/settings/mods/cursors.rs
 msgid "Your pointer"
-msgstr ""
-
-#: src/pages/settings/mods/cursors.rs
-msgid "Cursors"
 msgstr ""
 
 #: src/pages/settings/mods/folder.rs
@@ -3061,14 +3135,6 @@ msgstr ""
 
 #: src/state/launch_mode.rs
 msgid "Go straight into Roblox"
-msgstr ""
-
-#: src/state/mods.rs
-msgid "Purple crosshair"
-msgstr ""
-
-#: src/state/mods.rs
-msgid "Dot"
 msgstr ""
 
 #: src/state/mods.rs

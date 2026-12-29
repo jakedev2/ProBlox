@@ -118,6 +118,8 @@ mod imp {
         pub active: Cell<bool>,
         pub strength: Cell<f64>,
         pub cache: RefCell<Option<CachedSurface>>,
+        #[cfg(windows)]
+        pub frost: RefCell<Option<gdk::Texture>>,
     }
     #[glib::object_subclass]
     impl ObjectSubclass for GlassLens {
@@ -135,6 +137,10 @@ mod imp {
     impl WidgetImpl for GlassLens {
         fn snapshot(&self, snapshot: &gtk::Snapshot) {
             let widget = self.obj();
+            #[cfg(windows)]
+            if let Some(texture) = self.frost.borrow().as_ref() {
+                crate::components::frost::draw(widget.upcast_ref(), snapshot, texture);
+            }
             if self.active.get() {
                 let mut ancestor = widget.parent();
                 while let Some(scene) = ancestor {
@@ -205,12 +211,20 @@ pub fn wrap(child: &impl IsA<gtk::Widget>, state: &AppState, strength: f64) -> G
     child.set_parent(&lens);
     lens.imp().child.replace(Some(child.clone().upcast()));
     state.follow_properties(
-        &["theme"],
+        &["theme", "home-header-height", "home-frost"],
         glib::clone!(
             #[weak]
             lens,
             move |state| {
-                lens.imp().active.set(state.theme() == Theme::MacTahoe);
+                #[cfg(windows)]
+                lens.imp().frost.replace(if state.home_header_height() > 0 {
+                    state.home_frost()
+                } else {
+                    None
+                });
+                lens.imp()
+                    .active
+                    .set(state.theme() == Theme::MacTahoe && state.home_header_height() == 0);
                 lens.imp().cache.take();
                 lens.queue_draw();
             }

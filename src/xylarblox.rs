@@ -9,7 +9,6 @@ use crate::components::play_action::PlayAction;
 use crate::components::switch_roblox_dialog::ask_before_switching;
 use crate::components::tray::{TrayIcon, TrayRequest};
 use crate::components::update_banner::update_banner;
-#[cfg(not(windows))]
 use crate::components::workspace_slide::workspace_slide;
 #[cfg(target_os = "linux")]
 use crate::custom_ui::CustomUi;
@@ -450,6 +449,13 @@ fn pages(state: &AppState) -> ViewStack {
         "network-server-symbolic",
     );
     show_only_while_roblox_is_selected(&servers, state);
+    #[cfg(windows)]
+    pages.add_titled_with_icon(
+        &crate::pages::presets::page(state),
+        Some("presets"),
+        tr("Presets"),
+        "applications-graphics-symbolic",
+    );
     pages.add_titled_with_icon(
         &settings_page(state),
         Some(Page::Settings.name()),
@@ -496,9 +502,39 @@ fn window(app: &Application, state: &AppState, pages: &ViewStack) -> Application
     #[cfg(windows)]
     {
         pages.set_enable_transitions(false);
-        toolbar_view.set_content(Some(pages));
+        let update = glib::clone!(
+            #[weak]
+            pages,
+            #[weak]
+            state,
+            #[weak]
+            toolbar_view,
+            move || {
+                let artwork = pages.visible_child_name().as_deref() == Some("home")
+                    && state.selected_client() == Client::Player;
+                toolbar_view.set_extend_content_to_top_edge(artwork);
+                if artwork {
+                    toolbar_view.add_css_class("artwork");
+                } else {
+                    toolbar_view.remove_css_class("artwork");
+                }
+                let height = if artwork {
+                    toolbar_view.top_bar_height()
+                } else {
+                    0
+                };
+                if state.home_header_height() != height {
+                    state.set_home_header_height(height);
+                }
+            }
+        );
+        update();
+        let change = update.clone();
+        pages.connect_visible_child_notify(move |_| change());
+        let change = update.clone();
+        state.connect_selected_client_notify(move |_| change());
+        toolbar_view.connect_top_bar_height_notify(move |_| update());
     }
-    #[cfg(not(windows))]
     toolbar_view.set_content(Some(&workspace_slide(pages, state)));
 
     #[cfg(target_os = "linux")]

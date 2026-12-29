@@ -74,7 +74,10 @@ fn pick_button(state: &AppState, property: &'static str, pick: Pick) -> gtk::But
     )
 }
 
-fn button_for(pick: Pick, when_picked: impl Fn(PathBuf) + Clone + 'static) -> gtk::Button {
+pub(crate) fn button_for(
+    pick: Pick,
+    when_picked: impl Fn(PathBuf) + Clone + 'static,
+) -> gtk::Button {
     let (icon_name, tooltip) = match pick {
         Pick::File(_) => ("document-open-symbolic", tr("Pick a file")),
         Pick::Folder => ("folder-open-symbolic", tr("Pick a folder")),

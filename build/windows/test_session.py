@@ -82,6 +82,14 @@ with tempfile.TemporaryDirectory(dir=os.environ["LOCALAPPDATA"], ignore_cleanup_
     sounds = version / "content" / "sounds"
     sounds.mkdir(parents=True)
     (sounds / "test.ogg").write_text("original")
+    sky = version / "PlatformContent/pc/textures/sky"
+    sky.mkdir(parents=True)
+    faces = [sky / f"sky512_{side}.tex" for side in ("bk", "dn", "ft", "lf", "rt", "up")]
+    for face in faces:
+        face.write_bytes(b"original")
+    wheel = version / "content/textures/ui/Emotes/Large/SegmentedCircle.png"
+    wheel.parent.mkdir(parents=True)
+    wheel.write_bytes(b"original")
     (version / "RobloxPlayerBeta.exe").write_bytes(stand_in.read_bytes())
     mods = root / "xylarblox" / "modifications" / "sounds"
     mods.mkdir(parents=True)
@@ -89,6 +97,9 @@ with tempfile.TemporaryDirectory(dir=os.environ["LOCALAPPDATA"], ignore_cleanup_
     (root / "xylarblox" / "config.toml").write_text(
         'process_priority = "above_normal"\n'
         'graphics_api = "vulkan"\n'
+        'sky_preset = "aurora"\n'
+        'wheel_preset = "prism"\n'
+        'cursor_style = "dot"\n'
         "fastest_power_plan = true\n"
         "performance_boost = true\n"
         "compress_roblox = true\n"
@@ -120,6 +131,10 @@ with tempfile.TemporaryDirectory(dir=os.environ["LOCALAPPDATA"], ignore_cleanup_
         print("ok: Vulkan overrides OpenGL and preserves the custom flag")
         print("mod in place:", contents_of(sounds / "test.ogg"))
         assert contents_of(sounds / "test.ogg") == "mod"
+        assert all(face.read_bytes().startswith(b"DDS ") for face in faces)
+        assert wheel.read_bytes().startswith(b"\x89PNG")
+        assert (version / "content/textures/Cursors/KeyboardMouse/ArrowCursor.png").read_bytes().startswith(b"\x89PNG")
+        print("ok: all six sky faces, cursor and emote wheel applied")
         assert (version / "xylarblox-compressed").is_file(), "Roblox was not compressed"
         wait_for("the priority is raised", lambda: priority_of(process) == ABOVE_NORMAL_PRIORITY)
         wait_for(

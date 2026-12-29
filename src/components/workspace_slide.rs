@@ -57,6 +57,14 @@ mod imp {
                 return;
             };
             let slide = self.obj();
+            if cfg!(windows) {
+                let offset = self.direction.get() * (1.0 - self.progress.get()) * 24.;
+                snapshot.save();
+                snapshot.translate(&graphene::Point::new(offset.round() as f32, 0.));
+                slide.snapshot_child(pages, snapshot);
+                snapshot.restore();
+                return;
+            }
             let page = gtk::Snapshot::new();
             slide.snapshot_child(pages, &page);
             let page = page.to_node();
@@ -195,6 +203,13 @@ impl WorkspaceSlide {
         inner
             .direction
             .set(if position > earlier { 1.0 } else { -1.0 });
+        if cfg!(windows) {
+            if let Some(animation) = inner.animation.get() {
+                animation.reset();
+                animation.play();
+            }
+            return;
+        }
         if let Some(state) = inner.state.get() {
             let last = inner.pages.get().map_or(0, |pages| pages.pages().n_items());
             let destination = f64::from(position) / f64::from(last.saturating_sub(1).max(1));
@@ -271,8 +286,16 @@ fn slide_animation(slide: &WorkspaceSlide) -> adw::TimedAnimation {
         .widget(slide)
         .value_from(0.0)
         .value_to(1.0)
-        .duration(DURATION_IN_MILLISECONDS)
-        .easing(adw::Easing::EaseOutQuint)
+        .duration(if cfg!(windows) {
+            135
+        } else {
+            DURATION_IN_MILLISECONDS
+        })
+        .easing(if cfg!(windows) {
+            adw::Easing::EaseOutCubic
+        } else {
+            adw::Easing::EaseOutQuint
+        })
         .target(&target)
         .build();
     animation.connect_done(glib::clone!(

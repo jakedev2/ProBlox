@@ -3,6 +3,8 @@ mod crash_guard;
 mod cursor_presets;
 mod custom_font;
 mod folder_overlay;
+#[cfg(windows)]
+pub mod presets;
 mod settings;
 #[cfg(not(windows))]
 mod sound_presets;
@@ -43,6 +45,8 @@ pub fn prepare(settings: &ModSettings) -> anyhow::Result<()> {
         sound_presets::apply_old_character_sounds(&mut files, settings),
     );
     report("cursors", cursor_presets::apply(&mut files, settings));
+    #[cfg(windows)]
+    let textures = presets::apply(&mut files, settings, &release.version);
     report(
         "font",
         custom_font::apply(&mut files, &settings.custom_font),
@@ -58,6 +62,8 @@ pub fn prepare(settings: &ModSettings) -> anyhow::Result<()> {
         .context("Saving the list of active mods failed")?;
 
     crash_guard::begin_session(&paths::mods_directory());
+    #[cfg(windows)]
+    textures?;
     Ok(())
 }
 

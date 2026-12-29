@@ -16,6 +16,16 @@ On **Home**, point at a game to preview its artwork. Click its card or select **
 
 ProBlox puts up to six games from your local server history first, with pinned games at the front. **Don't remember servers** hides this history. The remaining cards are featured games. Artwork, creators and player counts come from Roblox when available.
 
+## Presets
+
+Open **Presets** and choose a card in each row. A check marks your selection. Relaunch Roblox through ProBlox to apply it. **Default** restores that section on the next launch. **Reset all** also clears the separate floating cursor. Launch once with the defaults before uninstalling if you want the original artwork back.
+
+* **Skies** includes Aurora and Sunset. To use your own sky, choose a folder containing six square images named `bk`, `dn`, `ft`, `lf`, `rt` and `up`. ProBlox accepts PNG, JPG and DXT1 DDS or TEX files. The `sky512_` prefix also works.
+* **Cursors** includes a dot and a purple crosshair. Import a PNG for your own pointer, or use **Floating cursor** for a separate pointer when hovering away from a target.
+* **Emote wheels** includes Glacier and Prism. Import a transparent square PNG to customize the radial menu artwork.
+
+Keep imported files in place. ProBlox remembers their paths and reads them when launching the player. Games with their own skies, pointers or menus can override local textures. Files in your custom modifications folder take priority over the cursor and wheel presets.
+
 ## Game overlay
 
 Press **Ctrl+Shift+O** while Roblox Player is running to show or hide the overlay. You can also select **Overlay** on Home to preview it or open it if another program uses the shortcut. The shortcut is active across Windows during the session.

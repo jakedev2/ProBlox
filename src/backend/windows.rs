@@ -31,6 +31,7 @@ mod launch_request;
 mod live_log;
 mod log_buffer;
 mod mods;
+pub use mods::presets;
 #[path = "windows/notifications.rs"]
 mod notifications;
 #[path = "windows/notify_icon.rs"]

@@ -236,6 +236,12 @@ mod imp {
             #[serde(skip_serializing_if = "String::is_empty")]
             custom_cursor: String,
             #[serde(skip_serializing_if = "String::is_empty")]
+            floating_cursor: String,
+            #[serde(skip_serializing_if = "String::is_empty")]
+            sky_preset: String,
+            #[serde(skip_serializing_if = "String::is_empty")]
+            wheel_preset: String,
+            #[serde(skip_serializing_if = "String::is_empty")]
             custom_font: String,
             custom_mods: bool = true,
             hide_launcher_while_playing: bool,
@@ -301,6 +307,8 @@ mod imp {
             theme_video: String,
             wallpaper_accent: String,
             page_position: f64,
+            home_header_height: i32,
+            home_frost: Option<gtk::gdk::Texture>,
             theme_video_awaited: bool,
             video_theme_problem: String,
             available_languages: Vec<String>,

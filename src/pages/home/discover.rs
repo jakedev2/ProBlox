@@ -51,6 +51,8 @@ pub fn page(state: &AppState) -> gtk::Widget {
     let backdrop = gtk::Overlay::new();
     backdrop.add_css_class("discover");
     let hero = picture();
+    crate::components::frost::follow_artwork(&hero, state);
+    let glass = |child: &gtk::Widget| crate::components::glass_lens::wrap(child, state, 10.);
     backdrop.add_overlay(&hero);
     let body = gtk::Box::new(Orientation::Vertical, 6);
     body.add_css_class("game-shade");
@@ -58,6 +60,10 @@ pub fn page(state: &AppState) -> gtk::Widget {
     backdrop.set_measure_overlay(&body, true);
 
     let top = gtk::Box::new(Orientation::Horizontal, 8);
+    state
+        .bind_property("home-header-height", &top, "margin-top")
+        .sync_create()
+        .build();
     let icon = crate::components::icon::app_icon(Client::Player, 32);
     top.append(&icon);
     let brand = label("game-brand");
@@ -66,14 +72,15 @@ pub fn page(state: &AppState) -> gtk::Widget {
     top.append(&brand);
     let logs = logs_button(state);
     logs.set_margin_top(0);
-    top.append(&logs);
+    logs.add_css_class("game-tool");
+    top.append(&glass(logs.upcast_ref()));
     let overlay = gtk::Button::builder()
         .label(tr("Overlay"))
         .tooltip_text(tr("Game overlay (Ctrl+Shift+O)"))
         .action_name("app.game-overlay")
         .css_classes(["game-tool"])
         .build();
-    top.append(&overlay);
+    top.append(&glass(overlay.upcast_ref()));
     body.append(&top);
     let spacer = gtk::Box::new(Orientation::Vertical, 0);
     spacer.set_vexpand(true);
@@ -97,8 +104,13 @@ pub fn page(state: &AppState) -> gtk::Widget {
         state,
         move |_| backend::play(&state)
     ));
-    actions.append(&play);
-    actions.append(&player);
+    actions.append(&glass(play.upcast_ref()));
+    let player_glass = glass(player.upcast_ref());
+    player
+        .bind_property("visible", &player_glass, "visible")
+        .sync_create()
+        .build();
+    actions.append(&player_glass);
     actions.append(&playtime_label(state));
     actions.append(&crate::components::cancel_button::cancel_button(state));
     body.append(&actions);
@@ -112,13 +124,13 @@ pub fn page(state: &AppState) -> gtk::Widget {
         .width_request(272)
         .css_classes(["game-search"])
         .build();
-    tools.append(&search);
+    tools.append(&glass(search.upcast_ref()));
     let submit = gtk::Button::builder()
         .icon_name("system-search-symbolic")
         .tooltip_text(tr("Search or join"))
         .css_classes(["game-tool"])
         .build();
-    tools.append(&submit);
+    tools.append(&glass(submit.upcast_ref()));
     let strip = gtk::Box::new(Orientation::Horizontal, 14);
     let scroll = gtk::ScrolledWindow::builder()
         .child(&strip)
@@ -134,7 +146,7 @@ pub fn page(state: &AppState) -> gtk::Widget {
             .build();
         let adjustment = scroll.hadjustment();
         button.connect_clicked(move |_| adjustment.set_value(adjustment.value() + step * 372.));
-        tools.append(&button);
+        tools.append(&glass(button.upcast_ref()));
     }
     body.append(&tools);
     body.append(&scroll);

@@ -45,10 +45,16 @@ pub fn home_page(state: &AppState) -> gtk::Widget {
     #[cfg(windows)]
     {
         let content = gtk::Overlay::builder().child(&clients).build();
-        switcher.set_valign(gtk::Align::Start);
-        switcher.set_margin_top(14);
+        let lens = crate::components::glass_lens::wrap(&switcher, state, 10.);
+        lens.set_halign(gtk::Align::Center);
+        lens.set_valign(gtk::Align::Start);
+        state
+            .bind_property("home-header-height", &lens, "margin-top")
+            .transform_to(|_, height: i32| Some(height + 14))
+            .sync_create()
+            .build();
         switcher.add_css_class("client-tabs");
-        content.add_overlay(&switcher);
+        content.add_overlay(&lens);
         content.upcast()
     }
     #[cfg(not(windows))]
