@@ -1,6 +1,6 @@
 # Building ProBlox
 
-Releases include the Windows installer, AppImage, Ubuntu, Fedora and Arch packages and the tar.gz.
+The [v1.0.0 release](https://github.com/jakedev2/ProBlox/releases/tag/v1.0.0) includes the Windows installer. The project also supports building Linux packages from source.
 
 **Prerequisites:**
 

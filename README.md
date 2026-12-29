@@ -4,64 +4,45 @@
 
 # ProBlox
 
-**Roblox and Roblox Studio on Linux and Windows, with a launcher you'll want to look at.**
+**An open-source launcher for Roblox Player and Studio on Windows and Linux.**
 
-[![Release](https://img.shields.io/badge/release-latest-111111?style=for-the-badge)](https://github.com/jakedev2/ProBlox/releases/latest)
+[![Download ProBlox v1.0.0 for Windows x64](https://img.shields.io/badge/Download-Windows_x64_·_v1.0.0-111111?style=for-the-badge)](https://github.com/jakedev2/ProBlox/releases/download/v1.0.0/ProBlox-v1.0.0-Windows-x64.exe)
 [![License](https://img.shields.io/badge/license-GPL--3.0-111111?style=for-the-badge)](LICENSE)
-[![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-111111?style=for-the-badge)](#install)
-[![Performance](https://img.shields.io/badge/performance-benchmarks-111111?style=for-the-badge)](docs/performance.md)
-[![Discord](https://img.shields.io/badge/discord-join-111111?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/CQ6Et3Kws7)
+[![Release notes](https://img.shields.io/badge/Release-Notes-111111?style=for-the-badge)](https://github.com/jakedev2/ProBlox/releases/tag/v1.0.0)
 
-[Install](#install) · [Themes](#themes) · [Features](#features) · [Build](docs/building.md) · [Help](#help)
+[Install](#install) · [Features](#features) · [Themes](#themes) · [Privacy](#privacy) · [Build](docs/building.md) · [Help](#help)
 
-<img src="assets/screenshots/problox-windows.png" alt="ProBlox on Windows" width="720">
+<img src="assets/screenshots/problox-windows.png" alt="ProBlox Home on Windows showing game previews, favorite stars and the Play button" width="860">
 
 </div>
 
-On Linux, ProBlox downloads the macOS Roblox client, keeps it up to date and runs it through [Rosemary](https://github.com/microlift/rosemary). On Windows, it opens the Roblox you already have and adds its own settings, mods and performance options. You press one button and play.
-
 ## Install
 
-Download the file for your system from [ProBlox releases](https://github.com/jakedev2/ProBlox/releases). All of them are for x86-64.
+### Windows 10 and 11 · x64
 
-| System | File | How to install it |
-| --- | --- | --- |
-| Fedora 44 or newer | `.rpm` | `sudo dnf install ./ProBlox-v*-x86_64.rpm` |
-| Ubuntu 24.04 or newer, Linux Mint 22 or newer | `.deb` | `sudo apt install ./ProBlox-v*-amd64.deb` |
-| Arch, CachyOS, EndeavourOS and Manjaro | `.pkg.tar.zst` | `sudo pacman -U ./ProBlox-v*-x86_64.pkg.tar.zst` |
-| Linux Mint 21, Ubuntu 22.04 and most other distributions | `.AppImage` | `chmod +x ProBlox-v*.AppImage`, then open it |
-| Windows 10 and 11 | `ProBlox-v*-Windows-x64.exe` | Run the installer, then open ProBlox from Start. Needs Roblox from [roblox.com](https://www.roblox.com/download) |
-| Linux, by hand | `.tar.gz` | Unpack it and run `bin/xylarblox`. Needs GTK 4.18 and libadwaita 1.9 |
+1. Install [Roblox Player from roblox.com](https://www.roblox.com/download). ProBlox launches the desktop player. The Microsoft Store edition is unsupported.
+2. [Download ProBlox v1.0.0 for Windows](https://github.com/jakedev2/ProBlox/releases/download/v1.0.0/ProBlox-v1.0.0-Windows-x64.exe). The single EXE includes the launcher and GTK runtime. If you're updating, quit ProBlox from the system tray first.
+3. Run the installer and open **ProBlox** from Start. On **Home**, hover over a game to preview it, then click its card or **Play**.
 
-Then start ProBlox and press **Get Roblox**.
+The installer is unsigned. Windows may show an unknown publisher warning. [Verify your download](#verify-the-windows-installer) or read the [Windows guide](docs/windows.md) for migration and uninstall instructions.
 
-**The Windows version is experimental.** [ProBlox on Windows](docs/windows.md) explains how to move from the ZIP version, what the launcher changes and how to remove it.
+### Linux
 
-On Gentoo, you can [compile ProBlox and Rosemary for your own processor](docs/gentoo.md) with one command.
-
-You can also [build it yourself](docs/building.md) as a Flatpak or with Nix.
-
-## Themes
-
-Seven drawn looks everywhere, plus 13 video themes on Linux. The motion pauses while you play and follows your system's reduced animation setting.
-
-<img src="assets/screenshots/themes.webp" alt="The ProBlox themes side by side" width="860">
-
-| Theme | What it looks like |
-| --- | --- |
-| **Monochrome** | Black and white, with lines that draw themselves in |
-| **Mac Tahoe** | Light glass over a gray grid |
-| **Noctalia** | Midnight blue with lilac accents |
-| **Topo Drift** | Contour lines of a landscape that keeps shifting |
-| **White Sakura** | A white tree over misty water, with falling petals |
-| **Event Horizon** | A black hole and its spinning disk |
-| **Paper Tide** | Layers of gray paper moving like waves |
-| **9 video themes** (*Linux*) | Moving 4K wallpapers: Femme Soule, Marin Kitagawa, Weathering with You, 5 Centimeters per Second, Kyojuro Rengoku, Son Goku, Raphtalia, Doctor Doom and Mercedes SL65. The first time, ProBlox opens the video's page on https://github.com/XylarBloxHQ/Community-Themes and picks up your download |
-| **Your own video** (*Linux*) | Any MP4, WebM or MKV |
-
-Pick yours in **Settings → General → App theme**. Right below it, **Font → Wide** gives titles and buttons a broader look.
+The v1.0.0 release includes a Windows installer only. On Linux, [build from source, Flatpak or Nix](docs/building.md) or follow the [Gentoo guide](docs/gentoo.md). Open ProBlox and select **Get Roblox**. ProBlox runs the macOS client through [Rosemary](https://github.com/microlift/rosemary).
 
 ## Features
+
+### Windows quick start
+
+| To do this | In ProBlox |
+| --- | --- |
+| Find a game | Search by name on **Home**, enter a place ID or paste a Roblox link. |
+| Save a favorite | Click the star on a card or beside **Play**. Open **Favorites** to see saved games, newest first. Click a gold star to remove one. |
+| Change your look | Choose a sky, cursor and emote wheel in [Presets](docs/windows.md#presets). Relaunch Roblox through ProBlox to apply them. Games can override these textures. |
+| Check performance | Press **Ctrl+Shift+O** while playing to show CPU usage, memory and session time. Use windowed or borderless mode if fullscreen hides the [overlay](docs/windows.md#game-overlay). |
+| Return to a server | Open **Servers** to revisit recent games or pin one for later. |
+
+### More features
 
 Most of these work on both systems. The ones marked *Linux* need Rosemary or Linux itself.
 
@@ -69,14 +50,12 @@ Most of these work on both systems. The ones marked *Linux* need Rosemary or Lin
 - Roblox Player and Roblox Studio in one place. On Linux they are installed and updated for you
 - Opens Roblox links from your browser, and place files from your file manager (*Linux*)
 - Search for a game from Home, paste a link, or jump back into a recent one
-- On Windows, hover over a game to preview it and click to play. Press **Ctrl+Shift+O** during play to see CPU usage, memory and session time
-- Customize skies, cursors and emote wheels in [Presets](docs/windows.md#presets) on Windows
 - Recent servers, with one click to go back
 - Several accounts, each with its own sign-in and files, side by side if you like (*Linux*)
 - Controllers: see which ones are connected, give Roblox access to them and set a deadzone for sticks that drift (*Linux*)
 - VR through OpenXR (*Linux*)
 
-**Tune**
+**Tune** · [Performance benchmarks](docs/performance.md)
 - Performance boost: runs Roblox on your separate graphics card at the fastest power profile, and tells you what it does on your PC (*Linux*)
 - FPS cap and graphics API or renderer. Frame pacing and a choice of graphics card on *Linux*
 - On Windows: process priority, fewer resources in the background, compressed game files and a check of Windows settings that cost FPS
@@ -94,27 +73,58 @@ Most of these work on both systems. The ones marked *Linux* need Rosemary or Lin
 - Mods are switched off automatically if they make Roblox crash
 - Discord status, playtime counter and system tray
 
-**Stay private** (all optional, in **Settings → Privacy**)
-- Hide your personal files from Roblox, which can otherwise see your whole disk (*Linux*)
-- Block Roblox's telemetry and crash-report servers, voice chat or any address you choose (*Linux*)
-- Cut Roblox off from your keyring, SSH keys and other desktop services, and stop it leaving memory dumps (*Linux*)
-- Ask before a website opens Roblox
-- Keep no server history, and clean up after every session or sign out (*Linux*)
-- Lock ProBlox's folders so other accounts on your computer can't read them (*Linux*)
-- Diagnostics archives leave out cookies and join tickets
+## Themes
 
-The [privacy policy](PRIVACY.md) lists every service ProBlox contacts.
+Choose from seven animated themes on both platforms. Linux also supports video backgrounds. The motion pauses while you play and follows your system's reduced animation setting.
+
+<img src="assets/screenshots/themes.webp" alt="The ProBlox themes side by side" width="860">
+
+| Theme | What it looks like |
+| --- | --- |
+| **Monochrome** | Black and white, with lines that draw themselves in |
+| **Mac Tahoe** | Light glass over a gray grid |
+| **Noctalia** | Midnight blue with lilac accents |
+| **Topo Drift** | Contour lines of a landscape that keeps shifting |
+| **White Sakura** | A white tree over misty water, with falling petals |
+| **Event Horizon** | A black hole and its spinning disk |
+| **Paper Tide** | Layers of gray paper moving like waves |
+| **Video themes** (*Linux*) | Moving 4K wallpapers: Femme Soule, Marin Kitagawa, Weathering with You, 5 Centimeters per Second, Kyojuro Rengoku, Son Goku, Raphtalia, Doctor Doom and Mercedes SL65. The first time, ProBlox opens the video's page on https://github.com/XylarBloxHQ/Community-Themes and picks up your download |
+| **Your own video** (*Linux*) | Any MP4, WebM or MKV |
+
+Pick yours in **Settings → General → App theme**. Right below it, **Font → Wide** gives titles and buttons a broader look.
+
+## Privacy
+
+ProBlox has no analytics service or ProBlox account. Your settings, favorites, server history and logs stay on your computer. Windows favorites are separate from your Roblox account.
+
+- **Roblox** receives submitted searches and game IDs for artwork, game details and player counts. Opening **Favorites** requests details for your saved games. ProBlox also checks Roblox's FastFlag allowlist.
+- **GitHub** receives update checks at startup and when you check manually.
+- **Optional integrations** can share your activity with Discord or send a game server's IP address to ipinfo.io for a location lookup. Both are off by default.
+
+To stop saving new servers, enable **Settings → Privacy → Don't remember servers**. To clear existing history, choose **Forget all** on **Servers**. Favorites are managed separately.
+
+On Linux, **Settings → Privacy** also lets you limit Roblox's access to personal files, block telemetry and crash-report servers, and clean up after playing. These controls depend on the Linux runtime.
+
+See the [privacy policy](PRIVACY.md) for other connections, including Linux services. Roblox Player has its own [privacy policy](https://www.roblox.com/info/privacy).
+
+## Verify the Windows installer
+
+Open PowerShell in the folder where you saved the EXE and run this command.
+
+```powershell
+Get-FileHash .\ProBlox-v1.0.0-Windows-x64.exe -Algorithm SHA256
+```
+
+Compare the hash with **Installer SHA-256** in the [v1.0.0 release notes](https://github.com/jakedev2/ProBlox/releases/tag/v1.0.0). If the values differ, do not run the file.
+
+[Windows Defender scanned the v1.0.0 installer and installed files](https://github.com/jakedev2/ProBlox/actions/runs/52611962313) and reported no threats. A clean scan cannot guarantee safety.
 
 ## Help
 
 - Ask on [Discord](https://discord.gg/CQ6Et3Kws7).
-- Found a bug? Create an archive in **Settings → General** with the diagnostics button and attach it to an [issue](https://github.com/jakedev2/ProBlox/issues).
+- [Report a bug](https://github.com/jakedev2/ProBlox/issues) with your ProBlox version, operating system and steps to reproduce it. If you include a diagnostics archive from **Settings → General**, review it before posting it publicly.
 - Looking for logs or mods? See [where ProBlox keeps its files](docs/files.md).
 - Trying the Custom Roblox UI beta? See [what it does and what it can't do](docs/custom-ui.md).
-
-## Code signing policy
-
-Windows release installers are unsigned. See the [code signing policy](docs/windows.md#code-signing-policy).
 
 ## Contributing
 
