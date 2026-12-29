@@ -2,6 +2,10 @@
 AppId=jakedev2.ProBlox
 AppName=ProBlox
 AppVersion={#Version}
+VersionInfoVersion={#FileVersion}
+VersionInfoTextVersion={#Version}
+VersionInfoProductName=ProBlox
+VersionInfoProductTextVersion={#Version}
 AppPublisher=ProBlox
 AppSupportURL=https://github.com/jakedev2/ProBlox/issues
 DefaultDirName={localappdata}\Programs\ProBlox

@@ -46,6 +46,7 @@ with tempfile.TemporaryDirectory(dir=args.installer.parent) as temp:
             compiler,
             "/Q",
             f"/DVersion={version}",
+            f"/DFileVersion={version.split('-')[0].split('+')[0]}.0",
             f"/DBundle={root.resolve()}",
             f"/O{args.installer.parent.resolve()}",
             f"/F{args.installer.stem}",
