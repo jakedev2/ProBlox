@@ -27,7 +27,11 @@ impl HiddenWindow {
     }
 
     pub fn handling_messages_with(procedure: WNDPROC) -> io::Result<Self> {
-        let name = null_terminated(CLASS_THAT_HANDLES_MESSAGES);
+        Self::for_class(CLASS_THAT_HANDLES_MESSAGES, procedure)
+    }
+
+    pub(super) fn for_class(class_name: &str, procedure: WNDPROC) -> io::Result<Self> {
+        let name = null_terminated(class_name);
         let class = WNDCLASSW {
             lpfnWndProc: procedure,
             hInstance: unsafe { GetModuleHandleW(null()) },
@@ -35,7 +39,7 @@ impl HiddenWindow {
             ..Default::default()
         };
         unsafe { RegisterClassW(&class) };
-        Self::create(CLASS_THAT_HANDLES_MESSAGES)
+        Self::create(class_name)
     }
 
     pub fn handle(&self) -> HWND {

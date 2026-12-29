@@ -10,6 +10,20 @@ Run the installer and open **ProBlox** from Start. It installs the launcher and 
 
 If you used the old ZIP, turn off Roblox link handling in the old launcher and close it before installing. Turn link handling back on in the installed app if you want it. Both versions use the same settings. You can then remove the old unpacked folder.
 
+## Find and play a game
+
+On **Home**, point at a game to preview its artwork. Click its card or select **Play** to join in Roblox Player. Use **Open Roblox** for the regular player menu. You can also type a game name, paste a Roblox game or server link, or enter a place ID and press **Enter**. Clear the search box to go back.
+
+ProBlox puts up to six games from your local server history first, with pinned games at the front. **Don't remember servers** hides this history. The remaining cards are featured games. Artwork, creators and player counts come from Roblox when available.
+
+## Game overlay
+
+Press **Ctrl+Shift+O** while Roblox Player is running to show or hide the overlay. You can also select **Overlay** on Home to preview it or open it if another program uses the shortcut. The shortcut is active across Windows during the session.
+
+**Overview** shows Roblox CPU usage across all processors, working memory and elapsed session time. A dash means a reading is unavailable. Use **Settings** to pick a corner or hide the clock or CPU graph. Drag the header to move the panel or use its arrows to switch to compact view.
+
+The overlay runs in a separate always-on-top window. Use windowed or borderless mode if exclusive fullscreen hides it. It closes when the player exits.
+
 ## What it changes in Windows
 
 ProBlox only changes your own user account, and only these things:

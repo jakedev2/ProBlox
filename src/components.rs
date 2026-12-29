@@ -14,6 +14,8 @@ pub mod drifting;
 pub mod error_dialog;
 #[cfg(not(target_os = "macos"))]
 pub mod file_row;
+#[cfg(windows)]
+pub mod game_overlay;
 pub mod glass;
 pub mod glass_lens;
 pub mod header;

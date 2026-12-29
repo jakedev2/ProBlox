@@ -309,6 +309,7 @@ msgstr ""
 
 #: src/components/command_dialog.rs
 #: src/components/error_dialog.rs
+#: src/components/game_overlay.rs
 #: src/components/window_controls.rs
 #: src/pages/roblox_menu/mod.rs
 #: src/pages/settings/account.rs
@@ -420,6 +421,74 @@ msgstr ""
 
 #: src/components/file_row.rs
 msgid "Pick a folder"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Compact view"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Overview"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Memory"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Session"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Roblox CPU usage · 60 seconds"
+msgstr ""
+
+#: src/components/game_overlay.rs
+#: src/components/tray/linux.rs
+#: src/components/tray/windows.rs
+#: src/pages/roblox_menu/mod.rs
+#: src/xylarblox.rs
+msgid "Settings"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Show clock"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Show CPU history"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Corner"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Top right"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Top left"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Bottom right"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Bottom left"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Ctrl+Shift+O  ·  Toggle overlay"
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Shortcut in use. Open the overlay from Home."
+msgstr ""
+
+#: src/components/game_overlay.rs
+msgid "Start a game, then press Ctrl+Shift+O"
 msgstr ""
 
 #: src/components/ignored_flag_icon.rs
@@ -589,13 +658,6 @@ msgstr ""
 
 #: src/components/tray/linux.rs
 #: src/components/tray/windows.rs
-#: src/pages/roblox_menu/mod.rs
-#: src/xylarblox.rs
-msgid "Settings"
-msgstr ""
-
-#: src/components/tray/linux.rs
-#: src/components/tray/windows.rs
 msgid "Quit"
 msgstr ""
 
@@ -675,26 +737,71 @@ msgstr ""
 msgid "{free} free of {size}"
 msgstr ""
 
+#: src/pages/home/discover.rs
+msgid "Overlay"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Game overlay (Ctrl+Shift+O)"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Open Roblox"
+msgstr ""
+
+#: src/pages/home/discover.rs
 #: src/pages/home/join_box.rs
 msgid "Search a game or paste a link"
 msgstr ""
 
+#: src/pages/home/discover.rs
+msgid "Search or join"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Invalid Roblox link"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Searching…"
+msgstr ""
+
+#: src/pages/home/discover.rs
 #: src/pages/home/join_box.rs
 #: src/pages/roblox_menu/games.rs
 msgid "No games found."
 msgstr ""
 
+#: src/pages/home/discover.rs
+#: src/pages/home/join_box.rs
+msgid "Roblox didn't answer. Check your connection."
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Search results"
+msgstr ""
+
+#: src/pages/home/discover.rs
+#: src/pages/home/join_box.rs
+msgid "Jump back in"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Discover"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Recently played"
+msgstr ""
+
+#: src/pages/home/discover.rs
 #: src/pages/home/join_box.rs
 #: src/pages/roblox_menu/games.rs
 msgid "{players} playing"
 msgstr ""
 
-#: src/pages/home/join_box.rs
-msgid "Roblox didn't answer. Check your connection."
-msgstr ""
-
-#: src/pages/home/join_box.rs
-msgid "Jump back in"
+#: src/pages/home/discover.rs
+msgid "by {creator}"
 msgstr ""
 
 #: src/pages/home/join_box.rs

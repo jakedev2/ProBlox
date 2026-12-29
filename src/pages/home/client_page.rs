@@ -11,6 +11,10 @@ use crate::state::{AppState, Client};
 use adw::prelude::*;
 
 pub fn client_page(state: &AppState, client: Client) -> gtk::Widget {
+    #[cfg(windows)]
+    if client == Client::Player {
+        return super::discover::page(state);
+    }
     let logo = app_icon(client, 128);
 
     let title = gtk::Label::builder()

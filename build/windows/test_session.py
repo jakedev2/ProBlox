@@ -19,6 +19,11 @@ launcher, stand_in = map(Path, sys.argv[1:])
 kernel = ctypes.windll.kernel32
 kernel.OpenProcess.restype = ctypes.c_void_p
 kernel.GetPriorityClass.argtypes = [ctypes.c_void_p]
+user = ctypes.windll.user32
+user.FindWindowW.restype = ctypes.c_void_p
+user.IsWindowVisible.argtypes = [ctypes.c_void_p]
+user.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
+WM_HOTKEY = 0x0312
 
 
 def wait_for(description, check, patience=45):
@@ -52,6 +57,20 @@ def power_plan():
 
 def contents_of(file):
     return file.read_text(encoding="utf-8") if file.is_file() else ""
+
+
+def check_overlay():
+    shortcut = wait_for(
+        "overlay shortcut registered", lambda: user.FindWindowW("ProBloxOverlayShortcut", None)
+    )
+
+    def visible():
+        return user.IsWindowVisible(user.FindWindowW(None, "ProBlox Overlay"))
+
+    assert user.PostMessageW(shortcut, WM_HOTKEY, 1, 0)
+    wait_for("the overlay opens", visible, 10)
+    assert user.PostMessageW(shortcut, WM_HOTKEY, 1, 0)
+    wait_for("the overlay closes", lambda: not visible(), 10)
 
 
 subprocess.run(["powercfg", "/setactive", BALANCED_PLAN], check=True)
@@ -109,6 +128,7 @@ with tempfile.TemporaryDirectory(dir=os.environ["LOCALAPPDATA"], ignore_cleanup_
         )
         wait_for("the power plan is raised", lambda: power_plan() == HIGH_PERFORMANCE_PLAN)
         assert session.poll() is None, "ProBlox closed while Roblox was open"
+        check_overlay()
         subprocess.run(["taskkill", "/IM", "RobloxPlayerBeta.exe"], check=True)
         wait_for("ProBlox ends with the game", lambda: session.poll() is not None)
         assert session.returncode == 0, session.returncode

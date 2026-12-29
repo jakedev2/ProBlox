@@ -80,6 +80,8 @@ impl XylarBlox {
     pub fn start(app: &Application, state: &AppState) -> Rc<Self> {
         let pages = pages(state);
         let window = window(app, state, &pages);
+        #[cfg(windows)]
+        crate::components::game_overlay::initialize(app, state);
         let xylarblox = Rc::new(Self {
             app: app.clone(),
             state: state.clone(),
@@ -507,8 +509,8 @@ fn window(app: &Application, state: &AppState, pages: &ViewStack) -> Application
     let window = ApplicationWindow::builder()
         .application(app)
         .title("ProBlox")
-        .default_width(800)
-        .default_height(600)
+        .default_width(if cfg!(windows) { 1060 } else { 800 })
+        .default_height(if cfg!(windows) { 700 } else { 600 })
         .hide_on_close(true)
         .content(&backdrop)
         .build();

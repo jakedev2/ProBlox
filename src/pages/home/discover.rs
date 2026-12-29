@@ -1,0 +1,448 @@
+use super::logs_button::logs_button;
+use super::playtime_label::playtime_label;
+use crate::backend::{
+    self,
+    catalog::{self, Game},
+};
+use crate::components::play_action::{PROPERTIES_THAT_DECIDE_PLAY_ACTION, PlayAction};
+use crate::localization::{tr, tr_format};
+use crate::pages::servers::place_link::{JoinTarget, join_target_in};
+use crate::state::{AppState, Client};
+use adw::prelude::*;
+use gtk::{Align, ContentFit, Orientation, glib};
+use std::cell::Cell;
+use std::rc::Rc;
+
+#[derive(Clone)]
+struct Browser {
+    state: AppState,
+    hero: gtk::Picture,
+    title: gtk::Label,
+    author: gtk::Label,
+    section: gtk::Label,
+    strip: gtk::Box,
+    scroll: gtk::ScrolledWindow,
+    selected: Rc<Cell<u64>>,
+    generation: Rc<Cell<u64>>,
+}
+
+fn picture() -> gtk::Picture {
+    gtk::Picture::builder()
+        .content_fit(ContentFit::Cover)
+        .can_shrink(true)
+        .hexpand(true)
+        .vexpand(true)
+        .build()
+}
+
+fn label(class: &str) -> gtk::Label {
+    gtk::Label::builder()
+        .xalign(0.)
+        .css_classes([class])
+        .ellipsize(gtk::pango::EllipsizeMode::End)
+        .build()
+}
+
+pub fn page(state: &AppState) -> gtk::Widget {
+    let backdrop = gtk::Overlay::new();
+    backdrop.add_css_class("discover");
+    let hero = picture();
+    backdrop.add_overlay(&hero);
+    let body = gtk::Box::new(Orientation::Vertical, 6);
+    body.add_css_class("game-shade");
+    backdrop.add_overlay(&body);
+    backdrop.set_measure_overlay(&body, true);
+
+    let top = gtk::Box::new(Orientation::Horizontal, 8);
+    let icon = crate::components::icon::app_icon(Client::Player, 32);
+    top.append(&icon);
+    let brand = label("game-brand");
+    brand.set_text("ProBlox");
+    brand.set_hexpand(true);
+    top.append(&brand);
+    let logs = logs_button(state);
+    logs.set_margin_top(0);
+    top.append(&logs);
+    let overlay = gtk::Button::builder()
+        .label(tr("Overlay"))
+        .tooltip_text(tr("Game overlay (Ctrl+Shift+O)"))
+        .action_name("app.game-overlay")
+        .css_classes(["game-tool"])
+        .build();
+    top.append(&overlay);
+    body.append(&top);
+    let spacer = gtk::Box::new(Orientation::Vertical, 0);
+    spacer.set_vexpand(true);
+    body.append(&spacer);
+
+    let title = label("game-title");
+    let author = label("game-byline");
+    body.append(&title);
+    body.append(&author);
+    let actions = gtk::Box::new(Orientation::Horizontal, 12);
+    actions.set_margin_top(12);
+    let play = gtk::Button::builder()
+        .css_classes(["game-play", "pill"])
+        .build();
+    let player = gtk::Button::builder()
+        .label(tr("Open Roblox"))
+        .css_classes(["game-tool", "pill"])
+        .build();
+    player.connect_clicked(glib::clone!(
+        #[strong]
+        state,
+        move |_| backend::play(&state)
+    ));
+    actions.append(&play);
+    actions.append(&player);
+    actions.append(&playtime_label(state));
+    actions.append(&crate::components::cancel_button::cancel_button(state));
+    body.append(&actions);
+    let tools = gtk::Box::new(Orientation::Horizontal, 8);
+    tools.set_margin_top(20);
+    let section = label("game-section");
+    section.set_hexpand(true);
+    tools.append(&section);
+    let search = gtk::SearchEntry::builder()
+        .placeholder_text(tr("Search a game or paste a link"))
+        .width_request(272)
+        .css_classes(["game-search"])
+        .build();
+    tools.append(&search);
+    let submit = gtk::Button::builder()
+        .icon_name("system-search-symbolic")
+        .tooltip_text(tr("Search or join"))
+        .css_classes(["game-tool"])
+        .build();
+    tools.append(&submit);
+    let strip = gtk::Box::new(Orientation::Horizontal, 14);
+    let scroll = gtk::ScrolledWindow::builder()
+        .child(&strip)
+        .hscrollbar_policy(gtk::PolicyType::Automatic)
+        .vscrollbar_policy(gtk::PolicyType::Never)
+        .min_content_height(145)
+        .propagate_natural_height(true)
+        .build();
+    for (icon, step) in [("go-previous-symbolic", -1.), ("go-next-symbolic", 1.)] {
+        let button = gtk::Button::builder()
+            .icon_name(icon)
+            .css_classes(["game-tool"])
+            .build();
+        let adjustment = scroll.hadjustment();
+        button.connect_clicked(move |_| adjustment.set_value(adjustment.value() + step * 372.));
+        tools.append(&button);
+    }
+    body.append(&tools);
+    body.append(&scroll);
+    let browser = Browser {
+        state: state.clone(),
+        hero,
+        title,
+        author,
+        section,
+        strip: strip.clone(),
+        scroll,
+        selected: Rc::default(),
+        generation: Rc::default(),
+    };
+    let selected = browser.selected.clone();
+    play.connect_clicked(glib::clone!(
+        #[strong]
+        state,
+        move |_| {
+            let action = PlayAction::for_client(&state, Client::Player);
+            if matches!(action, PlayAction::Play(_)) {
+                backend::join_game(&state, selected.get());
+            } else {
+                action.perform(&state)
+            }
+        }
+    ));
+    state.follow_properties(
+        &PROPERTIES_THAT_DECIDE_PLAY_ACTION,
+        glib::clone!(
+            #[weak]
+            play,
+            #[weak]
+            player,
+            #[weak]
+            strip,
+            #[weak]
+            submit,
+            #[weak]
+            search,
+            move |state| {
+                let action = PlayAction::for_client(state, Client::Player);
+                play.set_label(action.label());
+                play.set_sensitive(action.is_available(state));
+                let idle = !state.busy() && !state.running();
+                player.set_visible(matches!(action, PlayAction::Play(_)));
+                player.set_sensitive(idle);
+                strip.set_sensitive(idle);
+                search.set_sensitive(idle);
+                submit.set_sensitive(idle);
+            }
+        ),
+    );
+    let browser = Rc::new(browser);
+    submit.connect_clicked(glib::clone!(
+        #[weak]
+        search,
+        move |_| search.emit_activate()
+    ));
+    search.connect_activate(glib::clone!(
+        #[strong]
+        browser,
+        move |entry| browser.submit(entry)
+    ));
+    search.connect_stop_search(|entry| entry.set_text(""));
+    search.connect_changed(glib::clone!(
+        #[strong]
+        browser,
+        move |entry| {
+            entry.remove_css_class("error");
+            if entry.text().is_empty() {
+                browser.home()
+            }
+        }
+    ));
+    state.connect_properties_notify(
+        &["server-history", "skip-server-history"],
+        glib::clone!(
+            #[weak]
+            browser,
+            #[weak]
+            search,
+            move |_| {
+                if search.is_mapped() && search.text().is_empty() {
+                    browser.home()
+                }
+            }
+        ),
+    );
+    backdrop.connect_map(move |_| {
+        if search.text().is_empty() {
+            browser.home()
+        }
+    });
+    backdrop.upcast()
+}
+
+impl Browser {
+    fn next(&self) -> u64 {
+        let next = self.generation.get() + 1;
+        self.generation.set(next);
+        next
+    }
+
+    fn home(&self) {
+        let recent = if self.state.skip_server_history() {
+            vec![]
+        } else {
+            self.state
+                .server_history()
+                .pinned_first()
+                .map(|g| (g.place_id, g.title()))
+                .collect()
+        };
+        self.populate(catalog::home(recent), false);
+    }
+
+    fn submit(&self, entry: &gtk::SearchEntry) {
+        let text = entry.text();
+        let text = text.trim();
+        if text.is_empty() {
+            self.home();
+            return;
+        }
+        if let Some(target) = join_target_in(text) {
+            match target {
+                JoinTarget::Game(0) => entry.add_css_class("error"),
+                JoinTarget::Game(id) => backend::join_game(&self.state, id),
+                JoinTarget::Link(link) => backend::open_link(&self.state, link),
+            }
+            return;
+        }
+        let lower = text.to_ascii_lowercase();
+        if [
+            "://",
+            "/share",
+            "/games/",
+            "roblox.com",
+            "linkcode=",
+            "roblox-player:",
+            "ticket=",
+        ]
+        .iter()
+        .any(|part| lower.contains(part))
+        {
+            entry.add_css_class("error");
+            self.section.set_text(tr("Invalid Roblox link"));
+            return;
+        }
+        let request = self.next();
+        self.strip.set_visible(false);
+        self.section.set_text(tr("Searching…"));
+        let browser = self.clone();
+        catalog::search(text.to_owned(), move |answer| {
+            if browser.generation.get() != request {
+                return;
+            }
+            match answer {
+                Ok(games) if games.is_empty() => browser.section.set_text(tr("No games found.")),
+                Ok(games) => browser.populate(games, true),
+                Err(_) => browser
+                    .section
+                    .set_text(tr("Roblox didn't answer. Check your connection.")),
+            }
+        });
+    }
+
+    fn populate(&self, games: Vec<Game>, results: bool) {
+        let request = self.next();
+        self.section.set_text(if results {
+            tr("Search results")
+        } else if games[0].recent {
+            tr("Jump back in")
+        } else {
+            tr("Discover")
+        });
+        self.scroll.hadjustment().set_value(0.);
+        self.strip.set_visible(true);
+        self.render(&games);
+        let browser = self.clone();
+        catalog::details(games, move |games| {
+            if browser.generation.get() == request {
+                browser.render(&games)
+            }
+        });
+    }
+
+    fn render(&self, games: &[Game]) {
+        while let Some(child) = self.strip.first_child() {
+            self.strip.remove(&child)
+        }
+        let selected = games
+            .iter()
+            .find(|g| g.place == self.selected.get())
+            .unwrap_or(&games[0]);
+        self.selected.set(selected.place);
+        for (index, game) in games.iter().enumerate() {
+            let card = gtk::Button::builder()
+                .css_classes(["game-card", "flat"])
+                .tooltip_text(&game.title)
+                .build();
+            let content = gtk::Box::new(Orientation::Vertical, 3);
+            let image = picture();
+            let frame = gtk::Overlay::builder()
+                .width_request(172)
+                .height_request(97)
+                .overflow(gtk::Overflow::Hidden)
+                .css_classes(["game-art", &format!("cover-{}", index % 5)])
+                .build();
+            let fallback = gtk::Label::builder()
+                .label(game.title.chars().next().unwrap_or('?').to_string())
+                .css_classes(["game-initial"])
+                .build();
+            frame.set_child(Some(&fallback));
+            frame.add_overlay(&image);
+            content.append(&frame);
+            let name = label("game-name");
+            name.set_max_width_chars(1);
+            name.set_text(&game.title);
+            content.append(&name);
+            let playing = label("game-count");
+            playing.set_text(&game.players.map_or_else(
+                || {
+                    if game.recent {
+                        tr("Recently played")
+                    } else {
+                        "Roblox"
+                    }
+                    .to_owned()
+                },
+                |players| tr_format!("{players} playing", players = compact(players)),
+            ));
+            content.append(&playing);
+            card.set_child(Some(&content));
+            self.strip.append(&card);
+            let place = game.place;
+            card.connect_clicked(glib::clone!(
+                #[strong(rename_to=state)]
+                self.state,
+                move |_| backend::join_game(&state, place)
+            ));
+            let preview = glib::clone!(
+                #[weak(rename_to=strip)]
+                self.strip,
+                #[weak(rename_to=hero)]
+                self.hero,
+                #[weak(rename_to=title)]
+                self.title,
+                #[weak(rename_to=author)]
+                self.author,
+                #[weak]
+                card,
+                #[weak]
+                image,
+                #[strong(rename_to=selected)]
+                self.selected,
+                #[strong]
+                game,
+                move || {
+                    selected.set(game.place);
+                    title.set_text(&game.title);
+                    author.set_text(&if game.creator.is_empty() {
+                        String::from("Roblox")
+                    } else {
+                        tr_format!("by {creator}", creator = game.creator)
+                    });
+                    hero.set_paintable(image.paintable().as_ref());
+                    let mut child = strip.first_child();
+                    while let Some(item) = child {
+                        item.remove_css_class("featured");
+                        child = item.next_sibling();
+                    }
+                    card.add_css_class("featured");
+                }
+            );
+            if place == selected.place {
+                preview();
+            }
+            let motion = gtk::EventControllerMotion::new();
+            let enter = preview.clone();
+            motion.connect_enter(move |_, _, _| enter());
+            card.add_controller(motion);
+            let focus = gtk::EventControllerFocus::new();
+            focus.connect_enter(move |_| preview());
+            card.add_controller(focus);
+            if let Some(url) = &game.art {
+                catalog::images::show(
+                    url,
+                    glib::clone!(
+                        #[weak]
+                        image,
+                        #[weak(rename_to=hero)]
+                        self.hero,
+                        #[strong(rename_to=selected)]
+                        self.selected,
+                        move |texture| {
+                            image.set_paintable(Some(texture));
+                            if selected.get() == place {
+                                hero.set_paintable(Some(texture))
+                            }
+                        }
+                    ),
+                );
+            }
+        }
+    }
+}
+
+fn compact(players: u64) -> String {
+    match players {
+        0..=999 => players.to_string(),
+        1000..=999999 => format!("{:.1}K", players as f64 / 1000.),
+        _ => format!("{:.1}M", players as f64 / 1000000.),
+    }
+}

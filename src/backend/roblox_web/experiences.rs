@@ -19,12 +19,12 @@ pub struct Sort {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct Game {
-    universe_id: u64,
-    root_place_id: u64,
-    name: String,
+pub(super) struct Game {
+    pub universe_id: u64,
+    pub root_place_id: u64,
+    pub name: String,
     #[serde(default)]
-    player_count: Option<u64>,
+    pub player_count: Option<u64>,
 }
 
 #[derive(Deserialize)]
@@ -84,6 +84,10 @@ pub fn popular() -> anyhow::Result<Vec<Sort>> {
 }
 
 pub fn search(text: &str) -> anyhow::Result<Vec<Experience>> {
+    Ok(with_icons(search_games(text)?))
+}
+
+pub(super) fn search_games(text: &str) -> anyhow::Result<Vec<Game>> {
     let results: SearchResults = get(
         None,
         "apis",
@@ -100,7 +104,7 @@ pub fn search(text: &str) -> anyhow::Result<Vec<Experience>> {
         .flat_map(|group| group.contents)
         .filter_map(|game| serde_json::from_value(game).ok())
         .collect();
-    Ok(with_icons(games))
+    Ok(games)
 }
 
 pub fn icons_of_places(place_ids: &[u64]) -> anyhow::Result<Vec<(u64, String)>> {

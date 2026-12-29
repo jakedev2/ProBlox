@@ -237,6 +237,8 @@ pub fn apply(provider: &ThemeProvider, theme: Theme, font: AppFont, wallpaper_ac
     }
     css.push_str(include_str!("styles/downloads.css"));
     css.push_str(include_str!("styles/window_controls.css"));
+    #[cfg(windows)]
+    css.push_str(include_str!("styles/windows.css"));
     provider.css.load_from_string(&css);
 }
 

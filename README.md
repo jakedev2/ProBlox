@@ -68,7 +68,8 @@ Most of these work on both systems. The ones marked *Linux* need Rosemary or Lin
 **Play**
 - Roblox Player and Roblox Studio in one place. On Linux they are installed and updated for you
 - Opens Roblox links from your browser, and place files from your file manager (*Linux*)
-- Search a game from Home, paste a link, or jump back into a recent one (*Linux*)
+- Search for a game from Home, paste a link, or jump back into a recent one
+- On Windows, hover over a game to preview it and click to play. Press **Ctrl+Shift+O** during play to see CPU usage, memory and session time
 - Recent servers, with one click to go back
 - Several accounts, each with its own sign-in and files, side by side if you like (*Linux*)
 - Controllers: see which ones are connected, give Roblox access to them and set a deadzone for sticks that drift (*Linux*)

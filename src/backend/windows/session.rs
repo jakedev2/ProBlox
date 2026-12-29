@@ -119,6 +119,10 @@ pub fn priority_at_start() -> PriorityClass {
     watch().tuning.priority_class(true)
 }
 
+pub(super) fn watched_process_id() -> Option<u32> {
+    watch().process_id
+}
+
 pub fn leave(state: &AppState) {
     count_playtime(state);
     give_back_power_plan(state);

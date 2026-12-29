@@ -1,0 +1,44 @@
+.discover { background: linear-gradient(135deg,#48245e,#12243c 65%,#08090e); }
+.game-shade {
+  background: linear-gradient(to top, #07080bf7 1%, rgba(5,6,10,0.8) 27%, transparent 75%),
+              linear-gradient(to right, rgba(0,0,0,0.64), transparent 74%),
+              linear-gradient(to bottom, rgba(0,0,0,0.35), transparent 30%);
+  padding: 14px 38px 22px;
+  color: white;
+}
+.game-shade label { color: white; }
+.game-shade .game-brand { font-weight: 800; font-size: 15px; }
+.game-shade .game-title { font-weight: 900; font-size: 42px; letter-spacing: -1.2px; }
+.game-shade .game-byline { font-size: 14px; font-weight: 600; color: #ededed; }
+.game-shade .game-section { font-weight: 800; font-size: 16px; }
+.discover .game-shade button.game-play.pill { background: #fafafa; min-width: 118px; min-height: 44px; padding: 3px 22px; border-radius: 30px; }
+.game-shade button.game-play label { color: #0b0d11; font-weight: 800; font-size: 16px; }
+.game-shade button.game-play:hover { background: #d6eaff; }
+.discover .game-shade button.game-tool, .game-shade .game-search, .client-tabs {
+  color: white; background: rgba(20,21,25,0.65); border: 1px solid rgba(255,255,255,0.2); border-radius: 22px;
+}
+.discover .game-shade button.game-tool:hover { background: #45464b; }
+.game-shade .game-search { padding: 2px 12px; }
+.game-shade .game-search text, .game-shade .game-search image { color: white; }
+.game-shade .game-search placeholder { color: #d5d7dc; }
+.game-shade .game-search.error { border-color: #ff7f79; }
+.discover .game-shade button.game-card.flat, .discover .game-shade button.game-card.flat:hover { background: transparent; padding: 2px; border: 0; box-shadow: none; }
+.game-shade .game-art { border-radius: 12px; margin-bottom: 4px; }
+.game-shade .featured .game-art { outline: 2px solid white; }
+.game-shade .game-name { font-weight: 750; font-size: 14px; }
+.game-shade .game-count { color: #cbcad0; font-size: 12px; }
+.game-shade .game-initial { font-size: 36px; font-weight: 900; }
+.cover-0 { background: linear-gradient(135deg,#bc6735,#501242); }
+.cover-1 { background: linear-gradient(135deg,#2068bb,#312c67); }
+.cover-2 { background: linear-gradient(135deg,#48753f,#134744); }
+.cover-3 { background: linear-gradient(135deg,#ba405b,#632452); }
+.cover-4 { background: linear-gradient(135deg,#a78d52,#884220); }
+.game-overlay, .overlay-body { background: #19191b; color: #f8f8fa; border-radius: 16px; }
+.overlay-body { padding: 14px; border: 1px solid #454547; }
+.overlay-body label, .overlay-body button.flat { color: #f2f2f3; }
+.overlay-body .overlay-card { background: #2a2a2d; padding: 16px; border-radius: 14px; }
+.overlay-body .metric { font-size: 20px; font-weight: 800; }
+.overlay-body .caption { font-size: 12px; color: #b9b9bf; }
+.overlay-body stackswitcher button:not(.flat):not(.link):not(.tab) { background: transparent; border: none; border-radius: 12px; }
+.overlay-body stackswitcher button:not(.flat):not(.link):not(.tab):checked { background: #414145; }
+.overlay-body dropdown label { color: inherit; }

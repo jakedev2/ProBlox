@@ -1,4 +1,6 @@
 mod client_page;
+#[cfg(windows)]
+mod discover;
 #[cfg(target_os = "linux")]
 mod join_box;
 mod logs_button;
@@ -40,14 +42,26 @@ pub fn home_page(state: &AppState) -> gtk::Widget {
         .halign(gtk::Align::Center)
         .build();
 
-    let content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .build();
-    let lens = crate::components::glass_lens::wrap(&switcher, state, 10.0);
-    lens.set_margin_top(16);
-    lens.set_halign(gtk::Align::Center);
-    content.append(&lens);
-    content.append(&clients);
+    #[cfg(windows)]
+    {
+        let content = gtk::Overlay::builder().child(&clients).build();
+        switcher.set_valign(gtk::Align::Start);
+        switcher.set_margin_top(14);
+        switcher.add_css_class("client-tabs");
+        content.add_overlay(&switcher);
+        content.upcast()
+    }
+    #[cfg(not(windows))]
+    {
+        let content = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .build();
+        let lens = crate::components::glass_lens::wrap(&switcher, state, 10.0);
+        lens.set_margin_top(16);
+        lens.set_halign(gtk::Align::Center);
+        content.append(&lens);
+        content.append(&clients);
 
-    content.upcast()
+        content.upcast()
+    }
 }

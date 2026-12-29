@@ -95,7 +95,7 @@ jobs:
           export XDG_CONFIG_HOME="$(cygpath -w "$PWD/target/smoke")" XYLARBLOX_SMOKE_TEST=1
           mkdir -p target/smoke/xylarblox target/screenshots
           echo 'advanced_settings_visible = true' > target/smoke/xylarblox/config.toml
-          for page in home servers settings/general settings/general:480 settings/general:960 settings/general:5000 settings/privacy settings/roblox settings/mods settings/studio settings/integration settings/advanced; do
+          for page in home overlay servers settings/general settings/general:480 settings/general:960 settings/general:5000 settings/privacy settings/roblox settings/mods settings/studio settings/integration settings/advanced; do
             name="${page//\//-}"
             file="target/screenshots/${name/:/-}.png"
             scroll=0

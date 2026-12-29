@@ -2,6 +2,8 @@ mod background;
 mod bloxstrap_rpc;
 #[path = "windows/cache.rs"]
 mod cache;
+#[path = "windows/catalog.rs"]
+pub mod catalog;
 #[path = "windows/checkup.rs"]
 mod checkup;
 #[path = "windows/client_settings.rs"]
@@ -33,6 +35,8 @@ mod mods;
 mod notifications;
 #[path = "windows/notify_icon.rs"]
 pub mod notify_icon;
+#[path = "windows/overlay.rs"]
+pub mod overlay;
 mod paths;
 #[path = "windows/player_log.rs"]
 mod player_log;

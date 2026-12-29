@@ -24,7 +24,7 @@ jobs:
         run: |
           docker run --rm --privileged \
             --volume "$PWD:/xylarblox:ro" \
-            --env EGIT_OVERRIDE_COMMIT_XYLARBLOXHQ_XYLARBLOX="$GITHUB_SHA" \
+            --env EGIT_OVERRIDE_COMMIT_JAKEDEV2_PROBLOX="$GITHUB_SHA" \
             --env FEATURES="getbinpkg binpkg-request-signature" \
             --env MAKEOPTS="-j4" \
             gentoo/stage3:amd64-desktop-openrc bash -euo pipefail -c '

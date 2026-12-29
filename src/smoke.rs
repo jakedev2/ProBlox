@@ -21,12 +21,23 @@ pub fn schedule_if_requested(app: &impl IsA<gtk::Application>, state: &crate::st
     let page = std::env::var("XYLARBLOX_SMOKE_PAGE").ok();
     let application = app.clone().upcast::<gtk::Application>();
 
+    let wait_for_covers = cfg!(windows) && page.as_deref() == Some("home");
+    let overlay_requested = cfg!(windows) && page.as_deref() == Some("overlay");
     glib::timeout_add_local_once(
         Duration::from_millis(300),
         glib::clone!(
             #[weak]
             application,
             move || {
+                #[cfg(windows)]
+                if page.as_deref() == Some("overlay") {
+                    gtk::prelude::ActionGroupExt::activate_action(
+                        &application,
+                        "game-overlay",
+                        None,
+                    );
+                    return;
+                }
                 if let Some(page) = page {
                     show_page(&application, &page);
                 }
@@ -58,12 +69,22 @@ pub fn schedule_if_requested(app: &impl IsA<gtk::Application>, state: &crate::st
     }
 
     glib::spawn_future_local(async move {
-        glib::timeout_future(Duration::from_millis(900)).await;
+        glib::timeout_future(Duration::from_millis(
+            if wait_for_covers || overlay_requested {
+                4500
+            } else {
+                900
+            },
+        ))
+        .await;
         for attempts_left in (0..SCREENSHOT_ATTEMPTS).rev() {
             let result = application
                 .windows()
                 .into_iter()
-                .find(|window| window.is_visible())
+                .find(|window| {
+                    window.is_visible()
+                        && (!overlay_requested || window.has_css_class("game-overlay"))
+                })
                 .context("No window is open")
                 .and_then(|window| save_screenshot(&window, &screenshot));
             match result {

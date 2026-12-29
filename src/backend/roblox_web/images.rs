@@ -9,7 +9,7 @@ use std::time::Duration;
 
 const DOWNLOADS_AT_ONCE: usize = 6;
 const LARGEST_IMAGE: u64 = 8 * 1024 * 1024;
-const MOST_REMEMBERED_IMAGES: usize = 400;
+const MOST_REMEMBERED_IMAGES: usize = if cfg!(windows) { 36 } else { 400 };
 const PAUSE_BEFORE_ASKING_AGAIN: Duration = Duration::from_millis(700);
 const IMAGE_HOST: &str = ".rbxcdn.com";
 
