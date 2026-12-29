@@ -32,7 +32,23 @@ pub struct Game {
     pub players: Option<u64>,
     pub art: Option<String>,
     pub recent: bool,
-    universe: Option<u64>,
+    pub universe: Option<u64>,
+}
+
+pub fn favorites(saved: crate::state::FavoriteGames) -> Vec<Game> {
+    saved
+        .0
+        .into_iter()
+        .map(|favorite| Game {
+            place: favorite.place,
+            title: favorite.title,
+            universe: favorite.universe,
+            creator: String::new(),
+            players: None,
+            art: None,
+            recent: false,
+        })
+        .collect()
 }
 
 pub fn home(recent: Vec<(u64, String)>) -> Vec<Game> {
@@ -136,42 +152,44 @@ pub fn details(mut games: Vec<Game>, done: impl FnOnce(Vec<Game>) + 'static) {
                     .and_then(|u| u.universe_id);
                 }
             }
-            let ids = games
-                .iter()
-                .filter_map(|game| game.universe.map(|id| id.to_string()))
-                .collect::<Vec<_>>()
-                .join(",");
-            if !ids.is_empty() {
-                if let Ok(listing) = request::get::<Listing<Gallery>>(
-                    None,
-                    "thumbnails",
-                    &format!(
-                        "v1/games/multiget/thumbnails?universeIds={ids}&countPerUniverse=1&defaults=true&size=768x432&format=Png&isCircular=false"
-                    ),
-                ) {
-                    for game in &mut games {
-                        game.art = listing
-                            .data
-                            .iter()
-                            .find(|item| Some(item.universe_id) == game.universe)
-                            .and_then(|item| item.thumbnails.as_ref())
-                            .and_then(|list| list.iter().find(|i| i.state == "Completed"))
-                            .and_then(|i| i.image_url.clone());
+            for batch in games.chunks_mut(20) {
+                let ids = batch
+                    .iter()
+                    .filter_map(|game| game.universe.map(|id| id.to_string()))
+                    .collect::<Vec<_>>()
+                    .join(",");
+                if !ids.is_empty() {
+                    if let Ok(listing) = request::get::<Listing<Gallery>>(
+                        None,
+                        "thumbnails",
+                        &format!(
+                            "v1/games/multiget/thumbnails?universeIds={ids}&countPerUniverse=1&defaults=true&size=768x432&format=Png&isCircular=false"
+                        ),
+                    ) {
+                        for game in batch.iter_mut() {
+                            game.art = listing
+                                .data
+                                .iter()
+                                .find(|item| Some(item.universe_id) == game.universe)
+                                .and_then(|item| item.thumbnails.as_ref())
+                                .and_then(|list| list.iter().find(|i| i.state == "Completed"))
+                                .and_then(|i| i.image_url.clone());
+                        }
                     }
-                }
-                if let Ok(listing) = request::get::<Listing<Details>>(
-                    None,
-                    "games",
-                    &format!("v1/games?universeIds={ids}"),
-                ) {
-                    for game in &mut games {
-                        if let Some(details) = listing
-                            .data
-                            .iter()
-                            .find(|item| Some(item.id) == game.universe)
-                        {
-                            game.players = Some(details.playing);
-                            game.creator.clone_from(&details.creator.name);
+                    if let Ok(listing) = request::get::<Listing<Details>>(
+                        None,
+                        "games",
+                        &format!("v1/games?universeIds={ids}"),
+                    ) {
+                        for game in batch.iter_mut() {
+                            if let Some(details) = listing
+                                .data
+                                .iter()
+                                .find(|item| Some(item.id) == game.universe)
+                            {
+                                game.players = Some(details.playing);
+                                game.creator.clone_from(&details.creator.name);
+                            }
                         }
                     }
                 }

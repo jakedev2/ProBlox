@@ -739,6 +739,14 @@ msgid "{free} free of {size}"
 msgstr ""
 
 #: src/pages/home/discover.rs
+msgid "Remove from favorites"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Add to favorites"
+msgstr ""
+
+#: src/pages/home/discover.rs
 msgid "Overlay"
 msgstr ""
 
@@ -751,12 +759,24 @@ msgid "Open Roblox"
 msgstr ""
 
 #: src/pages/home/discover.rs
+msgid "Favorites"
+msgstr ""
+
+#: src/pages/home/discover.rs
 #: src/pages/home/join_box.rs
 msgid "Search a game or paste a link"
 msgstr ""
 
 #: src/pages/home/discover.rs
 msgid "Search or join"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Saved games"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Star a game to save it here."
 msgstr ""
 
 #: src/pages/home/discover.rs

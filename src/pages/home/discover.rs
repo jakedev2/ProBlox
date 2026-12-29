@@ -7,10 +7,10 @@ use crate::backend::{
 use crate::components::play_action::{PROPERTIES_THAT_DECIDE_PLAY_ACTION, PlayAction};
 use crate::localization::{tr, tr_format};
 use crate::pages::servers::place_link::{JoinTarget, join_target_in};
-use crate::state::{AppState, Client};
+use crate::state::{AppState, Client, Favorite};
 use adw::prelude::*;
 use gtk::{Align, ContentFit, Orientation, glib};
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
@@ -26,8 +26,66 @@ struct Browser {
     strip: gtk::Box,
     scroll: gtk::ScrolledWindow,
     selected: Rc<Cell<u64>>,
+    universe: Rc<Cell<Option<u64>>>,
+    favorite: gtk::Button,
+    stars: Rc<RefCell<Vec<(u64, gtk::Button)>>>,
+    favorites: gtk::ToggleButton,
     generation: Rc<Cell<u64>>,
     home_requested: Rc<Cell<Option<Instant>>>,
+}
+
+fn star_icon(size: i32, filled: bool) -> gtk::DrawingArea {
+    let icon = gtk::DrawingArea::builder()
+        .content_width(size)
+        .content_height(size)
+        .halign(Align::Center)
+        .valign(Align::Center)
+        .build();
+    icon.set_draw_func(move |area, ctx, w, h| {
+        let scale = f64::from(w.min(h)) / 24.;
+        ctx.translate(f64::from(w) / 2., f64::from(h) / 2. + scale * 0.8);
+        ctx.scale(scale, scale);
+        ctx.set_line_join(gtk::cairo::LineJoin::Round);
+        ctx.set_line_width(2.);
+        let color = area.color();
+        ctx.set_source_rgba(
+            color.red().into(),
+            color.green().into(),
+            color.blue().into(),
+            color.alpha().into(),
+        );
+        ctx.move_to(-1.3, -9.);
+        for _ in 0..5 {
+            ctx.curve_to(-0.7, -10.4, 0.7, -10.4, 1.3, -9.);
+            ctx.line_to(3.25, -4.47);
+            ctx.rotate(std::f64::consts::TAU / 5.);
+            ctx.line_to(-1.3, -9.);
+        }
+        ctx.close_path();
+        if filled || area.parent().is_some_and(|p| p.has_css_class("saved")) {
+            let _ = ctx.fill_preserve();
+        }
+        let _ = ctx.stroke();
+    });
+    icon
+}
+
+fn update_star(star: &gtk::Button, saved: bool) {
+    let label = if saved {
+        tr("Remove from favorites")
+    } else {
+        tr("Add to favorites")
+    };
+    star.set_tooltip_text(Some(label));
+    star.update_property(&[gtk::accessible::Property::Label(label)]);
+    if saved {
+        star.add_css_class("saved")
+    } else {
+        star.remove_css_class("saved")
+    }
+    if let Some(icon) = star.child() {
+        icon.queue_draw();
+    }
 }
 
 fn picture() -> gtk::Picture {
@@ -104,13 +162,19 @@ pub fn page(state: &AppState) -> gtk::Widget {
         state,
         move |_| backend::play(&state)
     ));
-    actions.append(&glass(play.upcast_ref()));
+    actions.append(&play);
     let player_glass = glass(player.upcast_ref());
     player
         .bind_property("visible", &player_glass, "visible")
         .sync_create()
         .build();
     actions.append(&player_glass);
+    let favorite = gtk::Button::builder()
+        .child(&star_icon(23, false))
+        .css_classes(["game-tool", "game-star", "flat"])
+        .build();
+    update_star(&favorite, false);
+    actions.append(&glass(favorite.upcast_ref()));
     actions.append(&playtime_label(state));
     actions.append(&crate::components::cancel_button::cancel_button(state));
     body.append(&actions);
@@ -119,6 +183,14 @@ pub fn page(state: &AppState) -> gtk::Widget {
     let section = label("game-section");
     section.set_hexpand(true);
     tools.append(&section);
+    let filter = gtk::Box::new(Orientation::Horizontal, 5);
+    filter.append(&star_icon(14, true));
+    filter.append(&gtk::Label::new(Some(tr("Favorites"))));
+    let favorites = gtk::ToggleButton::builder()
+        .child(&filter)
+        .css_classes(["game-tool", "favorites-filter", "flat"])
+        .build();
+    tools.append(&glass(favorites.upcast_ref()));
     let search = gtk::SearchEntry::builder()
         .placeholder_text(tr("Search a game or paste a link"))
         .width_request(272)
@@ -159,6 +231,10 @@ pub fn page(state: &AppState) -> gtk::Widget {
         strip: strip.clone(),
         scroll,
         selected: Rc::default(),
+        universe: Rc::default(),
+        favorite: favorite.clone(),
+        stars: Rc::default(),
+        favorites: favorites.clone(),
         generation: Rc::default(),
         home_requested: Rc::default(),
     };
@@ -190,7 +266,9 @@ pub fn page(state: &AppState) -> gtk::Widget {
             search,
             move |state| {
                 let action = PlayAction::for_client(state, Client::Player);
-                play.set_label(action.label());
+                if play.label().as_deref() != Some(action.label()) {
+                    play.set_label(action.label());
+                }
                 play.set_sensitive(action.is_available(state));
                 let idle = !state.busy() && !state.running();
                 player.set_visible(matches!(action, PlayAction::Play(_)));
@@ -202,6 +280,49 @@ pub fn page(state: &AppState) -> gtk::Widget {
         ),
     );
     let browser = Rc::new(browser);
+    favorite.connect_clicked(glib::clone!(
+        #[weak]
+        browser,
+        move |_| {
+            let item = Favorite {
+                place: browser.selected.get(),
+                title: browser.title.text().to_string(),
+                universe: browser.universe.get(),
+            };
+            browser
+                .state
+                .set_favorite_games(browser.state.favorite_games().toggle(item));
+        }
+    ));
+    favorites.connect_toggled(glib::clone!(
+        #[weak]
+        browser,
+        #[weak]
+        search,
+        move |button| {
+            if button.is_active() {
+                search.set_text("");
+                browser.show_favorites();
+            } else {
+                browser.home();
+            }
+        }
+    ));
+    state.connect_favorite_games_notify(glib::clone!(
+        #[weak]
+        browser,
+        move |state| {
+            update_star(
+                &browser.favorite,
+                state.favorite_games().contains(browser.selected.get()),
+            );
+            if browser.favorites.is_active() {
+                browser.show_favorites();
+            } else {
+                browser.sync_stars();
+            }
+        }
+    ));
     submit.connect_clicked(glib::clone!(
         #[weak]
         search,
@@ -218,7 +339,9 @@ pub fn page(state: &AppState) -> gtk::Widget {
         browser,
         move |entry| {
             entry.remove_css_class("error");
-            if entry.text().is_empty() {
+            if !entry.text().is_empty() {
+                browser.favorites.set_active(false);
+            } else if !browser.favorites.is_active() {
                 browser.home()
             }
         }
@@ -232,14 +355,15 @@ pub fn page(state: &AppState) -> gtk::Widget {
             search,
             move |_| {
                 browser.home_requested.set(None);
-                if search.is_mapped() && search.text().is_empty() {
+                if search.is_mapped() && search.text().is_empty() && !browser.favorites.is_active()
+                {
                     browser.home()
                 }
             }
         ),
     );
     backdrop.connect_map(move |_| {
-        if search.text().is_empty() {
+        if search.text().is_empty() && !browser.favorites.is_active() {
             browser.home()
         }
     });
@@ -247,6 +371,32 @@ pub fn page(state: &AppState) -> gtk::Widget {
 }
 
 impl Browser {
+    fn sync_stars(&self) {
+        let saved = self.state.favorite_games();
+        for (place, star) in self.stars.borrow().iter() {
+            update_star(star, saved.contains(*place));
+        }
+    }
+
+    fn show_favorites(&self) {
+        self.home_requested.set(None);
+        self.next();
+        self.section.set_text(tr("Saved games"));
+        self.strip.set_visible(true);
+        let games = catalog::favorites(self.state.favorite_games());
+        if games.is_empty() {
+            self.stars.borrow_mut().clear();
+            while let Some(child) = self.strip.first_child() {
+                self.strip.remove(&child);
+            }
+            self.strip
+                .append(&gtk::Label::new(Some(tr("Star a game to save it here."))));
+            return;
+        }
+        self.render(&games);
+        self.refresh_details(games);
+    }
+
     fn next(&self) -> u64 {
         let next = self.generation.get() + 1;
         self.generation.set(next);
@@ -280,7 +430,11 @@ impl Browser {
         let text = entry.text();
         let text = text.trim();
         if text.is_empty() {
-            self.home();
+            if self.favorites.is_active() {
+                self.show_favorites()
+            } else {
+                self.home()
+            }
             return;
         }
         if let Some(target) = join_target_in(text) {
@@ -352,6 +506,8 @@ impl Browser {
     }
 
     fn render(&self, games: &[Game]) {
+        self.stars.borrow_mut().clear();
+        let saved = self.state.favorite_games();
         while let Some(child) = self.strip.first_child() {
             self.strip.remove(&child)
         }
@@ -398,8 +554,30 @@ impl Browser {
             ));
             content.append(&playing);
             card.set_child(Some(&content));
-            self.strip.append(&card);
             let place = game.place;
+            let tile = gtk::Overlay::builder().child(&card).build();
+            let star = gtk::Button::builder()
+                .child(&star_icon(17, false))
+                .halign(Align::End)
+                .valign(Align::Start)
+                .css_classes(["card-star", "flat"])
+                .build();
+            self.stars.borrow_mut().push((place, star.clone()));
+            update_star(&star, saved.contains(place));
+            let item = Favorite {
+                place,
+                title: game.title.clone(),
+                universe: game.universe,
+            };
+            star.connect_clicked(glib::clone!(
+                #[weak(rename_to=state)]
+                self.state,
+                move |_| {
+                    state.set_favorite_games(state.favorite_games().toggle(item.clone()));
+                }
+            ));
+            tile.add_overlay(&star);
+            self.strip.append(&tile);
             card.connect_clicked(glib::clone!(
                 #[strong(rename_to=state)]
                 self.state,
@@ -415,7 +593,13 @@ impl Browser {
                 #[weak(rename_to=author)]
                 self.author,
                 #[weak]
-                card,
+                tile,
+                #[weak(rename_to=favorite)]
+                self.favorite,
+                #[weak(rename_to=state)]
+                self.state,
+                #[strong(rename_to=universe)]
+                self.universe,
                 #[weak]
                 image,
                 #[strong(rename_to=selected)]
@@ -424,6 +608,8 @@ impl Browser {
                 game,
                 move || {
                     selected.set(game.place);
+                    universe.set(game.universe);
+                    update_star(&favorite, state.favorite_games().contains(game.place));
                     title.set_text(&game.title);
                     author.set_text(&if game.creator.is_empty() {
                         String::from("Roblox")
@@ -436,7 +622,7 @@ impl Browser {
                         item.remove_css_class("featured");
                         child = item.next_sibling();
                     }
-                    card.add_css_class("featured");
+                    tile.add_css_class("featured");
                 }
             );
             if place == selected.place {
@@ -445,10 +631,10 @@ impl Browser {
             let motion = gtk::EventControllerMotion::new();
             let enter = preview.clone();
             motion.connect_enter(move |_, _, _| enter());
-            card.add_controller(motion);
+            tile.add_controller(motion);
             let focus = gtk::EventControllerFocus::new();
             focus.connect_enter(move |_| preview());
-            card.add_controller(focus);
+            tile.add_controller(focus);
             if let Some(url) = &game.art {
                 catalog::images::show(
                     url,

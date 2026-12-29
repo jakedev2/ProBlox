@@ -16,12 +16,14 @@ toolbarview.artwork > .top-bar, toolbarview.artwork headerbar.app-header { backg
 .game-shade .game-byline { font-size: 14px; font-weight: 600; color: #ededed; }
 .game-shade .game-section { font-weight: 800; font-size: 16px; }
 .discover .game-shade button.game-play.pill {
-  background: linear-gradient(to bottom, rgba(255,255,255,.97),rgba(245,245,250,.84));
+  background-color: #f2f2f5; background-image: linear-gradient(to bottom,rgba(255,255,255,.60),transparent);
+  transition: none;
   min-width: 118px; min-height: 44px; padding: 3px 22px; border-radius: 30px;
   border: 1px solid rgba(255,255,255,.74); box-shadow: inset 0 1px white, 0 5px 14px rgba(0,0,0,.16);
 }
 .game-shade button.game-play label { color: #0b0d11; font-weight: 800; font-size: 16px; }
-.discover .game-shade button.game-play.pill:hover { background: white; }
+.discover .game-shade button.game-play.pill:hover { background-color: #ffffff; }
+.discover .game-shade button.game-play.pill:active { background-color: #dedee3; }
 .problox-window .app-header viewswitcher, .problox-window inline-view-switcher.client-tabs toggle-group,
 .problox-window .discover .game-shade button.game-tool, .discover .game-shade .game-search,
 .problox-window .preset-page button.floating-picker.flat, .problox-window .preset-page button.pill {
@@ -51,6 +53,15 @@ toolbarview.artwork > .top-bar, toolbarview.artwork headerbar.app-header { backg
 .discover .game-shade .game-search.error { border-color: #ff7f79; }
 .discover .game-shade button.game-card.flat, .discover .game-shade button.game-card.flat:hover { background: transparent; padding: 2px; border: 0; box-shadow: none; }
 .game-shade .game-art { border-radius: 12px; margin-bottom: 4px; }
+.discover .game-shade button.game-star.flat { padding: 0; min-height: 48px; min-width: 50px; }
+.discover .game-shade button.card-star.flat {
+  background: rgba(9,10,14,.67); border: 1px solid rgba(255,255,255,.38); border-radius: 20px;
+  min-height: 25px; min-width: 25px; padding: 0; margin: 8px; color: white;
+}
+.discover .game-shade button.card-star.flat:hover { background: rgba(12,12,14,.92); border-color: white; }
+.problox-window .discover .game-shade button.flat.saved { color: #ffdb70; }
+.problox-window .discover .game-shade button.favorites-filter:checked { background: rgba(255,255,255,.9); color: #19191b; }
+.problox-window .discover .game-shade button.favorites-filter label { color: inherit; }
 .game-shade .featured .game-art { outline: 2px solid white; }
 .game-shade .game-name { font-weight: 750; font-size: 14px; }
 .game-shade .game-count { color: #cbcad0; font-size: 12px; }

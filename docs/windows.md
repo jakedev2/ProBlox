@@ -16,6 +16,8 @@ On **Home**, point at a game to preview its artwork. Click its card or select **
 
 ProBlox puts up to six games from your local server history first, with pinned games at the front. **Don't remember servers** hides this history. The remaining cards are featured games. Artwork, creators and player counts come from Roblox when available.
 
+Select the star on a game card or next to **Play** to save it. Choose **★ Favorites** to see saved games, newest first. Click the filter again to return to Discover. Click a filled star to remove a game. Favorites stay on this computer and are saved independently of recent servers.
+
 ## Presets
 
 Open **Presets** and choose a card in each row. A check marks your selection. Relaunch Roblox through ProBlox to apply it. **Default** restores that section on the next launch. **Reset all** also clears the separate floating cursor. Launch once with the defaults before uninstalling if you want the original artwork back.

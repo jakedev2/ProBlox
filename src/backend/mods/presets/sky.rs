@@ -11,7 +11,7 @@ pub fn color(style: &str, x: f32, y: f32, z: f32) -> [u8; 3] {
     let length = (x * x + y * y + z * z).sqrt();
     let (x, y, z) = (x / length, y / length, z / length);
     let wave = (x * 6. + z * 3.).sin() * 0.11 + (x * 13. - z * 4.).cos() * 0.04;
-    let t = (y.max(0.) * 1.6).sqrt().min(1.);
+    let t = ((y.max(0.) * 1.6 + 0.01).sqrt() - 0.1).min(1.);
     let mix = |horizon: [f32; 3], zenith: [f32; 3], glow: [f32; 3], light: f32| {
         std::array::from_fn(|i| (horizon[i] * (1. - t) + zenith[i] * t + glow[i] * light) as u8)
     };
@@ -19,7 +19,10 @@ pub fn color(style: &str, x: f32, y: f32, z: f32) -> [u8; 3] {
         "aurora" => {
             let ribbon =
                 ((y - 0.28 - wave).abs() * -9.).exp() * (0.75 + 0.24 * (x * 39. + z * 9.).sin());
+            let mut axis = [x.abs(), y.abs(), z.abs()];
+            axis.sort_unstable_by(f32::total_cmp);
             let stars = if y > 0.1
+                && axis[2] - axis[1] > 0.018
                 && ((x * 490.).floor() * 83.3
                     + (y * 490.).floor() * 62.1
                     + (z * 490.).floor() * 33.7)
@@ -45,19 +48,23 @@ pub fn color(style: &str, x: f32, y: f32, z: f32) -> [u8; 3] {
     }
 }
 
+fn direction(side: &str, u: f32, v: f32) -> (f32, f32, f32) {
+    match side {
+        "ft" => (u, v, 1.),
+        "bk" => (-u, v, -1.),
+        "rt" => (-1., v, u),
+        "lf" => (1., v, -u),
+        "up" => (v, 1., u),
+        "dn" => (-v, -1., u),
+        _ => unreachable!(),
+    }
+}
+
 fn face(style: &str, side: &str) -> Vec<[u8; 3]> {
     (0..SIZE * SIZE)
         .map(|i| {
-            let u = (2 * (i % SIZE) + 1) as f32 / SIZE as f32 - 1.;
-            let v = 1. - (2 * (i / SIZE) + 1) as f32 / SIZE as f32;
-            let (x, y, z) = match side {
-                "ft" => (u, v, 1.),
-                "bk" => (-u, v, -1.),
-                "lf" => (-1., v, u),
-                "rt" => (1., v, -u),
-                "up" => (u, 1., -v),
-                _ => (u, -1., v),
-            };
+            let coordinate = |pixel: usize| (2 * pixel) as f32 / (SIZE - 1) as f32 - 1.;
+            let (x, y, z) = direction(side, coordinate(i % SIZE), -coordinate(i / SIZE));
             color(style, x, y, z)
         })
         .collect()
@@ -231,6 +238,75 @@ pub fn apply(root: PathBuf, backup: PathBuf, style: &str) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn edge_pixel(data: &[u8], edge: char, i: usize) -> [i32; 3] {
+        let (x, y) = match edge {
+            'L' => (0, i),
+            'R' => (SIZE - 1, i),
+            'T' => (i, 0),
+            'B' => (i, SIZE - 1),
+            _ => unreachable!(),
+        };
+        let start = 128 + 8 * (y / 4 * (SIZE / 4) + x / 4);
+        let block = &data[start..start + 8];
+        let decode = |at: usize| {
+            let c = i32::from(u16::from_le_bytes([block[at], block[at + 1]]));
+            [
+                (c >> 11) * 255 / 31,
+                ((c >> 5) & 63) * 255 / 63,
+                (c & 31) * 255 / 31,
+            ]
+        };
+        let a = decode(0);
+        let b = decode(2);
+        match (block[4 + y % 4] >> (2 * (x % 4))) & 3 {
+            0 => a,
+            1 => b,
+            2 => std::array::from_fn(|c| (2 * a[c] + b[c]) / 3),
+            _ => std::array::from_fn(|c| (a[c] + 2 * b[c]) / 3),
+        }
+    }
+
+    #[test]
+    fn compressed_skies_match_at_all_twelve_roblox_edges() {
+        let edges = [
+            ("ft", 'L', "rt", 'R', false),
+            ("ft", 'R', "lf", 'L', false),
+            ("bk", 'L', "lf", 'R', false),
+            ("bk", 'R', "rt", 'L', false),
+            ("ft", 'T', "up", 'R', true),
+            ("ft", 'B', "dn", 'R', false),
+            ("bk", 'T', "up", 'L', false),
+            ("bk", 'B', "dn", 'L', true),
+            ("lf", 'T', "up", 'T', true),
+            ("lf", 'B', "dn", 'B', true),
+            ("rt", 'T', "up", 'B', false),
+            ("rt", 'B', "dn", 'T', false),
+        ];
+        for style in ["aurora", "sunset"] {
+            let faces = FACES
+                .into_iter()
+                .zip(load(style).unwrap())
+                .collect::<std::collections::HashMap<_, _>>();
+            for (first, left, second, right, reverse) in edges {
+                let mut worst = 0;
+                let mut total = 0;
+                for i in 0..SIZE {
+                    let j = if reverse { SIZE - 1 - i } else { i };
+                    let a = edge_pixel(&faces[first], left, i);
+                    let b = edge_pixel(&faces[second], right, j);
+                    let error = (0..3).map(|c| (a[c] - b[c]).abs()).max().unwrap();
+                    total += error;
+                    worst = worst.max(error);
+                }
+                let mean = total as f32 / SIZE as f32;
+                assert!(
+                    mean < 3. && worst <= 20,
+                    "{style} {first}{left}/{second}{right} mean {mean} worst {worst}"
+                );
+            }
+        }
+    }
 
     #[test]
     fn import_requires_six_square_images() {

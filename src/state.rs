@@ -3,6 +3,7 @@ mod choice;
 mod client;
 mod environment_variables;
 mod fast_flags;
+mod favorites;
 mod gamescope;
 mod gamescope_presets;
 mod graphics_api;
@@ -20,6 +21,9 @@ pub use choice::Choice;
 pub use client::Client;
 pub use environment_variables::{EnvironmentVariable, EnvironmentVariables};
 pub use fast_flags::{FastFlagValue, FastFlags};
+#[cfg(windows)]
+pub use favorites::Favorite;
+pub use favorites::FavoriteGames;
 pub use gamescope::{AUTOMATIC_SIZE, GamescopeWindow, NO_FPS_LIMIT, SHARPEST, Upscaler};
 pub use gamescope_presets::{GamescopePreset, GamescopePresets, GamescopeValues};
 pub use graphics_api::GraphicsApi;
@@ -268,6 +272,8 @@ mod imp {
             account: String = MAIN_ACCOUNT.to_owned(),
             #[serde(skip_serializing_if = "Vec::is_empty")]
             other_accounts: Vec<String>,
+            #[serde(skip_serializing_if = "FavoriteGames::is_empty")]
+            favorite_games: FavoriteGames,
             encrypt_session: bool,
             forbid_core_dumps: bool,
             isolate_files: bool,

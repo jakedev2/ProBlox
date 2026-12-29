@@ -11,6 +11,7 @@ Like any program that goes online, it shows your IP address to the services it c
 | Roblox | When you join a game, for your recent servers or your Discord status. Turn on **Don't remember servers** and leave Discord off to avoid it | The ID of the game, to get its name and picture |
 | Roblox | On Linux, when you use the search box on **Home** | What you type there, and the IDs of the games it shows, to get their pictures. A link you paste is not sent until you open it |
 | Roblox and its image servers | On Windows, when you open **Home** or submit a search | Public game IDs for featured, recent and searched games, plus the search terms you submit. These requests use no account cookies. **Don't remember servers** hides recent games and skips their lookups |
+| Roblox and its image servers | On Windows, when you open **Favorites** | Public IDs of your saved games for artwork and player counts. ProBlox stores the list of titles and IDs locally. Starring a game does not change your Roblox account |
 | RoValra (apis.rovalra.com) | On Linux, when you open the **Servers** page, at most once a day | A request for the list of regions |
 | RoValra (apis.rovalra.com) | On Linux, only with a **Server region** chosen, when you start a game from the **Servers** page | The ID of the game and the region, never your account |
 | ipinfo.io | Only with **Tell me where the server is** on | The address of the game server |
