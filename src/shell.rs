@@ -3,6 +3,13 @@ use crate::theme::Theme;
 use adw::prelude::*;
 use gtk::glib;
 
+#[cfg(windows)]
+pub fn round_window(window: &adw::ApplicationWindow, content: &impl IsA<gtk::Widget>) {
+    window.add_css_class("problox-window");
+    content.add_css_class("problox-frame");
+    content.set_overflow(gtk::Overflow::Hidden);
+}
+
 pub fn navigation(pages: &adw::ViewStack, state: &crate::state::AppState) -> adw::HeaderBar {
     let header = adw::HeaderBar::new();
     header.add_css_class("app-header");

@@ -146,6 +146,8 @@ pub fn launch_window(app: &adw::Application, state: &AppState) -> adw::Applicati
         .hide_on_close(true)
         .content(&toolbar_view)
         .build();
+    #[cfg(windows)]
+    crate::shell::round_window(&window, &toolbar_view);
 
     state.follow_properties(
         &PROPERTIES_THAT_DECIDE_STATUS,

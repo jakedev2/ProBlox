@@ -9,6 +9,7 @@ use crate::components::play_action::PlayAction;
 use crate::components::switch_roblox_dialog::ask_before_switching;
 use crate::components::tray::{TrayIcon, TrayRequest};
 use crate::components::update_banner::update_banner;
+#[cfg(not(windows))]
 use crate::components::workspace_slide::workspace_slide;
 #[cfg(target_os = "linux")]
 use crate::custom_ui::CustomUi;
@@ -492,6 +493,12 @@ fn window(app: &Application, state: &AppState, pages: &ViewStack) -> Application
     let toolbar_view = ToolbarView::new();
     toolbar_view.add_top_bar(&bar(pages, state));
     toolbar_view.add_top_bar(&update_banner(state));
+    #[cfg(windows)]
+    {
+        pages.set_enable_transitions(false);
+        toolbar_view.set_content(Some(pages));
+    }
+    #[cfg(not(windows))]
     toolbar_view.set_content(Some(&workspace_slide(pages, state)));
 
     #[cfg(target_os = "linux")]
@@ -515,6 +522,8 @@ fn window(app: &Application, state: &AppState, pages: &ViewStack) -> Application
         .content(&backdrop)
         .build();
 
+    #[cfg(windows)]
+    crate::shell::round_window(&window, &backdrop);
     show_errors_from(state, &window);
 
     window

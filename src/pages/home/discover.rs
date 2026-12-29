@@ -12,6 +12,9 @@ use adw::prelude::*;
 use gtk::{Align, ContentFit, Orientation, glib};
 use std::cell::Cell;
 use std::rc::Rc;
+use std::time::{Duration, Instant};
+
+const HOME_REFRESH_INTERVAL: Duration = Duration::from_secs(60);
 
 #[derive(Clone)]
 struct Browser {
@@ -24,6 +27,7 @@ struct Browser {
     scroll: gtk::ScrolledWindow,
     selected: Rc<Cell<u64>>,
     generation: Rc<Cell<u64>>,
+    home_requested: Rc<Cell<Option<Instant>>>,
 }
 
 fn picture() -> gtk::Picture {
@@ -144,6 +148,7 @@ pub fn page(state: &AppState) -> gtk::Widget {
         scroll,
         selected: Rc::default(),
         generation: Rc::default(),
+        home_requested: Rc::default(),
     };
     let selected = browser.selected.clone();
     play.connect_clicked(glib::clone!(
@@ -214,6 +219,7 @@ pub fn page(state: &AppState) -> gtk::Widget {
             #[weak]
             search,
             move |_| {
+                browser.home_requested.set(None);
                 if search.is_mapped() && search.text().is_empty() {
                     browser.home()
                 }
@@ -236,6 +242,11 @@ impl Browser {
     }
 
     fn home(&self) {
+        let last_request = self.home_requested.get();
+        if last_request.is_some_and(|time| time.elapsed() < HOME_REFRESH_INTERVAL) {
+            return;
+        }
+        self.home_requested.set(Some(Instant::now()));
         let recent = if self.state.skip_server_history() {
             vec![]
         } else {
@@ -245,7 +256,12 @@ impl Browser {
                 .map(|g| (g.place_id, g.title()))
                 .collect()
         };
-        self.populate(catalog::home(recent), false);
+        let games = catalog::home(recent);
+        if last_request.is_some() {
+            self.refresh_details(games);
+        } else {
+            self.populate(games, false);
+        }
     }
 
     fn submit(&self, entry: &gtk::SearchEntry) {
@@ -263,6 +279,7 @@ impl Browser {
             }
             return;
         }
+        self.home_requested.set(None);
         let lower = text.to_ascii_lowercase();
         if [
             "://",
@@ -299,7 +316,6 @@ impl Browser {
     }
 
     fn populate(&self, games: Vec<Game>, results: bool) {
-        let request = self.next();
         self.section.set_text(if results {
             tr("Search results")
         } else if games[0].recent {
@@ -310,6 +326,11 @@ impl Browser {
         self.scroll.hadjustment().set_value(0.);
         self.strip.set_visible(true);
         self.render(&games);
+        self.refresh_details(games);
+    }
+
+    fn refresh_details(&self, games: Vec<Game>) {
+        let request = self.next();
         let browser = self.clone();
         catalog::details(games, move |games| {
             if browser.generation.get() == request {

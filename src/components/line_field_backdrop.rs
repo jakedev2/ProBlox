@@ -145,6 +145,23 @@ pub fn line_field_backdrop() -> gtk::Picture {
         .can_target(false)
         .build();
 
+    if cfg!(windows) {
+        let picture = backdrop.downgrade();
+        glib::spawn_future_local(async move {
+            let drawing = gtk::gio::spawn_blocking(|| {
+                let mut field = LineField::new();
+                field.advance(TICKS_UNTIL_DRAWN);
+                field
+            });
+            if let Ok(field) = drawing.await
+                && let Some(picture) = picture.upgrade()
+            {
+                picture.set_paintable(Some(&field.texture()));
+            }
+        });
+        return backdrop;
+    }
+
     let unfinished_field = Rc::new(RefCell::new(None));
     let drawing: Rc<RefCell<Option<glib::SourceId>>> = Rc::default();
 

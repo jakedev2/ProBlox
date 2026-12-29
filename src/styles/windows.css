@@ -1,3 +1,6 @@
+window.problox-window, window.problox-window .problox-frame { border-radius: 18px; }
+window.problox-window.maximized, window.problox-window.fullscreen,
+window.problox-window.maximized .problox-frame, window.problox-window.fullscreen .problox-frame { border-radius: 0; }
 .discover { background: linear-gradient(135deg,#48245e,#12243c 65%,#08090e); }
 .game-shade {
   background: linear-gradient(to top, #07080bf7 1%, rgba(5,6,10,0.8) 27%, transparent 75%),
