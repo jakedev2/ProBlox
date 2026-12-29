@@ -3,10 +3,13 @@ use crate::backend::req_agent::api_agent;
 use anyhow::Context;
 use serde::Deserialize;
 
-const RELEASES_URL: &str =
-    "https://api.github.com/repos/XylarBloxHQ/XylarBlox/releases?per_page=30";
+const RELEASES_URL: &str = if cfg!(windows) {
+    "https://api.github.com/repos/jakedev2/ProBlox/releases?per_page=30"
+} else {
+    "https://api.github.com/repos/XylarBloxHQ/XylarBlox/releases?per_page=30"
+};
 const PACKAGE_SUFFIX: &str = if cfg!(windows) {
-    "-Windows-x64.zip"
+    "-Windows-x64.exe"
 } else {
     "-x86_64.AppImage"
 };
@@ -92,12 +95,12 @@ fn update_of(release: GithubRelease) -> Option<AvailableUpdate> {
 mod tests {
     use super::*;
 
-    fn release(tag: &str, prerelease: bool, draft: bool, with_appimage: bool) -> GithubRelease {
+    fn release(tag: &str, prerelease: bool, draft: bool, with_package: bool) -> GithubRelease {
         let mut assets = vec![GithubAsset {
             name: CHECKSUMS_NAME.to_owned(),
             browser_download_url: format!("https://example/{tag}/SHA256SUMS"),
         }];
-        if with_appimage {
+        if with_package {
             assets.push(GithubAsset {
                 name: format!("XylarBlox-{tag}{PACKAGE_SUFFIX}"),
                 browser_download_url: format!("https://example/{tag}/app"),
@@ -131,7 +134,7 @@ mod tests {
     }
 
     #[test]
-    fn stable_users_skip_prereleases_drafts_and_releases_without_an_appimage() {
+    fn stable_users_skip_prereleases_drafts_and_releases_without_a_package() {
         let releases = vec![
             release("v0.51.0-alpha.1", true, false, true),
             release("v0.52.0", false, true, true),
@@ -139,6 +142,23 @@ mod tests {
             release("v0.49.0", false, false, true),
         ];
         assert_eq!(newest_in(releases, "0.50.0"), None);
+    }
+
+    #[test]
+    #[cfg(windows)]
+    fn windows_offers_the_installer_and_skips_zip_only_releases() {
+        let mut older = release("v0.55.0", false, false, false);
+        older.assets.push(GithubAsset {
+            name: "XylarBlox-v0.55.0-Windows-x64.exe".into(),
+            browser_download_url: "https://example/installer.exe".into(),
+        });
+        let mut newer = release("v0.56.0", false, false, false);
+        newer.assets.push(GithubAsset {
+            name: "XylarBlox-v0.56.0-Windows-x64.zip".into(),
+            browser_download_url: "https://example/archive.zip".into(),
+        });
+        let update = newest_in(vec![older, newer], "0.54.4").unwrap();
+        assert_eq!(update.url, "https://example/installer.exe");
     }
 
     #[test]

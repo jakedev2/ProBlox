@@ -1,12 +1,14 @@
 # XylarBlox on Windows
 
-XylarBlox supports 64-bit Windows 10 and 11. **The Windows version is experimental**: things can break or change. Download it from its [pre-release](https://github.com/XylarBloxHQ/XylarBlox/releases/tag/v0.55.0-alpha.1).
+XylarBlox supports 64-bit Windows 10 and 11. **The Windows version is experimental.** Download `XylarBlox-v<version>-Windows-x64.exe` from [ProBlox releases](https://github.com/jakedev2/ProBlox/releases).
 
 It opens the Roblox you installed from [roblox.com](https://www.roblox.com/download) and adds FastFlags, mods, performance options and recent servers. It doesn't replace or change Roblox's own programs, and it doesn't work with the Roblox from the Microsoft Store.
 
 ## Install
 
-Unpack the whole archive in a folder of your choice and open `XylarBlox\bin\XylarBlox.exe`. It never needs administrator rights.
+Run the installer and open **XylarBlox** from Start. It installs the launcher and GTK runtime under `%LOCALAPPDATA%\Programs\ProBlox` for your account without administrator rights. To update, close the launcher, including its tray icon, and run the new installer.
+
+If you used the old ZIP, turn off Roblox link handling in the old launcher and close it before installing. Turn link handling back on in the installed app if you want it. Both versions use the same settings. You can then remove the old unpacked folder.
 
 ## What it changes in Windows
 
@@ -24,14 +26,11 @@ XylarBlox only changes your own user account, and only these things:
 
 1. In XylarBlox, turn off the options in the table that you used.
 2. Close XylarBlox, also from the tray.
-3. Delete the folder you unpacked.
+3. Uninstall **XylarBlox** from Windows Settings → Apps.
 4. To delete your settings and history too, delete `%LOCALAPPDATA%\xylarblox`.
 
 ## Code signing policy
 
-Windows builds aren't signed yet, so Windows may warn you that it doesn't know the publisher. We are applying to the [SignPath Foundation](https://signpath.org), which signs open source programs for free.
+The [release workflow](../.github/workflows/release.yml) publishes unsigned Windows installers. Windows may warn you that it doesn't know the publisher. Compare the output of `Get-FileHash .\XylarBlox-v*-Windows-x64.exe` in PowerShell with the matching entry in the release's `SHA256SUMS`.
 
-- Every Windows build comes from this repository and is made by [GitHub Actions](https://github.com/XylarBloxHQ/XylarBlox/blob/v0.55.0-alpha.1/.github/workflows/windows.yml).
-- Committer, reviewer and approver: [mrmariixx](https://github.com/mrmariixx)
-- Changes from anyone else are reviewed before they are merged.
-- Privacy: see the [privacy policy](../PRIVACY.md).
+The [Windows workflow](../.github/workflows/windows.yml) also supports manual signing with a configured SignPath project. See the [privacy policy](../PRIVACY.md).

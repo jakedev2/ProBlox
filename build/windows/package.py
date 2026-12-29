@@ -1,20 +1,27 @@
-"""Bundle the GTK DLLs used by the desktop Player launcher from an MSYS2 prefix."""
+"""Build a per-user Windows installer containing the launcher and its GTK runtime."""
 import argparse
+import os
 import re
 import shutil
 import subprocess
 import tempfile
+import tomllib
 from pathlib import Path
 
 parser = argparse.ArgumentParser()
 parser.add_argument("executable", type=Path)
 parser.add_argument("gtk_prefix", type=Path)
-parser.add_argument("archive", type=Path)
+parser.add_argument("installer", type=Path)
 args = parser.parse_args()
-args.archive.parent.mkdir(parents=True, exist_ok=True)
+if args.installer.suffix.lower() != ".exe":
+    parser.error("The installer must be an .exe")
+args.installer.parent.mkdir(parents=True, exist_ok=True)
+repository = Path(__file__).resolve().parents[2]
+version = tomllib.loads((repository / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
+compiler = shutil.which("ISCC") or Path(os.environ["ProgramFiles(x86)"]) / "Inno Setup 6/ISCC.exe"
 objdump = shutil.which("llvm-objdump") or "objdump"
 
-with tempfile.TemporaryDirectory(dir=args.archive.parent) as temp:
+with tempfile.TemporaryDirectory(dir=args.installer.parent) as temp:
     root = Path(temp) / "XylarBlox"
     binaries = root / "bin"
     binaries.mkdir(parents=True)
@@ -32,5 +39,16 @@ with tempfile.TemporaryDirectory(dir=args.archive.parent) as temp:
         shutil.copytree(args.gtk_prefix / "share" / directory, root / "share" / directory)
     subprocess.run(["glib-compile-schemas", root / "share/glib-2.0/schemas"], check=True)
     for license_file in ("LICENSE", "LICENSE-QUADRA"):
-        shutil.copy(Path(__file__).resolve().parents[2] / license_file, root)
-    shutil.make_archive(str(args.archive.with_suffix("")), "zip", temp, "XylarBlox")
+        shutil.copy(repository / license_file, root)
+    subprocess.run(
+        [
+            compiler,
+            "/Q",
+            f"/DVersion={version}",
+            f"/DBundle={root.resolve()}",
+            f"/O{args.installer.parent.resolve()}",
+            f"/F{args.installer.stem}",
+            Path(__file__).with_name("installer.iss"),
+        ],
+        check=True,
+    )

@@ -1,6 +1,6 @@
 # Building XylarBlox
 
-The AppImage, the Ubuntu, Fedora and Arch packages and the tar.gz are released. Everything else can be built from source.
+Releases include the Windows installer, AppImage, Ubuntu, Fedora and Arch packages and the tar.gz.
 
 **Prerequisites:**
 
@@ -14,7 +14,7 @@ The AppImage, the Ubuntu, Fedora and Arch packages and the tar.gz are released. 
 **Fetch source:**
 
 ```
-git clone https://github.com/XylarBloxHQ/XylarBlox && cd XylarBlox
+git clone https://github.com/jakedev2/ProBlox && cd ProBlox
 ```
 
 **Build directly from source:**
@@ -56,11 +56,15 @@ The package is written to `build/rpm/XylarBlox-v<version>-x86_64.rpm`. It needs 
 
 **Build for Windows (in the CLANG64 terminal of [MSYS2](https://www.msys2.org)):**
 
+Install [Inno Setup 6](https://jrsoftware.org/isinfo.php) in its default directory or put `ISCC.exe` on your PATH.
+
 ```
 pacman -S mingw-w64-clang-x86_64-{clang,lld,llvm-tools,gtk4,libadwaita,pkgconf,python,rust}
 cargo build --release --target x86_64-pc-windows-gnullvm
-python build/windows/package.py target/x86_64-pc-windows-gnullvm/release/xylarblox.exe "$MINGW_PREFIX" target/dist/XylarBlox-Windows-x64.zip
+python build/windows/package.py target/x86_64-pc-windows-gnullvm/release/xylarblox.exe "$MINGW_PREFIX" target/dist/XylarBlox-Windows-x64.exe
 ```
+
+Distribute the installer in `target/dist`. It includes the GTK libraries, schemas, icons and licenses that the launcher needs. The release workflow adds the version to its filename and includes it in `SHA256SUMS`.
 
 **Build an Arch Linux package:**
 

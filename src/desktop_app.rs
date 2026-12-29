@@ -8,7 +8,6 @@ use std::rc::Rc;
 
 use crate::APP_ID;
 
-#[cfg(target_os = "linux")]
 const RENDERER_VARIABLE: &str = "GSK_RENDERER";
 #[cfg(target_os = "linux")]
 const OPENGL_RENDERER: &str = "gl";
@@ -18,6 +17,10 @@ pub fn run() -> glib::ExitCode {
         return exit_code;
     }
     keep_libadwaita_styles();
+    #[cfg(windows)]
+    unsafe {
+        let _ = glib::setenv(RENDERER_VARIABLE, "cairo", false);
+    }
     #[cfg(target_os = "linux")]
     draw_videos_without_copying_them();
 

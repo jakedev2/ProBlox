@@ -9,7 +9,7 @@ use crate::localization::{tr, tr_format};
 use crate::state::AppState;
 use std::cell::Cell;
 
-const RELEASE_PAGES: &str = "https://github.com/XylarBloxHQ/XylarBlox/releases/tag/v";
+const RELEASE_PAGES: &str = "https://github.com/jakedev2/ProBlox/releases/tag/v";
 
 thread_local! {
     static CHECKING: Cell<bool> = const { Cell::new(false) };

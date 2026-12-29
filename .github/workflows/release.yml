@@ -62,9 +62,16 @@ jobs:
     needs: version
     uses: ./.github/workflows/deb.yml
 
+  windows:
+    name: Windows installer
+    needs: version
+    uses: ./.github/workflows/windows.yml
+    with:
+      release: true
+
   release:
     name: Create release
-    needs: [version, appimage, tarball, rpm, arch, deb]
+    needs: [version, appimage, tarball, rpm, arch, deb, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -92,6 +99,7 @@ jobs:
           TAG: ${{ needs.version.outputs.tag }}
         run: |
           mkdir release-files
+          cp artifacts/XylarBlox-Windows-x64/XylarBlox-Windows-x64.exe "release-files/XylarBlox-$TAG-Windows-x64.exe"
           cp "$(find artifacts -type f -name '*.AppImage' | head -n1)" "release-files/XylarBlox-$TAG-x86_64.AppImage"
           cp "$(find artifacts -type f -name '*.rpm' | head -n1)" "release-files/XylarBlox-$TAG-x86_64.rpm"
           cp "$(find artifacts -type f -name '*.deb' | head -n1)" "release-files/XylarBlox-$TAG-amd64.deb"

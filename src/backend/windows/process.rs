@@ -50,7 +50,7 @@ impl Drop for OwnedHandle {
 
 fn open(process_id: u32, access: u32) -> Option<OwnedHandle> {
     let handle = unsafe { OpenProcess(access, 0, process_id) };
-    (!handle.is_null()).then_some(OwnedHandle(handle))
+    (!handle.is_null()).then(|| OwnedHandle(handle))
 }
 
 pub struct RunningClient {
@@ -123,7 +123,7 @@ impl RobloxProcess {
             id: process_id,
             watched,
             adjustable,
-            applied: None,
+            applied: Some((ProcessTuning::UNTOUCHED, false)),
         })
     }
 
@@ -150,19 +150,14 @@ impl RobloxProcess {
 
     pub fn tune(&mut self, tuning: ProcessTuning) -> io::Result<()> {
         let is_focused = foreground_process() == Some(self.id);
-        let wanted = (tuning, is_focused);
+        let wanted = (tuning, tuning.rests(is_focused));
         if self.applied == Some(wanted) {
             return Ok(());
         }
-        let has_nothing_to_do = self.applied.is_none() && tuning == ProcessTuning::default();
-        if has_nothing_to_do {
-            return Ok(());
-        }
-        self.applied = Some(wanted);
-
         let Some(process) = &self.adjustable else {
             return Err(io::ErrorKind::PermissionDenied.into());
         };
+        self.applied = None;
         let memory = MEMORY_PRIORITY_INFORMATION {
             MemoryPriority: if tuning.rests(is_focused) {
                 MEMORY_PRIORITY_LOW
@@ -187,6 +182,7 @@ impl RobloxProcess {
             let cores = cores::fastest(&cores::threads(), available, tuning.core_limit);
             succeeded(unsafe { SetProcessAffinityMask(process.0, cores) })?;
         }
+        self.applied = Some(wanted);
         Ok(())
     }
 }
@@ -345,6 +341,18 @@ mod tests {
             let _ = self.child.wait();
             let _ = std::fs::remove_dir_all(&self.folder);
         }
+    }
+
+    #[test]
+    fn a_failed_tuning_attempt_is_not_cached_as_successful() {
+        let mut process = RobloxProcess::open(std::process::id()).unwrap();
+        process.adjustable = None;
+        let tuning = ProcessTuning {
+            full_speed: true,
+            ..ProcessTuning::default()
+        };
+        assert!(process.tune(tuning).is_err());
+        assert!(process.tune(tuning).is_err());
     }
 
     #[test]

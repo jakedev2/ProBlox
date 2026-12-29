@@ -1,5 +1,5 @@
 use super::background::run_quietly;
-use super::process::{self, RobloxProcess};
+use super::process::{self, RobloxProcess, RunningClient};
 use super::process_tuning::{PriorityClass, ProcessTuning, is_crash};
 use super::{cache, live_log, mods, player_log, power_plan, roblox, tuning};
 use crate::state::{AppState, Client};
@@ -262,7 +262,7 @@ impl Watcher {
     fn run(mut self) {
         loop {
             match self.open_client() {
-                Some((client, process_id)) => self.follow(client, process_id),
+                Some((running, process)) => self.follow(running, process),
                 None => {
                     self.give_up_on_a_client_that_never_opened();
                     self.look_for_installations();
@@ -279,23 +279,19 @@ impl Watcher {
         let _ = self.events.send_blocking(event);
     }
 
-    fn open_client(&mut self) -> Option<(Client, u32)> {
+    fn open_client(&mut self) -> Option<(RunningClient, RobloxProcess)> {
         let running = process::running_clients().ok()?;
         let expected = watch().expected.map(|expected| expected.client);
-        let mut open: Vec<_> = running
-            .into_iter()
-            .filter(|running| {
-                let is_open = process::has_visible_window(running.process_id);
-                if !is_open && running.client == Client::Player {
-                    self.log_in_background = newest_log(running.process_id, Client::Player)
-                        .and_then(|log| Some((log.clone(), log.metadata().ok()?.len())));
-                }
-                is_open
-            })
-            .collect();
-        open.sort_by_key(|running| Some(running.client) != expected);
-        open.first()
-            .map(|running| (running.client, running.process_id))
+        find_client(running, expected, |running| {
+            if process::has_visible_window(running.process_id) {
+                return RobloxProcess::open(running.process_id);
+            }
+            if running.client == Client::Player && expected.is_none() {
+                self.log_in_background = newest_log(running.process_id, Client::Player)
+                    .and_then(|log| Some((log.clone(), log.metadata().ok()?.len())));
+            }
+            None
+        })
     }
 
     fn give_up_on_a_client_that_never_opened(&self) {
@@ -325,13 +321,16 @@ impl Watcher {
         }
     }
 
-    fn follow(&mut self, client: Client, process_id: u32) {
-        let Some(mut process) = RobloxProcess::open(process_id) else {
-            std::thread::sleep(LOOK_FOR_ROBLOX_EVERY);
-            return;
-        };
+    fn follow(&mut self, running: RunningClient, mut process: RobloxProcess) {
+        let RunningClient { client, process_id } = running;
         {
             let mut watch = watch();
+            if watch
+                .expected
+                .is_some_and(|pending| pending.client != client)
+            {
+                return;
+            }
             watch.expected = None;
             watch.process_id = Some(process_id);
         }
@@ -395,7 +394,45 @@ impl Watcher {
     }
 }
 
+fn find_client<T>(
+    running: Vec<RunningClient>,
+    expected: Option<Client>,
+    mut open: impl FnMut(&RunningClient) -> Option<T>,
+) -> Option<(RunningClient, T)> {
+    running
+        .into_iter()
+        .filter(|running| expected.is_none_or(|client| client == running.client))
+        .find_map(|running| open(&running).map(|process| (running, process)))
+}
+
 fn newest_log(process_id: u32, client: Client) -> Option<PathBuf> {
     let process = RobloxProcess::open(process_id)?;
     player_log::newest_since(&cache::logs_directory()?, client, process.started_at())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn player(process_id: u32) -> RunningClient {
+        RunningClient {
+            client: Client::Player,
+            process_id,
+        }
+    }
+
+    #[test]
+    fn an_open_player_does_not_complete_a_studio_launch() {
+        assert!(find_client(vec![player(1)], Some(Client::Studio), |_| Some(())).is_none());
+        assert!(find_client(vec![player(1)], None, |_| Some(())).is_some());
+    }
+
+    #[test]
+    fn inaccessible_processes_do_not_block_other_windows_or_the_launch_timeout() {
+        let open = |running: &RunningClient| (running.process_id == 2).then_some(());
+        let expected = Some(Client::Player);
+        assert!(find_client(vec![player(1)], expected, open).is_none());
+        let (found, _) = find_client(vec![player(1), player(2)], expected, open).unwrap();
+        assert_eq!(found.process_id, 2);
+    }
 }

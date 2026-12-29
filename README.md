@@ -9,7 +9,7 @@
 
 **Roblox and Roblox Studio on Linux and Windows, with a launcher you'll want to look at.**
 
-[![Release](https://img.shields.io/badge/release-latest-111111?style=for-the-badge)](https://github.com/XylarBloxHQ/XylarBlox/releases/latest)
+[![Release](https://img.shields.io/badge/release-latest-111111?style=for-the-badge)](https://github.com/jakedev2/ProBlox/releases/latest)
 [![License](https://img.shields.io/badge/license-GPL--3.0-111111?style=for-the-badge)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-111111?style=for-the-badge)](#install)
 [![Performance](https://img.shields.io/badge/performance-benchmarks-111111?style=for-the-badge)](docs/performance.md)
@@ -25,7 +25,7 @@ On Linux, XylarBlox downloads the macOS Roblox client, keeps it up to date and r
 
 ## Install
 
-Download the file for your system from the [latest release](https://github.com/XylarBloxHQ/XylarBlox/releases/latest). All of them are for x86-64.
+Download the file for your system from [ProBlox releases](https://github.com/jakedev2/ProBlox/releases). All of them are for x86-64.
 
 | System | File | How to install it |
 | --- | --- | --- |
@@ -33,12 +33,12 @@ Download the file for your system from the [latest release](https://github.com/X
 | Ubuntu 24.04 or newer, Linux Mint 22 or newer | `.deb` | `sudo apt install ./XylarBlox-v*-amd64.deb` |
 | Arch, CachyOS, EndeavourOS and Manjaro | `.pkg.tar.zst` | `sudo pacman -U ./XylarBlox-v*-x86_64.pkg.tar.zst` |
 | Linux Mint 21, Ubuntu 22.04 and most other distributions | `.AppImage` | `chmod +x XylarBlox-v*.AppImage`, then open it |
-| Windows 10 and 11 | `Windows-x64.zip` | Unpack it and open `XylarBlox\bin\XylarBlox.exe`. Needs Roblox from [roblox.com](https://www.roblox.com/download) |
+| Windows 10 and 11 | `XylarBlox-v*-Windows-x64.exe` | Run the installer, then open XylarBlox from Start. Needs Roblox from [roblox.com](https://www.roblox.com/download) |
 | Linux, by hand | `.tar.gz` | Unpack it and run `bin/xylarblox`. Needs GTK 4.18 and libadwaita 1.9 |
 
 Then start XylarBlox and press **Get Roblox**.
 
-**The Windows version is experimental.** It has its own [pre-release](https://github.com/XylarBloxHQ/XylarBlox/releases/tag/v0.55.0-alpha.1), which isn't signed yet, and it isn't in the latest release. [XylarBlox on Windows](docs/windows.md) explains what it changes and how to remove it.
+**The Windows version is experimental.** [XylarBlox on Windows](docs/windows.md) explains how to move from the ZIP version, what the launcher changes and how to remove it.
 
 On Gentoo, you can [compile XylarBlox and Rosemary for your own processor](docs/gentoo.md) with one command.
 
@@ -115,7 +115,7 @@ The [privacy policy](PRIVACY.md) lists every service XylarBlox contacts.
 
 ## Code signing policy
 
-Windows builds aren't signed yet. We are applying to the [SignPath Foundation](https://signpath.org). The [code signing policy](docs/windows.md#code-signing-policy) says who builds, reviews and approves them.
+Windows release installers are unsigned. See the [code signing policy](docs/windows.md#code-signing-policy).
 
 ## Contributing
 
