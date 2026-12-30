@@ -15,9 +15,7 @@ toolbarview.artwork > .top-bar, toolbarview.artwork headerbar.app-header { backg
 .game-shade .game-title { font-weight: 900; font-size: 42px; letter-spacing: -1.2px; }
 .game-shade .game-byline { font-size: 14px; font-weight: 600; color: #ededed; }
 .game-shade .game-section { font-weight: 800; font-size: 16px; }
-.game-shade.catalog-scrolled {
-  background: linear-gradient(to bottom, rgba(5,6,10,.82), rgba(5,6,10,.93) 70%, #07080b);
-}
+.catalog-dim { background: rgba(5,6,10,.78); }
 .game-shade .catalog { margin-top: 6px; }
 .discover .game-shade button.shelf-toggle, .discover .game-shade button.shelf-more {
   color: white; border-radius: 16px; padding: 4px 10px; min-height: 23px;

@@ -1,4 +1,5 @@
 mod shelf;
+mod smooth;
 use super::logs_button::logs_button;
 use super::playtime_label::playtime_label;
 use crate::backend::{
@@ -13,7 +14,7 @@ use adw::prelude::*;
 use gtk::{Align, ContentFit, Orientation, glib};
 use shelf::{Layout, Shelf};
 use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
@@ -31,6 +32,11 @@ struct Browser {
     layouts: RefCell<HashMap<String, Layout>>,
     featured: glib::WeakRef<gtk::Overlay>,
     scroll: gtk::ScrolledWindow,
+    last_scroll: Cell<Option<Instant>>,
+    covers: RefCell<VecDeque<(Game, gtk::gdk::Texture)>>,
+    pc_games: RefCell<Vec<(u64, i64)>>,
+    categories: RefCell<Vec<(String, Vec<Game>)>>,
+    explored_at: Cell<Option<Instant>>,
     selected: Rc<Cell<u64>>,
     universe: Cell<Option<u64>>,
     favorite: gtk::Button,
@@ -117,6 +123,11 @@ pub fn page(state: &AppState) -> gtk::Widget {
     crate::components::frost::follow_artwork(&hero, state);
     let glass = |child: &gtk::Widget| crate::components::glass_lens::wrap(child, state, 10.);
     backdrop.add_overlay(&hero);
+    let dim = gtk::Box::new(Orientation::Vertical, 0);
+    dim.add_css_class("catalog-dim");
+    dim.set_can_target(false);
+    dim.set_opacity(0.);
+    backdrop.add_overlay(&dim);
     let body = gtk::Box::new(Orientation::Vertical, 6);
     body.add_css_class("game-shade");
     backdrop.add_overlay(&body);
@@ -153,6 +164,7 @@ pub fn page(state: &AppState) -> gtk::Widget {
         .hscrollbar_policy(gtk::PolicyType::Never)
         .min_content_height(270)
         .build();
+    smooth::install(&scroll);
     body.append(&scroll);
     let body = feed;
 
@@ -235,6 +247,11 @@ pub fn page(state: &AppState) -> gtk::Widget {
         layouts: RefCell::default(),
         featured: glib::WeakRef::new(),
         scroll,
+        last_scroll: Cell::new(None),
+        covers: RefCell::default(),
+        pc_games: RefCell::default(),
+        categories: RefCell::default(),
+        explored_at: Cell::default(),
         selected: Rc::default(),
         universe: Cell::default(),
         favorite: favorite.clone(),
@@ -289,13 +306,8 @@ pub fn page(state: &AppState) -> gtk::Widget {
         #[weak]
         browser,
         move |adjustment| {
-            if let Some(shade) = browser.scroll.parent() {
-                if adjustment.value() > 120. {
-                    shade.add_css_class("catalog-scrolled");
-                } else {
-                    shade.remove_css_class("catalog-scrolled");
-                }
-            }
+            browser.last_scroll.set(Some(Instant::now()));
+            dim.set_opacity((adjustment.value() / 245.).clamp(0., 1.));
             browser.load_visible();
         }
     ));
@@ -391,11 +403,18 @@ pub fn page(state: &AppState) -> gtk::Widget {
             browser,
             #[weak]
             search,
-            move |_| {
-                browser.home_requested.set(None);
-                if search.text().is_empty() && !browser.favorites.is_active() && search.is_mapped()
+            move |state| {
+                if state.skip_server_history() || !state.server_history().has_something_to_forget()
                 {
-                    browser.home()
+                    browser.pc_games.borrow_mut().clear();
+                }
+                let was_home = browser.home_requested.take().is_some();
+                if was_home && !browser.favorites.is_active() {
+                    if search.is_mapped() || !search.text().is_empty() {
+                        browser.home();
+                    } else {
+                        browser.reset();
+                    }
                 }
             }
         ),
@@ -409,6 +428,62 @@ pub fn page(state: &AppState) -> gtk::Widget {
 }
 
 impl Browser {
+    fn pc_button(self: &Rc<Self>) -> gtk::Button {
+        let empty = self.pc_games.borrow().is_empty();
+        let button = gtk::Button::builder()
+            .label(if empty { tr("Load from PC") } else { tr("Clear PC games") })
+            .tooltip_text(if empty {
+                tr("Include games from this Windows user's Roblox Player logs for this session. Game IDs are sent to Roblox for details.")
+            } else {
+                tr("Remove imported games from Home without deleting log files.")
+            })
+            .css_classes(["flat", "shelf-more", "pc-recent"])
+            .build();
+        button.connect_clicked(glib::clone!(
+            #[weak(rename_to=browser)]
+            self,
+            move |button| {
+                if browser.state.skip_server_history() {
+                    return;
+                }
+                if !browser.pc_games.borrow().is_empty() {
+                    browser.pc_games.borrow_mut().clear();
+                    browser.home_requested.set(None);
+                    browser.home();
+                    return;
+                }
+                button.set_sensitive(false);
+                button.set_label(tr("Loading…"));
+                let generation = browser.generation.get();
+                catalog::load_from_pc(glib::clone!(
+                    #[weak]
+                    browser,
+                    #[weak]
+                    button,
+                    move |result| {
+                        if browser.generation.get() != generation
+                            || browser.state.skip_server_history()
+                        {
+                            return;
+                        }
+                        button.set_sensitive(true);
+                        match result {
+                            Ok(games) if !games.is_empty() => {
+                                browser.pc_games.replace(games);
+                                browser.layouts.borrow_mut().remove(tr("Recently Played"));
+                                browser.home_requested.set(None);
+                                browser.home();
+                            }
+                            Ok(_) => button.set_label(tr("No games found · Retry")),
+                            Err(_) => button.set_label(tr("Logs unavailable · Retry")),
+                        }
+                    }
+                ));
+            }
+        ));
+        button
+    }
+
     fn reset(&self) -> u64 {
         self.home_requested.set(None);
         self.generation.set(self.generation.get() + 1);
@@ -456,11 +531,13 @@ impl Browser {
     }
 
     fn home(self: &Rc<Self>) {
-        if self
-            .home_requested
-            .get()
-            .is_some_and(|time| time.elapsed() < HOME_REFRESH_INTERVAL)
-        {
+        if let Some(time) = self.home_requested.get() {
+            if time.elapsed() >= HOME_REFRESH_INTERVAL {
+                self.home_requested.set(Some(Instant::now()));
+                for shelf in self.shelves.borrow().iter() {
+                    shelf.refresh();
+                }
+            }
             self.load_visible();
             return;
         }
@@ -469,7 +546,10 @@ impl Browser {
         let recent = if self.state.skip_server_history() {
             None
         } else {
-            Some(catalog::recently_played(&self.state.server_history()))
+            Some(catalog::recently_played(
+                &self.state.server_history(),
+                &self.pc_games.borrow(),
+            ))
         };
         let picks = catalog::picks(recent.as_deref().unwrap_or_default());
         if let Some(recent) = recent {
@@ -478,14 +558,30 @@ impl Browser {
         if !picks.is_empty() {
             self.append(tr("Discover"), picks);
         }
+        if !self.categories.borrow().is_empty() {
+            for (title, games) in self.categories.borrow().iter() {
+                self.append(title, games.clone());
+            }
+            if self
+                .explored_at
+                .get()
+                .is_some_and(|time| time.elapsed() < HOME_REFRESH_INTERVAL)
+            {
+                return;
+            }
+        }
         catalog::explore(glib::clone!(
             #[weak(rename_to=browser)]
             self,
             move |groups| {
-                if browser.generation.get() == request {
-                    for (title, games) in groups {
-                        browser.append(&title, games);
+                if browser.generation.get() == request && !groups.is_empty() {
+                    if browser.categories.borrow().is_empty() {
+                        for (title, games) in &groups {
+                            browser.append(title, games.clone());
+                        }
                     }
+                    browser.categories.replace(groups);
+                    browser.explored_at.set(Some(Instant::now()));
                 }
             }
         ));

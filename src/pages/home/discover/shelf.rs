@@ -56,6 +56,12 @@ impl Shelf {
             .css_classes(["flat", "shelf-more"])
             .build();
         header.append(&toggle);
+        if browser.home_requested.get().is_some()
+            && browser.shelves.borrow().is_empty()
+            && !browser.state.skip_server_history()
+        {
+            header.append(&browser.pc_button());
+        }
         header.append(&more);
         block.append(&header);
         let grid = gtk::Grid::builder()
@@ -176,6 +182,12 @@ impl Shelf {
     pub fn sync_stars(&self, saved: &FavoriteGames) {
         for tile in self.tiles.borrow().iter() {
             update_star(&tile.star, saved.contains(tile.place()));
+        }
+    }
+
+    pub fn refresh(&self) {
+        for tile in self.tiles.borrow().iter() {
+            tile.requested.set(false);
         }
     }
 

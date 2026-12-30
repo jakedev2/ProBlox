@@ -51,22 +51,55 @@ pub fn favorites(saved: crate::state::FavoriteGames) -> Vec<Game> {
         .collect()
 }
 
-pub fn recently_played(history: &crate::state::ServerHistory) -> Vec<Game> {
-    let mut seen = HashSet::new();
-    history
+pub fn load_from_pc(done: impl FnOnce(anyhow::Result<Vec<(u64, i64)>>) + 'static) {
+    run_quietly(
+        || {
+            let Some(logs) = super::cache::logs_directory() else {
+                return Ok(Vec::new());
+            };
+            match super::player_log::recent_joins(&logs) {
+                Ok(joins) => Ok(joins),
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Vec::new()),
+                Err(e) => Err(e.into()),
+            }
+        },
+        done,
+    );
+}
+
+pub fn recently_played(
+    history: &crate::state::ServerHistory,
+    imported: &[(u64, i64)],
+) -> Vec<Game> {
+    let mut joins = history
         .0
         .iter()
-        .filter(|game| {
-            game.place_id != 0 && game.last_played_at().is_some() && seen.insert(game.place_id)
-        })
-        .map(|game| Game {
-            place: game.place_id,
-            title: game.title(),
-            creator: String::new(),
-            players: None,
-            art: None,
-            recent: true,
-            universe: PICKS.iter().find(|p| p.0 == game.place_id).map(|p| p.1),
+        .filter_map(|game| Some((game.place_id, game.last_played_at()?)))
+        .chain(imported.iter().copied())
+        .collect::<Vec<_>>();
+    joins.sort_by_key(|&(_, time)| std::cmp::Reverse(time));
+    let mut seen = HashSet::new();
+    joins
+        .into_iter()
+        .filter(|&(place, _)| place != 0 && seen.insert(place))
+        .take(50)
+        .map(|(place, _)| {
+            let pick = PICKS.iter().find(|p| p.0 == place);
+            Game {
+                place,
+                title: history
+                    .name_of(place)
+                    .or_else(|| pick.map(|p| p.2))
+                    .map(str::to_owned)
+                    .unwrap_or_else(|| {
+                        crate::localization::tr_format!("Place {number}", number = place)
+                    }),
+                creator: String::new(),
+                players: None,
+                art: None,
+                recent: true,
+                universe: pick.map(|p| p.1),
+            }
         })
         .collect()
 }
@@ -129,6 +162,7 @@ struct Listing<T> {
 }
 #[derive(Deserialize)]
 struct Details {
+    name: String,
     id: u64,
     creator: Creator,
     playing: u64,
@@ -204,6 +238,9 @@ pub fn details(mut games: Vec<Game>, done: impl FnOnce(Vec<Game>) + 'static) {
                                 .iter()
                                 .find(|item| Some(item.id) == game.universe)
                             {
+                                if game.recent {
+                                    game.title.clone_from(&details.name);
+                                }
                                 game.players = Some(details.playing);
                                 game.creator.clone_from(&details.creator.name);
                             }
@@ -241,14 +278,19 @@ mod tests {
             history = history.with_join(place, join(place as i64 + 2));
         }
         history = history.with_join(3, join(12));
-        let recent = recently_played(&history);
+        let recent = recently_played(&history, &[]);
+        let merged = recently_played(&history, &[(606849621, 14), (920587237, 13), (3, 1)]);
+        assert_eq!(merged.len(), 10);
+        assert_eq!(merged[0].place, 606849621);
+        assert_eq!(merged[1].title, "Adopt Me!");
+        assert_eq!(merged[2].place, 3);
         assert_eq!(
             recent.iter().map(|g| g.place).collect::<Vec<_>>(),
             [3, 8, 7, 6, 5, 4, 2, 1, 606849621]
         );
         assert_eq!(recent.last().unwrap().universe, Some(245662005));
         assert!(!picks(&recent).iter().any(|g| g.place == 606849621));
-        assert!(recently_played(&history.with_only_pins()).is_empty());
+        assert!(recently_played(&history.with_only_pins(), &[]).is_empty());
     }
 
     #[test]

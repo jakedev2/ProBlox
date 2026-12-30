@@ -239,6 +239,12 @@ msgstr ""
 msgid "No VR runtime found. Install SteamVR, WiVRn or Monado."
 msgstr ""
 
+#: src/backend/windows/catalog.rs
+#: src/pages/roblox_menu/activity.rs
+#: src/state/server_history.rs
+msgid "Place {number}"
+msgstr ""
+
 #: src/backend/windows/handlers.rs
 msgid "The Play button on roblox.com then uses your mods and settings"
 msgstr ""
@@ -806,15 +812,43 @@ msgid "Search or join"
 msgstr ""
 
 #: src/pages/home/discover.rs
+msgid "Load from PC"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Clear PC games"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Include games from this Windows user's Roblox Player logs for this session. Game IDs are sent to Roblox for details."
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Remove imported games from Home without deleting log files."
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Loading…"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Recently Played"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "No games found · Retry"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Logs unavailable · Retry"
+msgstr ""
+
+#: src/pages/home/discover.rs
 msgid "Star a game to save it here."
 msgstr ""
 
 #: src/pages/home/discover.rs
 msgid "Saved games"
-msgstr ""
-
-#: src/pages/home/discover.rs
-msgid "Recently Played"
 msgstr ""
 
 #: src/pages/home/discover.rs
@@ -947,11 +981,6 @@ msgstr ""
 
 #: src/pages/roblox_menu/activity.rs
 msgid "Games you play show up here."
-msgstr ""
-
-#: src/pages/roblox_menu/activity.rs
-#: src/state/server_history.rs
-msgid "Place {number}"
 msgstr ""
 
 #: src/pages/roblox_menu/activity.rs

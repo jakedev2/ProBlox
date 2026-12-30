@@ -5,6 +5,7 @@ use crate::state::Favorite;
 use gtk::{Align, Orientation, glib, prelude::*};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use std::time::Duration;
 
 pub(super) struct Tile {
     pub widget: gtk::Overlay,
@@ -13,17 +14,35 @@ pub(super) struct Tile {
     pub star: gtk::Button,
     pub requested: Cell<bool>,
     image: gtk::Picture,
+    name: gtk::Label,
     playing: gtk::Label,
 }
 
 impl Tile {
     pub fn new(browser: &Rc<Browser>, game: Game, index: usize) -> Rc<Self> {
+        let content = gtk::Box::new(Orientation::Vertical, 3);
+        let image = picture();
+        let cached = browser
+            .covers
+            .borrow()
+            .iter()
+            .find(|(g, _)| g.place == game.place)
+            .cloned();
+        let mut game = game;
+        if let Some((old, texture)) = cached {
+            image.set_paintable(Some(&texture));
+            game.art = old.art;
+            game.creator = old.creator;
+            game.players = game.players.or(old.players);
+            game.universe = game.universe.or(old.universe);
+            if game.recent {
+                game.title = old.title;
+            }
+        }
         let card = gtk::Button::builder()
             .css_classes(["game-card", "flat"])
             .tooltip_text(&game.title)
             .build();
-        let content = gtk::Box::new(Orientation::Vertical, 3);
-        let image = picture();
         let frame = gtk::Overlay::builder()
             .overflow(gtk::Overflow::Hidden)
             .css_classes(["game-art", &format!("cover-{}", index % 5)])
@@ -59,6 +78,7 @@ impl Tile {
             game: RefCell::new(game),
             star,
             image,
+            name,
             playing,
             requested: Cell::new(false),
         });
@@ -95,8 +115,22 @@ impl Tile {
             move || tile.preview(&browser)
         );
         let motion = gtk::EventControllerMotion::new();
-        let enter = preview.clone();
-        motion.connect_enter(move |_, _, _| enter());
+        motion.connect_motion(glib::clone!(
+            #[weak]
+            browser,
+            #[weak]
+            tile,
+            move |_, _, _| {
+                if !tile.widget.has_css_class("featured")
+                    && browser
+                        .last_scroll
+                        .get()
+                        .is_none_or(|time| time.elapsed() > Duration::from_millis(95))
+                {
+                    tile.preview(&browser);
+                }
+            }
+        ));
         tile.widget.add_controller(motion);
         let focus = gtk::EventControllerFocus::new();
         focus.connect_enter(move |_| preview());
@@ -137,7 +171,9 @@ impl Tile {
         } else {
             tr_format!("by {creator}", creator = game.creator)
         });
-        browser.hero.set_paintable(self.image.paintable().as_ref());
+        if let Some(art) = self.image.paintable() {
+            browser.hero.set_paintable(Some(&art));
+        }
         if let Some(previous) = browser.featured.upgrade() {
             previous.remove_css_class("featured");
         }
@@ -147,12 +183,19 @@ impl Tile {
 
     pub fn update(self: &Rc<Self>, browser: &Rc<Browser>, game: Game) {
         let url = game.art.clone();
+        let unchanged = self.image.paintable().is_some() && self.game.borrow().art == url;
+        if self.name.text() != game.title {
+            self.name.set_text(&game.title);
+            if let Some(card) = self.widget.child() {
+                card.set_tooltip_text(Some(&game.title));
+            }
+        }
         self.game.replace(game);
         self.count();
         if self.widget.has_css_class("featured") {
             self.preview(browser);
         }
-        if let Some(url) = url {
+        if !unchanged && let Some(url) = url {
             catalog::images::show(
                 &url,
                 glib::clone!(
@@ -161,6 +204,11 @@ impl Tile {
                     #[weak(rename_to=tile)]
                     self,
                     move |texture| {
+                        let mut covers = browser.covers.borrow_mut();
+                        covers.retain(|(g, _)| g.place != tile.place());
+                        covers.push_front((tile.game.borrow().clone(), texture.clone()));
+                        covers.truncate(48);
+                        drop(covers);
                         tile.image.set_paintable(Some(texture));
                         if tile.widget.has_css_class("featured") {
                             browser.hero.set_paintable(Some(texture));

@@ -71,8 +71,10 @@ pub fn show(url: &str, when_ready: impl FnOnce(&gdk::Texture) + 'static) {
         match image {
             Ok(Ok(texture)) => {
                 REMEMBERED.with_borrow_mut(|images| {
-                    if images.len() >= MOST_REMEMBERED_IMAGES {
-                        images.clear();
+                    if images.len() >= MOST_REMEMBERED_IMAGES
+                        && let Some(key) = images.keys().next().cloned()
+                    {
+                        images.remove(&key);
                     }
                     images.insert(url, texture.clone());
                 });

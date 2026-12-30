@@ -34,7 +34,7 @@ The v1.0.0 release includes a Windows installer only. On Linux, [build from sour
 
 ### Windows quick start
 
-The latest source build adds a scrolling catalog. **Recently Played** lists games joined through ProBlox on this PC, newest first. Scroll for public Roblox categories, click a heading to collapse or reopen it, or choose **Show all** to see a full grid. These changes are newer than the v1.0.0 installer.
+The latest source build adds a smooth-scrolling catalog. **Recently Played** lists games joined through ProBlox on this PC, newest first. Choose [Load from PC](docs/windows.md#find-and-play-a-game) to include games found in this Windows user's Roblox Player logs for the current session. Scroll for public Roblox categories, click a heading to collapse or reopen it, or choose **Show all** to see a full grid. These changes are newer than the v1.0.0 installer.
 
 | To do this | In ProBlox |
 | --- | --- |
