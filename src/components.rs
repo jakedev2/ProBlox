@@ -1,5 +1,7 @@
 #[cfg(not(target_os = "macos"))]
 pub mod cancel_button;
+#[cfg(windows)]
+pub mod catalog_layer;
 #[cfg(not(target_os = "macos"))]
 pub mod close_roblox_dialog;
 #[cfg(target_os = "linux")]

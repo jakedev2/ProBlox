@@ -113,7 +113,7 @@ impl Shelf {
     pub fn layout(&self, browser: &Rc<Browser>) {
         let open = self.toggle.is_active();
         let all = self.more.is_active();
-        let width = browser.scroll.width();
+        let width = browser.scroll.width() - browser.feed.margin_end();
         let width = if width > 0 { width } else { 984 };
         let cols = ((width + 14) / 182).clamp(2, 10) as usize;
         let art_height = ((width + 14) / cols as i32 - 18) * 9 / 16;
@@ -200,6 +200,9 @@ impl Shelf {
         let height = browser.scroll.height() as f32;
         let offset = browser.scroll.vadjustment().value() as f32;
         for row in tiles[..self.shown.get()].chunks(self.columns.get()) {
+            if row.iter().all(|tile| tile.requested.get()) {
+                continue;
+            }
             let first = &row[0].widget;
             let near = self.grid.is_visible()
                 && (first.has_css_class("featured")

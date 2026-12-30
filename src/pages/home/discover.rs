@@ -119,10 +119,16 @@ fn label(class: &str) -> gtk::Label {
 pub fn page(state: &AppState) -> gtk::Widget {
     let backdrop = gtk::Overlay::new();
     backdrop.add_css_class("discover");
+    let artwork = gtk::Overlay::new();
+    artwork.add_css_class("catalog-artwork");
     let hero = picture();
     crate::components::frost::follow_artwork(&hero, state);
     let glass = |child: &gtk::Widget| crate::components::glass_lens::wrap(child, state, 10.);
-    backdrop.add_overlay(&hero);
+    artwork.add_overlay(&hero);
+    let shade = gtk::Box::new(Orientation::Vertical, 0);
+    shade.add_css_class("catalog-shade");
+    artwork.add_overlay(&shade);
+    backdrop.add_overlay(&crate::components::catalog_layer::wrap(&artwork));
     let dim = gtk::Box::new(Orientation::Vertical, 0);
     dim.add_css_class("catalog-dim");
     dim.set_can_target(false);
@@ -134,6 +140,7 @@ pub fn page(state: &AppState) -> gtk::Widget {
     backdrop.set_measure_overlay(&body, true);
 
     let top = gtk::Box::new(Orientation::Horizontal, 8);
+    top.set_margin_end(28);
     state
         .bind_property("home-header-height", &top, "margin-top")
         .sync_create()
@@ -157,6 +164,7 @@ pub fn page(state: &AppState) -> gtk::Widget {
     top.append(&glass(overlay.upcast_ref()));
     body.append(&top);
     let feed = gtk::Box::new(Orientation::Vertical, 6);
+    feed.set_margin_end(28);
     let scroll = gtk::ScrolledWindow::builder()
         .css_classes(["catalog"])
         .child(&feed)
@@ -302,13 +310,21 @@ pub fn page(state: &AppState) -> gtk::Widget {
     );
     let browser = Rc::new(browser);
     let vertical = browser.scroll.vadjustment();
+    let preload_band = Cell::new(0);
     vertical.connect_value_changed(glib::clone!(
         #[weak]
         browser,
         move |adjustment| {
             browser.last_scroll.set(Some(Instant::now()));
-            dim.set_opacity((adjustment.value() / 245.).clamp(0., 1.));
-            browser.load_visible();
+            let position = adjustment.value();
+            let opacity = (position / 245.).clamp(0., 1.);
+            if (dim.opacity() - opacity).abs() > 0.002 {
+                dim.set_opacity(opacity);
+            }
+            let band = (position / 96.) as i32;
+            if preload_band.replace(band) != band {
+                browser.load_visible();
+            }
         }
     ));
     vertical.connect_changed(glib::clone!(

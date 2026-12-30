@@ -1,13 +1,15 @@
 window.problox-window, window.problox-window .problox-frame { border-radius: 18px; }
 window.problox-window.maximized, window.problox-window.fullscreen,
 window.problox-window.maximized .problox-frame, window.problox-window.fullscreen .problox-frame { border-radius: 0; }
-.discover { background: linear-gradient(135deg,#48245e,#12243c 65%,#08090e); }
+.catalog-artwork { background: linear-gradient(135deg,#48245e,#12243c 65%,#08090e); }
 toolbarview.artwork > .top-bar, toolbarview.artwork headerbar.app-header { background: transparent; box-shadow: none; border: none; }
-.game-shade {
+.catalog-shade {
   background: linear-gradient(to top, #07080bf7 1%, rgba(5,6,10,0.8) 27%, transparent 75%),
               linear-gradient(to right, rgba(0,0,0,0.64), transparent 74%),
               linear-gradient(to bottom, rgba(0,0,0,0.92), rgba(0,0,0,0.59) 58px, rgba(0,0,0,0.22) 122px, transparent 210px);
-  padding: 14px 38px 0;
+}
+.game-shade {
+  padding: 14px 10px 0 38px;
   color: white;
 }
 .game-shade label { color: white; }
@@ -17,6 +19,19 @@ toolbarview.artwork > .top-bar, toolbarview.artwork headerbar.app-header { backg
 .game-shade .game-section { font-weight: 800; font-size: 16px; }
 .catalog-dim { background: rgba(5,6,10,.78); }
 .game-shade .catalog { margin-top: 6px; }
+.problox-window .catalog scrollbar,
+.problox-window .catalog scrollbar > range > trough {
+  background: transparent; box-shadow: none; border: none;
+}
+.problox-window .catalog scrollbar > range > trough > slider {
+  background: rgba(245,247,255,.68); border-radius: 20px;
+  min-width: 6px; min-height: 36px; margin: 2px;
+  border: 1px solid rgba(255,255,255,.24); box-shadow: none;
+}
+.problox-window .catalog scrollbar:hover > range > trough > slider,
+.problox-window .catalog scrollbar > range > trough > slider:active {
+  background: rgba(255,255,255,.96);
+}
 .discover .game-shade button.shelf-toggle, .discover .game-shade button.shelf-more {
   color: white; border-radius: 16px; padding: 4px 10px; min-height: 23px;
   background: transparent; box-shadow: none;
@@ -78,7 +93,8 @@ toolbarview.artwork > .top-bar, toolbarview.artwork headerbar.app-header { backg
 .problox-window .discover .game-shade button.flat.saved { color: #ffdb70; }
 .problox-window .discover .game-shade button.favorites-filter:checked { background: rgba(255,255,255,.9); color: #19191b; }
 .problox-window .discover .game-shade button.favorites-filter label { color: inherit; }
-.game-shade .featured .game-art { outline: 2px solid white; }
+.game-shade .cover-layer { border-radius: 12px; }
+.game-shade .featured .cover-layer { outline: 2px solid white; }
 .game-shade .game-name { font-weight: 750; font-size: 14px; }
 .game-shade .game-count { color: #cbcad0; font-size: 12px; }
 .game-shade .game-initial { font-size: 36px; font-weight: 900; }

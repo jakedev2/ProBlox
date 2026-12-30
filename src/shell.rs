@@ -92,6 +92,12 @@ pub fn surface(content: &impl IsA<gtk::Widget>, state: &crate::state::AppState) 
         ),
     );
     let overlay = gtk::Overlay::builder().child(&backgrounds).build();
+    #[cfg(windows)]
+    state
+        .bind_property("home-header-height", &backgrounds, "visible")
+        .transform_to(|_, height: i32| Some(height == 0))
+        .sync_create()
+        .build();
     state.follow_properties(
         &["theme"],
         glib::clone!(

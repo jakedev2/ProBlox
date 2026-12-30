@@ -43,6 +43,11 @@
     <display_length compare="ge">768</display_length>
   </supports>
   <releases>
+    <release version="1.1.0" date="2026-12-29">
+      <description>
+        <p>ProBlox retains cached game artwork as new images load.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-29">
       <description>
         <p>ProBlox brings a new name, app icon and update channel to the launcher.</p>

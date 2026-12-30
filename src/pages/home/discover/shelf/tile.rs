@@ -53,7 +53,9 @@ impl Tile {
             .build();
         frame.set_child(Some(&fallback));
         frame.add_overlay(&image);
-        content.append(&frame);
+        let cover = crate::components::catalog_layer::wrap(&frame);
+        cover.add_css_class("cover-layer");
+        content.append(&cover);
         let name = label("game-name");
         name.set_max_width_chars(1);
         name.set_text(&game.title);

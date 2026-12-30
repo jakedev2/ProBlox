@@ -70,7 +70,7 @@ pub fn install(scroll: &gtk::ScrolledWindow) {
                             motion.set(None);
                             return glib::ControlFlow::Break;
                         }
-                        let t = (glide.start.elapsed().as_secs_f64() / 0.175).min(1.);
+                        let t = (glide.start.elapsed().as_secs_f64() / 0.135).min(1.);
                         let position = glide.to + (glide.from - glide.to) * (1. - t).powi(3);
                         adj.set_value(position);
                         glide.last = adj.value();

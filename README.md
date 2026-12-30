@@ -6,9 +6,9 @@
 
 **An open-source launcher for Roblox Player and Studio on Windows and Linux.**
 
-[![Download ProBlox v1.0.0 for Windows x64](https://img.shields.io/badge/Download-Windows_x64_·_v1.0.0-111111?style=for-the-badge)](https://github.com/jakedev2/ProBlox/releases/download/v1.0.0/ProBlox-v1.0.0-Windows-x64.exe)
+[![Download ProBlox v1.1.0 for Windows x64](https://img.shields.io/badge/Download-Windows_x64_·_v1.1.0-111111?style=for-the-badge)](https://github.com/jakedev2/ProBlox/releases/download/v1.1.0/ProBlox-v1.1.0-Windows-x64.exe)
 [![License](https://img.shields.io/badge/license-GPL--3.0-111111?style=for-the-badge)](LICENSE)
-[![Release notes](https://img.shields.io/badge/Release-Notes-111111?style=for-the-badge)](https://github.com/jakedev2/ProBlox/releases/tag/v1.0.0)
+[![Release notes](https://img.shields.io/badge/Release-Notes-111111?style=for-the-badge)](https://github.com/jakedev2/ProBlox/releases/tag/v1.1.0)
 
 [Install](#install) · [Features](#features) · [Themes](#themes) · [Privacy](#privacy) · [Build](docs/building.md) · [Help](#help)
 
@@ -21,20 +21,20 @@
 ### Windows 10 and 11 · x64
 
 1. Install [Roblox Player from roblox.com](https://www.roblox.com/download). ProBlox launches the desktop player. The Microsoft Store edition is unsupported.
-2. [Download ProBlox v1.0.0 for Windows](https://github.com/jakedev2/ProBlox/releases/download/v1.0.0/ProBlox-v1.0.0-Windows-x64.exe). The single EXE includes the launcher and GTK runtime. If you're updating, quit ProBlox from the system tray first.
+2. [Download ProBlox v1.1.0 for Windows](https://github.com/jakedev2/ProBlox/releases/download/v1.1.0/ProBlox-v1.1.0-Windows-x64.exe). The single EXE includes the launcher and GTK runtime. If you're updating, quit ProBlox from the system tray first.
 3. Run the installer and open **ProBlox** from Start. On **Home**, hover over a game to preview it, then click its card or **Play**.
 
 The installer is unsigned. Windows may show an unknown publisher warning. [Verify your download](#verify-the-windows-installer) or read the [Windows guide](docs/windows.md) for migration and uninstall instructions.
 
 ### Linux
 
-The v1.0.0 release includes a Windows installer only. On Linux, [build from source, Flatpak or Nix](docs/building.md) or follow the [Gentoo guide](docs/gentoo.md). Open ProBlox and select **Get Roblox**. ProBlox runs the macOS client through [Rosemary](https://github.com/microlift/rosemary).
+The v1.1.0 release includes a Windows installer only. On Linux, [build from source, Flatpak or Nix](docs/building.md) or follow the [Gentoo guide](docs/gentoo.md). Open ProBlox and select **Get Roblox**. ProBlox runs the macOS client through [Rosemary](https://github.com/microlift/rosemary).
 
 ## Features
 
 ### Windows quick start
 
-The latest source build adds a smooth-scrolling catalog. **Recently Played** lists games joined through ProBlox on this PC, newest first. Choose [Load from PC](docs/windows.md#find-and-play-a-game) to include games found in this Windows user's Roblox Player logs for the current session. Scroll for public Roblox categories, click a heading to collapse or reopen it, or choose **Show all** to see a full grid. These changes are newer than the v1.0.0 installer.
+**Recently Played** lists games joined through ProBlox on this PC, newest first. Choose [Load from PC](docs/windows.md#find-and-play-a-game) to include games found in this Windows user's Roblox Player logs for the current session. Scroll for public Roblox categories, click a heading to collapse or reopen it, or choose **Show all** to see a full grid.
 
 | To do this | In ProBlox |
 | --- | --- |
@@ -114,12 +114,12 @@ See the [privacy policy](PRIVACY.md) for other connections, including Linux serv
 Open PowerShell in the folder where you saved the EXE and run this command.
 
 ```powershell
-Get-FileHash .\ProBlox-v1.0.0-Windows-x64.exe -Algorithm SHA256
+Get-FileHash .\ProBlox-v1.1.0-Windows-x64.exe -Algorithm SHA256
 ```
 
-Compare the hash with **Installer SHA-256** in the [v1.0.0 release notes](https://github.com/jakedev2/ProBlox/releases/tag/v1.0.0). If the values differ, do not run the file.
+Compare the hash with **Installer SHA-256** in the [v1.1.0 release notes](https://github.com/jakedev2/ProBlox/releases/tag/v1.1.0). If the values differ, do not run the file.
 
-[Windows Defender scanned the v1.0.0 installer and installed files](https://github.com/jakedev2/ProBlox/actions/runs/52611962313) and reported no threats. A clean scan cannot guarantee safety.
+The [Windows build](.github/workflows/windows.yml) scans the installer and installed files with Microsoft Defender. A clean scan cannot guarantee safety.
 
 ## Help
 

@@ -61,6 +61,6 @@ ProBlox only changes your own user account, and only these things:
 
 ## Code signing policy
 
-The v1.0.0 Windows installer is unsigned. Windows may warn you that it doesn't know the publisher. Compare the output of `Get-FileHash .\ProBlox-v1.0.0-Windows-x64.exe` in PowerShell with **Installer SHA-256** in the [release notes](https://github.com/jakedev2/ProBlox/releases/tag/v1.0.0). If the values differ, do not run the file.
+The v1.1.0 Windows installer is unsigned. Windows may warn you that it doesn't know the publisher. Compare the output of `Get-FileHash .\ProBlox-v1.1.0-Windows-x64.exe` in PowerShell with **Installer SHA-256** in the [release notes](https://github.com/jakedev2/ProBlox/releases/tag/v1.1.0). If the values differ, do not run the file.
 
 The [Windows workflow](../.github/workflows/windows.yml) also supports manual signing with a configured SignPath project. See the [privacy policy](../PRIVACY.md).
