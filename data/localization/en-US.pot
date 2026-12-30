@@ -738,6 +738,40 @@ msgstr ""
 msgid "{free} free of {size}"
 msgstr ""
 
+#: src/pages/home/discover/shelf/tile.rs
+msgid "Recently played"
+msgstr ""
+
+#: src/pages/home/discover/shelf/tile.rs
+#: src/pages/home/join_box.rs
+#: src/pages/roblox_menu/games.rs
+msgid "{players} playing"
+msgstr ""
+
+#: src/pages/home/discover/shelf/tile.rs
+msgid "by {creator}"
+msgstr ""
+
+#: src/pages/home/discover/shelf.rs
+msgid "Play a game through ProBlox to see it here."
+msgstr ""
+
+#: src/pages/home/discover/shelf.rs
+msgid "Collapse section"
+msgstr ""
+
+#: src/pages/home/discover/shelf.rs
+msgid "Expand section"
+msgstr ""
+
+#: src/pages/home/discover/shelf.rs
+msgid "Show less"
+msgstr ""
+
+#: src/pages/home/discover/shelf.rs
+msgid "Show all"
+msgstr ""
+
 #: src/pages/home/discover.rs
 msgid "Remove from favorites"
 msgstr ""
@@ -772,11 +806,19 @@ msgid "Search or join"
 msgstr ""
 
 #: src/pages/home/discover.rs
+msgid "Star a game to save it here."
+msgstr ""
+
+#: src/pages/home/discover.rs
 msgid "Saved games"
 msgstr ""
 
 #: src/pages/home/discover.rs
-msgid "Star a game to save it here."
+msgid "Recently Played"
+msgstr ""
+
+#: src/pages/home/discover.rs
+msgid "Discover"
 msgstr ""
 
 #: src/pages/home/discover.rs
@@ -794,35 +836,16 @@ msgid "No games found."
 msgstr ""
 
 #: src/pages/home/discover.rs
-#: src/pages/home/join_box.rs
-msgid "Roblox didn't answer. Check your connection."
-msgstr ""
-
-#: src/pages/home/discover.rs
 msgid "Search results"
 msgstr ""
 
 #: src/pages/home/discover.rs
 #: src/pages/home/join_box.rs
-msgid "Jump back in"
+msgid "Roblox didn't answer. Check your connection."
 msgstr ""
 
-#: src/pages/home/discover.rs
-msgid "Discover"
-msgstr ""
-
-#: src/pages/home/discover.rs
-msgid "Recently played"
-msgstr ""
-
-#: src/pages/home/discover.rs
 #: src/pages/home/join_box.rs
-#: src/pages/roblox_menu/games.rs
-msgid "{players} playing"
-msgstr ""
-
-#: src/pages/home/discover.rs
-msgid "by {creator}"
+msgid "Jump back in"
 msgstr ""
 
 #: src/pages/home/join_box.rs

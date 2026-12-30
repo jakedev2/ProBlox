@@ -14,7 +14,9 @@ If you used the old ZIP, turn off Roblox link handling in the old launcher and c
 
 On **Home**, point at a game to preview its artwork. Click its card or select **Play** to join in Roblox Player. Use **Open Roblox** for the regular player menu. You can also type a game name, paste a Roblox game or server link, or enter a place ID and press **Enter**. Clear the search box to go back.
 
-ProBlox puts up to six games from your local server history first, with pinned games at the front. **Don't remember servers** hides this history. The remaining cards are featured games. Artwork, creators and player counts come from Roblox when available.
+**Recently Played** shows games you joined through ProBlox on this PC, newest first. Pinning a game on **Servers** does not change its position here. Turn on **Settings → Privacy → Don't remember servers** to hide this section and stop recording new joins. **Forget all** on **Servers** clears recent activity, including activity for pinned games.
+
+Scroll down to browse **Discover** and the public categories available from Roblox. Select a section heading to collapse it or open it again. **Show all** expands a row into a grid, and **Show less** returns it to one row. ProBlox keeps these choices while the app stays open. If Roblox is unavailable, local history and built-in picks still work as a list.
 
 Select the star on a game card or next to **Play** to save it. Choose **★ Favorites** to see saved games, newest first. Click the filter again to return to Discover. Click a filled star to remove a game. Favorites stay on this computer and are saved independently of recent servers.
 

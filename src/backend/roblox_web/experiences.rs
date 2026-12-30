@@ -34,11 +34,11 @@ struct Sorts {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct ListedSort {
+pub(super) struct ListedSort {
     #[serde(default)]
-    sort_display_name: String,
+    pub sort_display_name: String,
     #[serde(default)]
-    games: Vec<Game>,
+    pub games: Vec<Game>,
 }
 
 #[derive(Deserialize)]
@@ -60,7 +60,7 @@ struct Universe {
     universe_id: Option<u64>,
 }
 
-pub fn popular() -> anyhow::Result<Vec<Sort>> {
+pub(super) fn explore() -> anyhow::Result<Vec<ListedSort>> {
     let page: Sorts = get(
         None,
         "apis",
@@ -75,10 +75,17 @@ pub fn popular() -> anyhow::Result<Vec<Sort>> {
         .filter(|sort| !sort.games.is_empty())
         .map(|mut sort| {
             sort.games.truncate(MOST_SHOWN_IN_A_SORT);
-            Sort {
-                title: sort.sort_display_name,
-                experiences: with_icons(sort.games),
-            }
+            sort
+        })
+        .collect())
+}
+
+pub fn popular() -> anyhow::Result<Vec<Sort>> {
+    Ok(explore()?
+        .into_iter()
+        .map(|sort| Sort {
+            title: sort.sort_display_name,
+            experiences: with_icons(sort.games),
         })
         .collect())
 }

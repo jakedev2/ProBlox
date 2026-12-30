@@ -1,3 +1,4 @@
+mod shelf;
 use super::logs_button::logs_button;
 use super::playtime_label::playtime_label;
 use crate::backend::{
@@ -10,28 +11,32 @@ use crate::pages::servers::place_link::{JoinTarget, join_target_in};
 use crate::state::{AppState, Client, Favorite};
 use adw::prelude::*;
 use gtk::{Align, ContentFit, Orientation, glib};
+use shelf::{Layout, Shelf};
 use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 const HOME_REFRESH_INTERVAL: Duration = Duration::from_secs(60);
 
-#[derive(Clone)]
 struct Browser {
     state: AppState,
     hero: gtk::Picture,
     title: gtk::Label,
     author: gtk::Label,
     section: gtk::Label,
-    strip: gtk::Box,
+    feed: gtk::Box,
+    sections: gtk::Box,
+    shelves: RefCell<Vec<Rc<Shelf>>>,
+    layouts: RefCell<HashMap<String, Layout>>,
+    featured: glib::WeakRef<gtk::Overlay>,
     scroll: gtk::ScrolledWindow,
     selected: Rc<Cell<u64>>,
-    universe: Rc<Cell<Option<u64>>>,
+    universe: Cell<Option<u64>>,
     favorite: gtk::Button,
-    stars: Rc<RefCell<Vec<(u64, gtk::Button)>>>,
     favorites: gtk::ToggleButton,
-    generation: Rc<Cell<u64>>,
-    home_requested: Rc<Cell<Option<Instant>>>,
+    generation: Cell<u64>,
+    home_requested: Cell<Option<Instant>>,
 }
 
 fn star_icon(size: i32, filled: bool) -> gtk::DrawingArea {
@@ -140,12 +145,20 @@ pub fn page(state: &AppState) -> gtk::Widget {
         .build();
     top.append(&glass(overlay.upcast_ref()));
     body.append(&top);
-    let spacer = gtk::Box::new(Orientation::Vertical, 0);
-    spacer.set_vexpand(true);
-    body.append(&spacer);
+    let feed = gtk::Box::new(Orientation::Vertical, 6);
+    let scroll = gtk::ScrolledWindow::builder()
+        .css_classes(["catalog"])
+        .child(&feed)
+        .vexpand(true)
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .min_content_height(270)
+        .build();
+    body.append(&scroll);
+    let body = feed;
 
     let title = label("game-title");
     let author = label("game-byline");
+    title.set_margin_top(112);
     body.append(&title);
     body.append(&author);
     let actions = gtk::Box::new(Orientation::Horizontal, 12);
@@ -179,10 +192,11 @@ pub fn page(state: &AppState) -> gtk::Widget {
     actions.append(&crate::components::cancel_button::cancel_button(state));
     body.append(&actions);
     let tools = gtk::Box::new(Orientation::Horizontal, 8);
-    tools.set_margin_top(20);
+    tools.set_halign(Align::End);
+    tools.set_hexpand(true);
+    tools.set_valign(Align::Center);
     let section = label("game-section");
-    section.set_hexpand(true);
-    tools.append(&section);
+    section.set_visible(false);
     let filter = gtk::Box::new(Orientation::Horizontal, 5);
     filter.append(&star_icon(14, true));
     filter.append(&gtk::Label::new(Some(tr("Favorites"))));
@@ -193,7 +207,7 @@ pub fn page(state: &AppState) -> gtk::Widget {
     tools.append(&glass(favorites.upcast_ref()));
     let search = gtk::SearchEntry::builder()
         .placeholder_text(tr("Search a game or paste a link"))
-        .width_request(272)
+        .width_request(230)
         .css_classes(["game-search"])
         .build();
     tools.append(&glass(search.upcast_ref()));
@@ -203,40 +217,30 @@ pub fn page(state: &AppState) -> gtk::Widget {
         .css_classes(["game-tool"])
         .build();
     tools.append(&glass(submit.upcast_ref()));
-    let strip = gtk::Box::new(Orientation::Horizontal, 14);
-    let scroll = gtk::ScrolledWindow::builder()
-        .child(&strip)
-        .hscrollbar_policy(gtk::PolicyType::Automatic)
-        .vscrollbar_policy(gtk::PolicyType::Never)
-        .min_content_height(145)
-        .propagate_natural_height(true)
-        .build();
-    for (icon, step) in [("go-previous-symbolic", -1.), ("go-next-symbolic", 1.)] {
-        let button = gtk::Button::builder()
-            .icon_name(icon)
-            .css_classes(["game-tool"])
-            .build();
-        let adjustment = scroll.hadjustment();
-        button.connect_clicked(move |_| adjustment.set_value(adjustment.value() + step * 372.));
-        tools.append(&glass(button.upcast_ref()));
-    }
-    body.append(&tools);
-    body.append(&scroll);
+    actions.append(&tools);
+    body.append(&section);
+    let sections = gtk::Box::new(Orientation::Vertical, 21);
+    sections.set_margin_top(14);
+    sections.set_margin_bottom(32);
+    body.append(&sections);
     let browser = Browser {
         state: state.clone(),
         hero,
         title,
         author,
         section,
-        strip: strip.clone(),
+        feed: body,
+        sections: sections.clone(),
+        shelves: RefCell::default(),
+        layouts: RefCell::default(),
+        featured: glib::WeakRef::new(),
         scroll,
         selected: Rc::default(),
-        universe: Rc::default(),
+        universe: Cell::default(),
         favorite: favorite.clone(),
-        stars: Rc::default(),
         favorites: favorites.clone(),
-        generation: Rc::default(),
-        home_requested: Rc::default(),
+        generation: Cell::default(),
+        home_requested: Cell::default(),
     };
     let selected = browser.selected.clone();
     play.connect_clicked(glib::clone!(
@@ -259,7 +263,7 @@ pub fn page(state: &AppState) -> gtk::Widget {
             #[weak]
             player,
             #[weak]
-            strip,
+            sections,
             #[weak]
             submit,
             #[weak]
@@ -273,13 +277,45 @@ pub fn page(state: &AppState) -> gtk::Widget {
                 let idle = !state.busy() && !state.running();
                 player.set_visible(matches!(action, PlayAction::Play(_)));
                 player.set_sensitive(idle);
-                strip.set_sensitive(idle);
+                sections.set_sensitive(idle);
                 search.set_sensitive(idle);
                 submit.set_sensitive(idle);
             }
         ),
     );
     let browser = Rc::new(browser);
+    let vertical = browser.scroll.vadjustment();
+    vertical.connect_value_changed(glib::clone!(
+        #[weak]
+        browser,
+        move |adjustment| {
+            if let Some(shade) = browser.scroll.parent() {
+                if adjustment.value() > 120. {
+                    shade.add_css_class("catalog-scrolled");
+                } else {
+                    shade.remove_css_class("catalog-scrolled");
+                }
+            }
+            browser.load_visible();
+        }
+    ));
+    vertical.connect_changed(glib::clone!(
+        #[weak]
+        browser,
+        move |_| browser.load_visible()
+    ));
+    browser.scroll.hadjustment().connect_changed(glib::clone!(
+        #[weak]
+        browser,
+        move |_| {
+            glib::idle_add_local_once(move || {
+                for shelf in browser.shelves.borrow().iter() {
+                    shelf.layout(&browser);
+                }
+                browser.load_visible();
+            });
+        }
+    ));
     favorite.connect_clicked(glib::clone!(
         #[weak]
         browser,
@@ -319,7 +355,9 @@ pub fn page(state: &AppState) -> gtk::Widget {
             if browser.favorites.is_active() {
                 browser.show_favorites();
             } else {
-                browser.sync_stars();
+                for shelf in browser.shelves.borrow().iter() {
+                    shelf.sync_stars(&state.favorite_games());
+                }
             }
         }
     ));
@@ -329,13 +367,13 @@ pub fn page(state: &AppState) -> gtk::Widget {
         move |_| search.emit_activate()
     ));
     search.connect_activate(glib::clone!(
-        #[strong]
+        #[weak]
         browser,
         move |entry| browser.submit(entry)
     ));
     search.connect_stop_search(|entry| entry.set_text(""));
     search.connect_changed(glib::clone!(
-        #[strong]
+        #[weak]
         browser,
         move |entry| {
             entry.remove_css_class("error");
@@ -355,7 +393,7 @@ pub fn page(state: &AppState) -> gtk::Widget {
             search,
             move |_| {
                 browser.home_requested.set(None);
-                if search.is_mapped() && search.text().is_empty() && !browser.favorites.is_active()
+                if search.text().is_empty() && !browser.favorites.is_active() && search.is_mapped()
                 {
                     browser.home()
                 }
@@ -371,62 +409,89 @@ pub fn page(state: &AppState) -> gtk::Widget {
 }
 
 impl Browser {
-    fn sync_stars(&self) {
-        let saved = self.state.favorite_games();
-        for (place, star) in self.stars.borrow().iter() {
-            update_star(star, saved.contains(*place));
+    fn reset(&self) -> u64 {
+        self.home_requested.set(None);
+        self.generation.set(self.generation.get() + 1);
+        self.section.set_visible(false);
+        self.shelves.borrow_mut().clear();
+        self.featured.set(None);
+        while let Some(child) = self.sections.first_child() {
+            self.sections.remove(&child);
+        }
+        self.scroll.vadjustment().set_value(0.);
+        self.generation.get()
+    }
+
+    fn message(&self, text: &str) {
+        self.section.set_text(text);
+        self.section.set_visible(true);
+    }
+
+    fn append(self: &Rc<Self>, title: &str, games: Vec<Game>) {
+        let first_game_row = self.featured.upgrade().is_none();
+        let shelf = Shelf::new(self, title, games);
+        if first_game_row {
+            shelf.load_visible(self);
+        }
+        self.shelves.borrow_mut().push(shelf);
+    }
+
+    fn load_visible(self: &Rc<Self>) {
+        if !self.scroll.is_mapped() {
+            return;
+        }
+        for shelf in self.shelves.borrow().iter() {
+            shelf.load_visible(self);
         }
     }
 
-    fn show_favorites(&self) {
-        self.home_requested.set(None);
-        self.next();
-        self.section.set_text(tr("Saved games"));
-        self.strip.set_visible(true);
+    fn show_favorites(self: &Rc<Self>) {
+        self.reset();
         let games = catalog::favorites(self.state.favorite_games());
         if games.is_empty() {
-            self.stars.borrow_mut().clear();
-            while let Some(child) = self.strip.first_child() {
-                self.strip.remove(&child);
-            }
-            self.strip
-                .append(&gtk::Label::new(Some(tr("Star a game to save it here."))));
-            return;
+            self.message(tr("Star a game to save it here."));
+        } else {
+            self.append(tr("Saved games"), games);
         }
-        self.render(&games);
-        self.refresh_details(games);
     }
 
-    fn next(&self) -> u64 {
-        let next = self.generation.get() + 1;
-        self.generation.set(next);
-        next
-    }
-
-    fn home(&self) {
-        let last_request = self.home_requested.get();
-        if last_request.is_some_and(|time| time.elapsed() < HOME_REFRESH_INTERVAL) {
+    fn home(self: &Rc<Self>) {
+        if self
+            .home_requested
+            .get()
+            .is_some_and(|time| time.elapsed() < HOME_REFRESH_INTERVAL)
+        {
+            self.load_visible();
             return;
         }
+        let request = self.reset();
         self.home_requested.set(Some(Instant::now()));
         let recent = if self.state.skip_server_history() {
-            vec![]
+            None
         } else {
-            self.state
-                .server_history()
-                .pinned_first()
-                .map(|g| (g.place_id, g.title()))
-                .collect()
+            Some(catalog::recently_played(&self.state.server_history()))
         };
-        let games = catalog::home(recent);
-        if last_request.is_some() {
-            self.refresh_details(games);
-        } else {
-            self.populate(games, false);
+        let picks = catalog::picks(recent.as_deref().unwrap_or_default());
+        if let Some(recent) = recent {
+            self.append(tr("Recently Played"), recent);
         }
+        if !picks.is_empty() {
+            self.append(tr("Discover"), picks);
+        }
+        catalog::explore(glib::clone!(
+            #[weak(rename_to=browser)]
+            self,
+            move |groups| {
+                if browser.generation.get() == request {
+                    for (title, games) in groups {
+                        browser.append(&title, games);
+                    }
+                }
+            }
+        ));
     }
 
-    fn submit(&self, entry: &gtk::SearchEntry) {
+    fn submit(self: &Rc<Self>, entry: &gtk::SearchEntry) {
         let text = entry.text();
         let text = text.trim();
         if text.is_empty() {
@@ -460,201 +525,26 @@ impl Browser {
         .any(|part| lower.contains(part))
         {
             entry.add_css_class("error");
-            self.section.set_text(tr("Invalid Roblox link"));
+            self.message(tr("Invalid Roblox link"));
             return;
         }
-        let request = self.next();
-        self.strip.set_visible(false);
-        self.section.set_text(tr("Searching…"));
+        let request = self.reset();
+        self.message(tr("Searching…"));
         let browser = self.clone();
         catalog::search(text.to_owned(), move |answer| {
             if browser.generation.get() != request {
                 return;
             }
             match answer {
-                Ok(games) if games.is_empty() => browser.section.set_text(tr("No games found.")),
-                Ok(games) => browser.populate(games, true),
-                Err(_) => browser
-                    .section
-                    .set_text(tr("Roblox didn't answer. Check your connection.")),
-            }
-        });
-    }
-
-    fn populate(&self, games: Vec<Game>, results: bool) {
-        self.section.set_text(if results {
-            tr("Search results")
-        } else if games[0].recent {
-            tr("Jump back in")
-        } else {
-            tr("Discover")
-        });
-        self.scroll.hadjustment().set_value(0.);
-        self.strip.set_visible(true);
-        self.render(&games);
-        self.refresh_details(games);
-    }
-
-    fn refresh_details(&self, games: Vec<Game>) {
-        let request = self.next();
-        let browser = self.clone();
-        catalog::details(games, move |games| {
-            if browser.generation.get() == request {
-                browser.render(&games)
-            }
-        });
-    }
-
-    fn render(&self, games: &[Game]) {
-        self.stars.borrow_mut().clear();
-        let saved = self.state.favorite_games();
-        while let Some(child) = self.strip.first_child() {
-            self.strip.remove(&child)
-        }
-        let selected = games
-            .iter()
-            .find(|g| g.place == self.selected.get())
-            .unwrap_or(&games[0]);
-        self.selected.set(selected.place);
-        for (index, game) in games.iter().enumerate() {
-            let card = gtk::Button::builder()
-                .css_classes(["game-card", "flat"])
-                .tooltip_text(&game.title)
-                .build();
-            let content = gtk::Box::new(Orientation::Vertical, 3);
-            let image = picture();
-            let frame = gtk::Overlay::builder()
-                .width_request(172)
-                .height_request(97)
-                .overflow(gtk::Overflow::Hidden)
-                .css_classes(["game-art", &format!("cover-{}", index % 5)])
-                .build();
-            let fallback = gtk::Label::builder()
-                .label(game.title.chars().next().unwrap_or('?').to_string())
-                .css_classes(["game-initial"])
-                .build();
-            frame.set_child(Some(&fallback));
-            frame.add_overlay(&image);
-            content.append(&frame);
-            let name = label("game-name");
-            name.set_max_width_chars(1);
-            name.set_text(&game.title);
-            content.append(&name);
-            let playing = label("game-count");
-            playing.set_text(&game.players.map_or_else(
-                || {
-                    if game.recent {
-                        tr("Recently played")
-                    } else {
-                        "Roblox"
-                    }
-                    .to_owned()
-                },
-                |players| tr_format!("{players} playing", players = compact(players)),
-            ));
-            content.append(&playing);
-            card.set_child(Some(&content));
-            let place = game.place;
-            let tile = gtk::Overlay::builder().child(&card).build();
-            let star = gtk::Button::builder()
-                .child(&star_icon(17, false))
-                .halign(Align::End)
-                .valign(Align::Start)
-                .css_classes(["card-star", "flat"])
-                .build();
-            self.stars.borrow_mut().push((place, star.clone()));
-            update_star(&star, saved.contains(place));
-            let item = Favorite {
-                place,
-                title: game.title.clone(),
-                universe: game.universe,
-            };
-            star.connect_clicked(glib::clone!(
-                #[weak(rename_to=state)]
-                self.state,
-                move |_| {
-                    state.set_favorite_games(state.favorite_games().toggle(item.clone()));
+                Ok(games) if games.is_empty() => browser.message(tr("No games found.")),
+                Ok(games) => {
+                    browser.section.set_visible(false);
+                    browser.layouts.borrow_mut().remove(tr("Search results"));
+                    browser.append(tr("Search results"), games)
                 }
-            ));
-            tile.add_overlay(&star);
-            self.strip.append(&tile);
-            card.connect_clicked(glib::clone!(
-                #[strong(rename_to=state)]
-                self.state,
-                move |_| backend::join_game(&state, place)
-            ));
-            let preview = glib::clone!(
-                #[weak(rename_to=strip)]
-                self.strip,
-                #[weak(rename_to=hero)]
-                self.hero,
-                #[weak(rename_to=title)]
-                self.title,
-                #[weak(rename_to=author)]
-                self.author,
-                #[weak]
-                tile,
-                #[weak(rename_to=favorite)]
-                self.favorite,
-                #[weak(rename_to=state)]
-                self.state,
-                #[strong(rename_to=universe)]
-                self.universe,
-                #[weak]
-                image,
-                #[strong(rename_to=selected)]
-                self.selected,
-                #[strong]
-                game,
-                move || {
-                    selected.set(game.place);
-                    universe.set(game.universe);
-                    update_star(&favorite, state.favorite_games().contains(game.place));
-                    title.set_text(&game.title);
-                    author.set_text(&if game.creator.is_empty() {
-                        String::from("Roblox")
-                    } else {
-                        tr_format!("by {creator}", creator = game.creator)
-                    });
-                    hero.set_paintable(image.paintable().as_ref());
-                    let mut child = strip.first_child();
-                    while let Some(item) = child {
-                        item.remove_css_class("featured");
-                        child = item.next_sibling();
-                    }
-                    tile.add_css_class("featured");
-                }
-            );
-            if place == selected.place {
-                preview();
+                Err(_) => browser.message(tr("Roblox didn't answer. Check your connection.")),
             }
-            let motion = gtk::EventControllerMotion::new();
-            let enter = preview.clone();
-            motion.connect_enter(move |_, _, _| enter());
-            tile.add_controller(motion);
-            let focus = gtk::EventControllerFocus::new();
-            focus.connect_enter(move |_| preview());
-            tile.add_controller(focus);
-            if let Some(url) = &game.art {
-                catalog::images::show(
-                    url,
-                    glib::clone!(
-                        #[weak]
-                        image,
-                        #[weak(rename_to=hero)]
-                        self.hero,
-                        #[strong(rename_to=selected)]
-                        self.selected,
-                        move |texture| {
-                            image.set_paintable(Some(texture));
-                            if selected.get() == place {
-                                hero.set_paintable(Some(texture))
-                            }
-                        }
-                    ),
-                );
-            }
-        }
+        });
     }
 }
 

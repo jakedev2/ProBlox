@@ -51,59 +51,76 @@ pub fn favorites(saved: crate::state::FavoriteGames) -> Vec<Game> {
         .collect()
 }
 
-pub fn home(recent: Vec<(u64, String)>) -> Vec<Game> {
-    let mut games = Vec::new();
+pub fn recently_played(history: &crate::state::ServerHistory) -> Vec<Game> {
     let mut seen = HashSet::new();
-    for (place, title) in recent.into_iter().take(6) {
-        if place != 0 && seen.insert(place) {
-            games.push(Game {
-                place,
-                title,
-                creator: String::new(),
-                players: None,
-                art: None,
-                recent: true,
-                universe: PICKS.iter().find(|p| p.0 == place).map(|p| p.1),
-            });
-        }
-    }
-    for (place, universe, title) in PICKS {
-        if seen.insert(place) {
-            games.push(Game {
-                place,
-                title: title.to_owned(),
-                creator: String::new(),
-                players: None,
-                art: None,
-                recent: false,
-                universe: Some(universe),
-            });
-        }
-    }
+    history
+        .0
+        .iter()
+        .filter(|game| {
+            game.place_id != 0 && game.last_played_at().is_some() && seen.insert(game.place_id)
+        })
+        .map(|game| Game {
+            place: game.place_id,
+            title: game.title(),
+            creator: String::new(),
+            players: None,
+            art: None,
+            recent: true,
+            universe: PICKS.iter().find(|p| p.0 == game.place_id).map(|p| p.1),
+        })
+        .collect()
+}
+
+pub fn picks(recent: &[Game]) -> Vec<Game> {
+    PICKS
+        .into_iter()
+        .filter(|(place, _, _)| !recent.iter().any(|g| g.place == *place))
+        .map(|(place, universe, title)| Game {
+            place,
+            title: title.to_owned(),
+            creator: String::new(),
+            players: None,
+            art: None,
+            recent: false,
+            universe: Some(universe),
+        })
+        .collect()
+}
+
+fn cards(games: Vec<experiences::Game>) -> Vec<Game> {
+    let mut seen = HashSet::new();
     games
+        .into_iter()
+        .filter(|g| g.root_place_id > 0 && seen.insert(g.root_place_id))
+        .take(18)
+        .map(|g| Game {
+            place: g.root_place_id,
+            title: g.name,
+            creator: String::new(),
+            players: g.player_count,
+            art: None,
+            recent: false,
+            universe: Some(g.universe_id),
+        })
+        .collect()
+}
+
+pub fn explore(done: impl FnOnce(Vec<(String, Vec<Game>)>) + 'static) {
+    run_quietly(
+        || {
+            Ok(experiences::explore()?
+                .into_iter()
+                .map(|sort| (sort.sort_display_name, cards(sort.games)))
+                .filter(|(title, games)| !title.trim().is_empty() && !games.is_empty())
+                .take(8)
+                .collect())
+        },
+        move |result| done(result.unwrap_or_default()),
+    );
 }
 
 pub fn search(text: String, done: impl FnOnce(anyhow::Result<Vec<Game>>) + 'static) {
-    run_quietly(
-        move || {
-            let mut seen = HashSet::new();
-            Ok(experiences::search_games(&text)?
-                .into_iter()
-                .filter(|g| g.root_place_id > 0 && seen.insert(g.root_place_id))
-                .take(18)
-                .map(|g| Game {
-                    place: g.root_place_id,
-                    title: g.name,
-                    creator: String::new(),
-                    players: g.player_count,
-                    art: None,
-                    recent: false,
-                    universe: Some(g.universe_id),
-                })
-                .collect())
-        },
-        done,
-    );
+    run_quietly(move || experiences::search_games(&text).map(cards), done);
 }
 
 #[derive(Deserialize)]
@@ -207,18 +224,47 @@ pub fn details(mut games: Vec<Game>, done: impl FnOnce(Vec<Game>) + 'static) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::state::{JoinedServer, ServerHistory};
+
     #[test]
-    fn history_comes_first_without_duplicate_cards_or_invalid_places() {
-        let games = home(vec![
-            (0, "".into()),
-            (606849621, "Jailbreak".into()),
-            (123, "Mine".into()),
-        ]);
-        assert_eq!(games[0].place, 606849621);
-        assert_eq!(games[0].universe, Some(245662005));
-        assert_eq!(games[1].place, 123);
-        assert_eq!(games.iter().filter(|game| game.recent).count(), 2);
-        assert_eq!(games.len(), PICKS.len() + 1);
-        assert_eq!(home(vec![])[0].place, 2753915549);
+    fn recent_games_follow_joins_and_exclude_forgotten_pins() {
+        let join = |joined_at: i64| JoinedServer {
+            job_id: joined_at.to_string(),
+            address: None,
+            location: None,
+            joined_at,
+        };
+        let mut history = ServerHistory::default()
+            .with_join(606849621, join(1))
+            .with_pinned(606849621, true);
+        for place in 0..=8 {
+            history = history.with_join(place, join(place as i64 + 2));
+        }
+        history = history.with_join(3, join(12));
+        let recent = recently_played(&history);
+        assert_eq!(
+            recent.iter().map(|g| g.place).collect::<Vec<_>>(),
+            [3, 8, 7, 6, 5, 4, 2, 1, 606849621]
+        );
+        assert_eq!(recent.last().unwrap().universe, Some(245662005));
+        assert!(!picks(&recent).iter().any(|g| g.place == 606849621));
+        assert!(recently_played(&history.with_only_pins()).is_empty());
+    }
+
+    #[test]
+    fn catalog_rows_ignore_invalid_and_duplicate_places() {
+        let games = [0, 1, 1, 2]
+            .into_iter()
+            .map(|id| experiences::Game {
+                root_place_id: id,
+                universe_id: id,
+                name: id.to_string(),
+                player_count: None,
+            })
+            .collect();
+        assert_eq!(
+            cards(games).iter().map(|g| g.place).collect::<Vec<_>>(),
+            [1, 2]
+        );
     }
 }
